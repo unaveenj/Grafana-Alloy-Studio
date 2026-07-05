@@ -1,0 +1,192 @@
+{
+  "name": "faro.receiver",
+  "stage": "general-availability",
+  "summary": "faro.receiver accepts web application telemetry data from the Grafana Faro Web SDK and forwards it to other components for processing.",
+  "usage": "faro.receiver \"<LABEL>\" {\n    output {\n        logs   = [<LOKI_RECEIVERS>]\n        traces = [<OTELCOL_COMPONENTS>]\n    }\n}",
+  "attributes": [
+    {
+      "name": "extra_log_labels",
+      "type": "map(string)",
+      "capsules": [],
+      "description": "Extra labels to attach to emitted log lines.",
+      "default": "{}",
+      "required": false
+    },
+    {
+      "name": "log_format",
+      "type": "string",
+      "capsules": [],
+      "description": "Export format for the logs.",
+      "default": "logfmt",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "output"
+      ],
+      "description": "Configures where to send collected telemetry data.",
+      "required": true
+    },
+    {
+      "path": [
+        "server"
+      ],
+      "description": "Configures the HTTP server.",
+      "required": false
+    },
+    {
+      "path": [
+        "server",
+        "rate_limiting"
+      ],
+      "description": "Configures rate limiting for the HTTP server.",
+      "required": false
+    },
+    {
+      "path": [
+        "sourcemaps"
+      ],
+      "description": "Configures sourcemap retrieval.",
+      "required": false
+    },
+    {
+      "path": [
+        "sourcemaps",
+        "cache"
+      ],
+      "description": "Configures sourcemap caching behavior.",
+      "required": false
+    },
+    {
+      "path": [
+        "sourcemaps",
+        "location"
+      ],
+      "description": "Configures the location for sourcemap retrieval.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "output": {
+      "name": "output",
+      "description": "The output block specifies where to forward collected logs and traces.",
+      "attributes": [
+        {
+          "name": "logs",
+          "type": "list(LogsReceiver)",
+          "capsules": [
+            "LogsReceiver"
+          ],
+          "description": "A list of loki components to forward logs to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "traces",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "A list of otelcol components to forward traces to.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "server": {
+      "name": "server",
+      "description": "The server block configures the HTTP server managed by the faro.receiver component.",
+      "attributes": [
+        {
+          "name": "listen_address",
+          "type": "string",
+          "capsules": [],
+          "description": "Address to listen for HTTP traffic on.",
+          "default": "127.0.0.1",
+          "required": false
+        },
+        {
+          "name": "listen_port",
+          "type": "number",
+          "capsules": [],
+          "description": "Port to listen for HTTP traffic on.",
+          "default": "12347",
+          "required": false
+        },
+        {
+          "name": "cors_allowed_origins",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Origins for which cross-origin requests are permitted.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "api_key",
+          "type": "secret",
+          "capsules": [],
+          "description": "Optional API key to validate client requests with.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "max_allowed_payload_size",
+          "type": "string",
+          "capsules": [],
+          "description": "Maximum size (in bytes) for client requests.",
+          "default": "5MiB",
+          "required": false
+        },
+        {
+          "name": "include_metadata",
+          "type": "bool",
+          "capsules": [],
+          "description": "Propagate incoming connection metadata to downstream consumers.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "sourcemaps": {
+      "name": "sourcemaps",
+      "description": "The sourcemaps block configures how to retrieve sourcemaps.",
+      "attributes": [
+        {
+          "name": "download",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether to download sourcemaps.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "download_from_origins",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Which origins to download sourcemaps from.",
+          "default": "[\"*\"]",
+          "required": false
+        },
+        {
+          "name": "download_timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "Timeout when downloading sourcemaps.",
+          "default": "1s",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/faro/faro.receiver/",
+  "wiring": {
+    "accepts": [
+      "LogsReceiver",
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  }
+}

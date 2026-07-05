@@ -1,0 +1,90 @@
+{
+  "name": "otelcol.exporter.debug",
+  "stage": "experimental",
+  "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+  "usage": "otelcol.exporter.debug \"<LABEL>\" { }",
+  "attributes": [
+    {
+      "name": "output_paths",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "Output destinations used when use_internal_logger is false.",
+      "default": "[\"stdout\"]",
+      "required": false
+    },
+    {
+      "name": "sampling_initial",
+      "type": "int",
+      "capsules": [],
+      "description": "Number of messages initially logged each second.",
+      "default": "2",
+      "required": false
+    },
+    {
+      "name": "sampling_thereafter",
+      "type": "int",
+      "capsules": [],
+      "description": "Sampling rate after the initial messages are logged.",
+      "default": "1",
+      "required": false
+    },
+    {
+      "name": "use_internal_logger",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to use the internal logger or print directly to stderr.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "verbosity",
+      "type": "string",
+      "capsules": [],
+      "description": "Verbosity of the generated logs.",
+      "default": "basic",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "input",
+      "type": "otelcol.Consumer",
+      "capsules": [
+        "otelcol.Consumer"
+      ],
+      "description": "A value that other components can use to send telemetry data to."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.exporter.debug/",
+  "wiring": {
+    "accepts": [],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  }
+}

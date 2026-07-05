@@ -1,0 +1,175 @@
+{
+  "name": "discovery.consulagent",
+  "stage": "general-availability",
+  "summary": "discovery.consulagent allows you to retrieve scrape targets from Consul's Agent API. Only the services registered with the local agent running on the same host are watched.",
+  "usage": "discovery.consulagent \"<LABEL>\" {\n  server = \"<CONSUL_SERVER>\"\n}",
+  "attributes": [
+    {
+      "name": "datacenter",
+      "type": "string",
+      "capsules": [],
+      "description": "Data center in which the Consul Agent is configured to run. If not provided, the data center is retrieved from the local Consul Agent.",
+      "required": false
+    },
+    {
+      "name": "password",
+      "type": "secret",
+      "capsules": [],
+      "description": "The password to use.",
+      "required": false
+    },
+    {
+      "name": "refresh_interval",
+      "type": "duration",
+      "capsules": [],
+      "description": "Frequency to refresh list of containers.",
+      "default": "30s",
+      "required": false
+    },
+    {
+      "name": "scheme",
+      "type": "string",
+      "capsules": [],
+      "description": "The scheme to use when talking to the Consul Agent.",
+      "default": "http",
+      "required": false
+    },
+    {
+      "name": "server",
+      "type": "string",
+      "capsules": [],
+      "description": "Host and port of the Consul Agent API.",
+      "default": "localhost:8500",
+      "required": false
+    },
+    {
+      "name": "services",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "A list of services for which targets are retrieved. If omitted, all services are scraped.",
+      "required": false
+    },
+    {
+      "name": "tag_separator",
+      "type": "string",
+      "capsules": [],
+      "description": "The string by which Consul tags are joined into the tag label.",
+      "default": ",",
+      "required": false
+    },
+    {
+      "name": "tags",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "An optional list of tags used to filter nodes for a given service. Services must contain all tags in the list.",
+      "required": false
+    },
+    {
+      "name": "token",
+      "type": "secret",
+      "capsules": [],
+      "description": "Secret token used to access the Consul Agent API.",
+      "required": false
+    },
+    {
+      "name": "username",
+      "type": "string",
+      "capsules": [],
+      "description": "The username to use.",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "tls_config"
+      ],
+      "description": "Configure TLS settings for connecting to the endpoint.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "tls_config": {
+      "name": "tls_config",
+      "description": "The tls_config block configures TLS settings for connecting to the endpoint.",
+      "attributes": [
+        {
+          "name": "ca_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "CA PEM-encoded text to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "CA certificate to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "cert_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "cert_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "insecure_skip_verify",
+          "type": "bool",
+          "capsules": [],
+          "description": "Disables validation of the server certificate.",
+          "required": false
+        },
+        {
+          "name": "key_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Key file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "key_pem",
+          "type": "secret",
+          "capsules": [],
+          "description": "Key PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "min_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Minimum acceptable TLS version.",
+          "required": false
+        },
+        {
+          "name": "server_name",
+          "type": "string",
+          "capsules": [],
+          "description": "ServerName extension to indicate the name of the server.",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The set of targets discovered from the Consul Agent API."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/discovery/discovery.consulagent/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "name": "otelcol.auth.basic",
+  "stage": "general-availability",
+  "summary": "otelcol.auth.basic exposes a handler that other otelcol components can use to authenticate requests using basic authentication.",
+  "usage": "otelcol.auth.basic \"<LABEL>\" {\n  username = \"<USERNAME>\"\n  password = \"<PASSWORD>\"\n}",
+  "attributes": [
+    {
+      "name": "password",
+      "type": "secret",
+      "capsules": [],
+      "description": "(Deprecated) Password to use for basic authentication requests.",
+      "required": false
+    },
+    {
+      "name": "username",
+      "type": "string",
+      "capsules": [],
+      "description": "(Deprecated) Username to use for basic authentication requests.",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "client_auth"
+      ],
+      "description": "Configures client authentication credentials for exporters.",
+      "required": false
+    },
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    },
+    {
+      "path": [
+        "htpasswd"
+      ],
+      "description": "Configures server authentication using htpasswd format for receivers.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "client_auth": {
+      "name": "client_auth",
+      "description": "The client_auth block configures credentials that client extensions (such as exporters) use to authenticate to servers.",
+      "attributes": [
+        {
+          "name": "password",
+          "type": "secret",
+          "capsules": [],
+          "description": "Password to use for basic authentication requests.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "password_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to a file containing the password. If set, takes precedence over password.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "capsules": [],
+          "description": "Username to use for basic authentication requests.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "username_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to a file containing the username. If set, takes precedence over username.",
+          "default": "",
+          "required": false
+        }
+      ]
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "htpasswd": {
+      "name": "htpasswd",
+      "description": "The htpasswd block configures how server extensions (such as receivers) authenticate incoming requests using the htpasswd format.",
+      "attributes": [
+        {
+          "name": "file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the htpasswd file to use for basic authentication requests.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "inline",
+          "type": "string",
+          "capsules": [],
+          "description": "The htpasswd file content in inline format.",
+          "default": "",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "handler",
+      "type": "capsule(otelcol.Handler)",
+      "capsules": [],
+      "description": "A value that other components can use to authenticate requests."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.auth.basic/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

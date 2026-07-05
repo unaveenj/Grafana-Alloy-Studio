@@ -1,0 +1,31 @@
+{
+  "name": "prometheus.exporter.static",
+  "stage": "experimental",
+  "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+  "usage": "prometheus.exporter.static \"<LABEL>\" {\n}",
+  "attributes": [
+    {
+      "name": "text",
+      "type": "string",
+      "capsules": [],
+      "description": "Text in Prometheus exposition format.",
+      "default": "",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {},
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The targets that can be used to collect exporter metrics."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.static/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

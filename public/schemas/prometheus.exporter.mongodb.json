@@ -1,0 +1,174 @@
+{
+  "name": "prometheus.exporter.mongodb",
+  "stage": "general-availability",
+  "summary": "The prometheus.exporter.mongodb component embeds the Percona mongodb_exporter.",
+  "usage": "prometheus.exporter.mongodb \"<LABEL>\" {\n    mongodb_uri = \"<MONGODB_URI>\"\n}",
+  "attributes": [
+    {
+      "name": "mongodb_uri",
+      "type": "secret",
+      "capsules": [],
+      "description": "MongoDB node connection URI.",
+      "required": true
+    },
+    {
+      "name": "collect_all",
+      "type": "bool",
+      "capsules": [],
+      "description": "Enables all collectors.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "compatible_mode",
+      "type": "bool",
+      "capsules": [],
+      "description": "Enables metric names compatible with mongodb_exporter <v0.20.0.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "currentop_slow_time",
+      "type": "duration",
+      "capsules": [],
+      "description": "Minimum running time of an operation before it's reported by the currentop collector.",
+      "default": "1m",
+      "required": false
+    },
+    {
+      "name": "direct_connect",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether or not a direct connect should be made. Direct connections aren't valid if multiple hosts are specified or an SRV URI is used.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "discovering_mode",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether or not to enable autodiscover collections.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "enable_coll_stats",
+      "type": "bool",
+      "capsules": [],
+      "description": "Enables collecting collection statistics.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "enable_currentop_metrics",
+      "type": "bool",
+      "capsules": [],
+      "description": "Enables collecting current operation metrics.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "enable_db_stats_free_storage",
+      "type": "bool",
+      "capsules": [],
+      "description": "Enables collecting free storage statistics from dbStats.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "enable_db_stats",
+      "type": "bool",
+      "capsules": [],
+      "description": "Enables collecting database statistics.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "enable_diagnostic_data",
+      "type": "bool",
+      "capsules": [],
+      "description": "Enables collecting diagnostic data.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "enable_fcv",
+      "type": "bool",
+      "capsules": [],
+      "description": "Enables collecting Feature Compatibility Version (FCV) metrics.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "enable_index_stats",
+      "type": "bool",
+      "capsules": [],
+      "description": "Enables collecting index statistics.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "enable_pbm_metrics",
+      "type": "bool",
+      "capsules": [],
+      "description": "Enables collecting Percona Backup for MongoDB (PBM) metrics.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "enable_profile",
+      "type": "bool",
+      "capsules": [],
+      "description": "Enables collecting profile metrics.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "enable_replicaset_config",
+      "type": "bool",
+      "capsules": [],
+      "description": "Enables collecting replica set configuration.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "enable_replicaset_status",
+      "type": "bool",
+      "capsules": [],
+      "description": "Enables collecting replica set status.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "enable_shards",
+      "type": "bool",
+      "capsules": [],
+      "description": "Enables collecting sharding information.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "enable_top_metrics",
+      "type": "bool",
+      "capsules": [],
+      "description": "Enables collecting top metrics.",
+      "default": "false",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {},
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The targets that can be used to collect exporter metrics."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.mongodb/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "name": "otelcol.receiver.awss3",
+  "stage": "experimental",
+  "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+  "usage": "otelcol.receiver.awss3 \"<LABEL>\" {\n  start_time = \"...\"\n  end_time = \"...\"\n\n  s3downloader {\n    s3_bucket = \"...\"\n    s3_prefix = \"...\"\n  }\n\n  output {\n    logs = [...]\n    metrics = [...]\n    trace = [...]\n  }\n}",
+  "attributes": [
+    {
+      "name": "start_time",
+      "type": "string",
+      "capsules": [],
+      "description": "The time at which to start retrieving data.",
+      "required": false
+    },
+    {
+      "name": "end_time",
+      "type": "string",
+      "capsules": [],
+      "description": "The time at which to stop retrieving data.",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "s3downloader"
+      ],
+      "description": "Configures S3 downloader.",
+      "required": true
+    },
+    {
+      "path": [
+        "sqs"
+      ],
+      "description": "Configures SQS queue configuration for receiving object change notification.",
+      "required": false
+    },
+    {
+      "path": [
+        "output"
+      ],
+      "description": "Configures where to send received telemetry data.",
+      "required": true
+    }
+  ],
+  "blocks": {
+    "s3downloader": {
+      "name": "s3downloader",
+      "description": "The s3downloader block contains AWS S3 downloader related configuration to control things like bucket, prefix, batching, connections, retries, etc.",
+      "attributes": [
+        {
+          "name": "s3_bucket",
+          "type": "string",
+          "capsules": [],
+          "description": "S3 bucket.",
+          "required": true
+        },
+        {
+          "name": "s3_prefix",
+          "type": "string",
+          "capsules": [],
+          "description": "Prefix for the S3 key (root directory inside bucket).",
+          "required": true
+        },
+        {
+          "name": "endpoint_partition_id",
+          "type": "string",
+          "capsules": [],
+          "description": "Partition id to use if endpoint is specified.",
+          "default": "aws",
+          "required": false
+        },
+        {
+          "name": "endpoint",
+          "type": "string",
+          "capsules": [],
+          "description": "Overrides the endpoint used by the exporter instead of constructing it from region and s3_bucket.",
+          "required": false
+        },
+        {
+          "name": "file_prefix",
+          "type": "string",
+          "capsules": [],
+          "description": "Prefix used to filter files for download.",
+          "required": false
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "capsules": [],
+          "description": "AWS region.",
+          "default": "us-east-1",
+          "required": false
+        },
+        {
+          "name": "s3_force_path_style",
+          "type": "bool",
+          "capsules": [],
+          "description": "When enabled, forces the request to use path-style addressing.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "s3_partition_format",
+          "type": "string",
+          "capsules": [],
+          "description": "Format for the partition key. See strftime for format specification.",
+          "default": "year=%Y/month=%m/day=%d/hour=%H/minute=%M",
+          "required": false
+        },
+        {
+          "name": "s3_partition_timezone",
+          "type": "string",
+          "capsules": [],
+          "description": "IANA timezone name applied when formatting the partition key.",
+          "default": "Local time",
+          "required": false
+        }
+      ]
+    },
+    "sqs": {
+      "name": "sqs",
+      "description": "The sqs block holds SQS queue configuration for receiving object change notifications.",
+      "attributes": [
+        {
+          "name": "queue_url",
+          "type": "string",
+          "capsules": [],
+          "description": "The URL of the SQS queue that receives S3 bucket notifications.",
+          "required": true
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "capsules": [],
+          "description": "AWS region of the SQS queue.",
+          "required": true
+        },
+        {
+          "name": "endpoint",
+          "type": "string",
+          "capsules": [],
+          "description": "Custom endpoint for the SQS service.",
+          "required": false
+        },
+        {
+          "name": "max_number_of_messages",
+          "type": "int",
+          "capsules": [],
+          "description": "Maximum number of messages to retrieve in a single SQS request.",
+          "default": "10",
+          "required": false
+        },
+        {
+          "name": "wait_time_seconds",
+          "type": "int",
+          "capsules": [],
+          "description": "Wait time in seconds for long polling SQS requests.",
+          "default": "20",
+          "required": false
+        }
+      ]
+    },
+    "output": {
+      "name": "output",
+      "description": "The output block configures a set of components to forward resulting telemetry data to.",
+      "attributes": [
+        {
+          "name": "logs",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send logs to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "metrics",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send metrics to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "traces",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send traces to.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.receiver.awss3/",
+  "wiring": {
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  }
+}

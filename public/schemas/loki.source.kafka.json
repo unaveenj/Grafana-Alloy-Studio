@@ -1,0 +1,233 @@
+{
+  "name": "loki.source.kafka",
+  "stage": "general-availability",
+  "summary": "loki.source.kafka reads messages from Kafka using a consumer group and forwards them to other loki.* components.",
+  "usage": "loki.source.kafka \"<LABEL>\" {\n  brokers    = \"<BROKER_LIST>\"\n  topics     = \"<TOPIC_LIST>\"\n  forward_to = <RECEIVER_LIST>\n}",
+  "attributes": [
+    {
+      "name": "brokers",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "The list of brokers to connect to Kafka.",
+      "required": true
+    },
+    {
+      "name": "forward_to",
+      "type": "list(LogsReceiver)",
+      "capsules": [
+        "LogsReceiver"
+      ],
+      "description": "List of receivers to send log entries to.",
+      "required": true
+    },
+    {
+      "name": "topics",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "The list of Kafka topics to consume.",
+      "required": true
+    },
+    {
+      "name": "assignor",
+      "type": "string",
+      "capsules": [],
+      "description": "The consumer group rebalancing strategy to use.",
+      "default": "range",
+      "required": false
+    },
+    {
+      "name": "group_id",
+      "type": "string",
+      "capsules": [],
+      "description": "The Kafka consumer group ID.",
+      "default": "loki.source.kafka",
+      "required": false
+    },
+    {
+      "name": "labels",
+      "type": "map(string)",
+      "capsules": [],
+      "description": "The labels to associate with each received Kafka event.",
+      "default": "{}",
+      "required": false
+    },
+    {
+      "name": "relabel_rules",
+      "type": "RelabelRules",
+      "capsules": [],
+      "description": "Relabeling rules to apply on log entries.",
+      "default": "{}",
+      "required": false
+    },
+    {
+      "name": "use_incoming_timestamp",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to use the timestamp received from Kafka.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "version",
+      "type": "string",
+      "capsules": [],
+      "description": "Kafka version to connect to.",
+      "default": "2.2.1",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {
+    "authentication": {
+      "name": "authentication",
+      "description": "The authentication block defines the authentication method when communicating with the Kafka event brokers.",
+      "attributes": [
+        {
+          "name": "type",
+          "type": "string",
+          "capsules": [],
+          "description": "Type of authentication.",
+          "default": "none",
+          "required": false
+        }
+      ]
+    },
+    "sasl_config": {
+      "name": "sasl_config",
+      "description": "The sasl_config block defines the listen address and port where the listener expects Kafka messages to be sent to.",
+      "attributes": [
+        {
+          "name": "mechanism",
+          "type": "string",
+          "capsules": [],
+          "description": "Specifies the SASL mechanism the client uses to authenticate with the broker.",
+          "default": "PLAIN\"",
+          "required": false
+        },
+        {
+          "name": "password",
+          "type": "secret",
+          "capsules": [],
+          "description": "The password to use for SASL authentication.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "use_tls",
+          "type": "bool",
+          "capsules": [],
+          "description": "If true, SASL authentication is executed over TLS.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "user",
+          "type": "string",
+          "capsules": [],
+          "description": "The user name to use for SASL authentication.",
+          "default": "",
+          "required": false
+        }
+      ]
+    },
+    "oauth_config": {
+      "name": "oauth_config",
+      "description": "The oauth_config is required when the SASL mechanism is set to OAUTHBEARER.",
+      "attributes": [
+        {
+          "name": "scopes",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "The scopes to set in the access token",
+          "default": "[]",
+          "required": true
+        },
+        {
+          "name": "token_provider",
+          "type": "string",
+          "capsules": [],
+          "description": "The OAuth 2.0 provider to be used. The only supported provider is azure.",
+          "default": "",
+          "required": true
+        }
+      ]
+    },
+    "tls_config": {
+      "name": "tls_config",
+      "description": "The following pairs of arguments are mutually exclusive and can't both be set simultaneously:",
+      "attributes": [
+        {
+          "name": "ca_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "CA PEM-encoded text to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "CA certificate to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "cert_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "cert_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "insecure_skip_verify",
+          "type": "bool",
+          "capsules": [],
+          "description": "Disables validation of the server certificate.",
+          "required": false
+        },
+        {
+          "name": "key_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Key file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "key_pem",
+          "type": "secret",
+          "capsules": [],
+          "description": "Key PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "min_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Minimum acceptable TLS version.",
+          "required": false
+        },
+        {
+          "name": "server_name",
+          "type": "string",
+          "capsules": [],
+          "description": "ServerName extension to indicate the name of the server.",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/loki/loki.source.kafka/",
+  "wiring": {
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  }
+}

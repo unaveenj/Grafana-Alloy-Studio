@@ -1,0 +1,668 @@
+{
+  "name": "otelcol.exporter.datadog",
+  "stage": "general-availability",
+  "summary": "> Community: This component is developed, maintained, and supported by the Alloy user community. > Grafana doesn't offer commercial support for this component. > To enable and use community components, you must set the --feature.community-components.enabled flag to true. > > Refer to Community components for more information.",
+  "usage": "otelcol.exporter.datadog \"<LABEL>\" {\n    api {\n        api_key = \"<YOUR_API_KEY_HERE>\"\n    }\n}",
+  "attributes": [
+    {
+      "name": "hostname",
+      "type": "string",
+      "capsules": [],
+      "description": "The fallback hostname used for payloads without hostname-identifying attributes.",
+      "required": false
+    },
+    {
+      "name": "hostname_detection_timeout",
+      "type": "duration",
+      "capsules": [],
+      "description": "The timeout for hostname detection.",
+      "default": "25s",
+      "required": false
+    },
+    {
+      "name": "only_metadata",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to send only metadata.",
+      "default": "false",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "api"
+      ],
+      "description": "Configures authentication with Datadog",
+      "required": true
+    },
+    {
+      "path": [
+        "client"
+      ],
+      "description": "Configures the HTTP client used to send telemetry data.",
+      "required": false
+    },
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    },
+    {
+      "path": [
+        "host_metadata"
+      ],
+      "description": "Host metadata specific configuration.",
+      "required": false
+    },
+    {
+      "path": [
+        "logs"
+      ],
+      "description": "Logs exporter specific configuration.",
+      "required": false
+    },
+    {
+      "path": [
+        "metrics"
+      ],
+      "description": "Metric exporter specific configuration.",
+      "required": false
+    },
+    {
+      "path": [
+        "metrics",
+        "exporter"
+      ],
+      "description": "Metric Exporter specific configuration.",
+      "required": false
+    },
+    {
+      "path": [
+        "metrics",
+        "histograms"
+      ],
+      "description": "Histograms specific configuration.",
+      "required": false
+    },
+    {
+      "path": [
+        "metrics",
+        "summaries"
+      ],
+      "description": "Summaries specific configuration",
+      "required": false
+    },
+    {
+      "path": [
+        "metrics",
+        "sums"
+      ],
+      "description": "Sums specific configuration",
+      "required": false
+    },
+    {
+      "path": [
+        "retry_on_failure"
+      ],
+      "description": "Configures retry mechanism for failed requests.",
+      "required": false
+    },
+    {
+      "path": [
+        "sending_queue"
+      ],
+      "description": "Configures batching of data before sending.",
+      "required": false
+    },
+    {
+      "path": [
+        "sending_queue",
+        "batch"
+      ],
+      "description": "Configures batching requests based on a timeout and a minimum number of items.",
+      "required": false
+    },
+    {
+      "path": [
+        "traces"
+      ],
+      "description": "Trace exporter specific configuration.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "api": {
+      "name": "api",
+      "description": "The api block configures authentication with the Datadog API.",
+      "attributes": [
+        {
+          "name": "api_key",
+          "type": "secret",
+          "capsules": [],
+          "description": "API Key for Datadog",
+          "required": true
+        },
+        {
+          "name": "fail_on_invalid_key",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether to exit at startup on an invalid API key",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "site",
+          "type": "string",
+          "capsules": [],
+          "description": "The site of the Datadog intake to send Agent data to.",
+          "default": "datadoghq.com",
+          "required": false
+        }
+      ]
+    },
+    "client": {
+      "name": "client",
+      "description": "The client block configures the HTTP client used by the component.",
+      "attributes": [
+        {
+          "name": "disable_keep_alives",
+          "type": "bool",
+          "capsules": [],
+          "description": "Disable HTTP keep-alive.",
+          "required": false
+        },
+        {
+          "name": "idle_conn_timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "Time to wait before an idle connection closes itself.",
+          "default": "45s",
+          "required": false
+        },
+        {
+          "name": "insecure_skip_verify",
+          "type": "bool",
+          "capsules": [],
+          "description": "Ignores insecure server TLS certificates.",
+          "required": false
+        },
+        {
+          "name": "max_conns_per_host",
+          "type": "int",
+          "capsules": [],
+          "description": "Limits the total (dialing,active, and idle) number of connections per host.",
+          "required": false
+        },
+        {
+          "name": "max_idle_conns_per_host",
+          "type": "int",
+          "capsules": [],
+          "description": "Limits the number of idle HTTP connections the host can keep open.",
+          "default": "5",
+          "required": false
+        },
+        {
+          "name": "max_idle_conns",
+          "type": "int",
+          "capsules": [],
+          "description": "Limits the number of idle HTTP connections the client can keep open.",
+          "default": "100",
+          "required": false
+        },
+        {
+          "name": "read_buffer_size",
+          "type": "string",
+          "capsules": [],
+          "description": "Size of the read buffer the HTTP client uses for reading server responses.",
+          "required": false
+        },
+        {
+          "name": "timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "Time to wait before marking a request as failed.",
+          "default": "15s",
+          "required": false
+        },
+        {
+          "name": "write_buffer_size",
+          "type": "string",
+          "capsules": [],
+          "description": "Size of the write buffer the HTTP client uses for writing requests.",
+          "required": false
+        }
+      ]
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "host_metadata": {
+      "name": "host_metadata",
+      "description": "The host_metadata block configures the host metadata configuration.",
+      "attributes": [
+        {
+          "name": "enabled",
+          "type": "bool",
+          "capsules": [],
+          "description": "Enable the host metadata functionality",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "hostname_source",
+          "type": "string",
+          "capsules": [],
+          "description": "Source for the hostname of host metadata.",
+          "default": "config_or_system",
+          "required": false
+        },
+        {
+          "name": "tags",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of host tags to be sent as part of the host metadata.",
+          "required": false
+        }
+      ]
+    },
+    "logs": {
+      "name": "logs",
+      "description": "The logs block configures the logs exporter settings.",
+      "attributes": [
+        {
+          "name": "batch_wait",
+          "type": "int",
+          "capsules": [],
+          "description": "The maximum time in seconds the logs agent waits to fill each batch of logs before sending.",
+          "default": "5",
+          "required": false
+        },
+        {
+          "name": "compression_level",
+          "type": "int",
+          "capsules": [],
+          "description": "Accepts values from 0 (no compression) to 9 (maximum compression but higher resource usage). Only used if use_compression is set to true.",
+          "default": "6",
+          "required": false
+        },
+        {
+          "name": "endpoint",
+          "type": "string",
+          "capsules": [],
+          "description": "The host of the Datadog intake server to send logs to.",
+          "default": "https://http-intake.logs.datadoghq.com",
+          "required": false
+        },
+        {
+          "name": "use_compression",
+          "type": "bool",
+          "capsules": [],
+          "description": "Available when sending logs via HTTPS. Compresses logs if enabled.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "metrics": {
+      "name": "metrics",
+      "description": "The metrics block configures Metric specific exporter settings.",
+      "attributes": [
+        {
+          "name": "delta_ttl",
+          "type": "number",
+          "capsules": [],
+          "description": "The number of seconds values are kept in memory for calculating deltas.",
+          "default": "3600",
+          "required": false
+        },
+        {
+          "name": "endpoint",
+          "type": "string",
+          "capsules": [],
+          "description": "The host of the Datadog intake server to send metrics to.",
+          "default": "https://api.datadoghq.com",
+          "required": false
+        }
+      ]
+    },
+    "exporter": {
+      "name": "exporter",
+      "description": "The exporter block configures the metric exporter settings.",
+      "attributes": [
+        {
+          "name": "instrumentation_scope_metadata_as_tags",
+          "type": "bool",
+          "capsules": [],
+          "description": "Set to false to not add metadata about the instrumentation scope that created a metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "resource_attributes_as_tags",
+          "type": "bool",
+          "capsules": [],
+          "description": "Set to true to add resource attributes of a metric to its metric tags.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "histograms": {
+      "name": "histograms",
+      "description": "The histograms block configures the histogram settings.",
+      "attributes": [
+        {
+          "name": "mode",
+          "type": "string",
+          "capsules": [],
+          "description": "How to report histograms.",
+          "default": "distributions",
+          "required": false
+        },
+        {
+          "name": "send_aggregation_metrics",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether to report sum, count, min, and max as separate histogram metrics.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "summaries": {
+      "name": "summaries",
+      "description": "The summaries block configures the summary settings.",
+      "attributes": [
+        {
+          "name": "mode",
+          "type": "string",
+          "capsules": [],
+          "description": "How to report summaries.",
+          "default": "gauges",
+          "required": false
+        }
+      ]
+    },
+    "sums": {
+      "name": "sums",
+      "description": "The sums block configures the sums settings.",
+      "attributes": [
+        {
+          "name": "cumulative_monotonic_mode",
+          "type": "string",
+          "capsules": [],
+          "description": "How to report cumulative monotonic sums.",
+          "default": "to_delta",
+          "required": false
+        },
+        {
+          "name": "initial_cumulative_monotonic_value",
+          "type": "string",
+          "capsules": [],
+          "description": "How to report the initial value for cumulative monotonic sums.",
+          "default": "auto",
+          "required": false
+        }
+      ]
+    },
+    "retry_on_failure": {
+      "name": "retry_on_failure",
+      "description": "The retry_on_failure block configures how failed requests to Datadog are retried.",
+      "attributes": [
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Enables retrying failed requests.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "initial_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "Initial time to wait before retrying a failed request.",
+          "default": "5s",
+          "required": false
+        },
+        {
+          "name": "max_elapsed_time",
+          "type": "duration",
+          "capsules": [],
+          "description": "Maximum time to wait before discarding a failed batch.",
+          "default": "5m",
+          "required": false
+        },
+        {
+          "name": "max_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "Maximum time to wait between retries.",
+          "default": "30s",
+          "required": false
+        },
+        {
+          "name": "multiplier",
+          "type": "number",
+          "capsules": [],
+          "description": "Factor to grow wait time before retrying.",
+          "default": "1.5",
+          "required": false
+        },
+        {
+          "name": "randomization_factor",
+          "type": "number",
+          "capsules": [],
+          "description": "Factor to randomize wait time before retrying.",
+          "default": "0.5",
+          "required": false
+        }
+      ]
+    },
+    "sending_queue": {
+      "name": "sending_queue",
+      "description": "The sending_queue block configures queueing and batching for the exporter.",
+      "attributes": [
+        {
+          "name": "block_on_overflow",
+          "type": "boolean",
+          "capsules": [],
+          "description": "The behavior when the component's TotalSize limit is reached.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Enables a buffer before sending data to the client.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "num_consumers",
+          "type": "number",
+          "capsules": [],
+          "description": "Number of readers to send batches written to the queue in parallel.",
+          "default": "10",
+          "required": false
+        },
+        {
+          "name": "queue_size",
+          "type": "number",
+          "capsules": [],
+          "description": "Maximum number of unwritten batches allowed in the queue at the same time.",
+          "default": "1000",
+          "required": false
+        },
+        {
+          "name": "sizer",
+          "type": "string",
+          "capsules": [],
+          "description": "How the queue and batching is measured.",
+          "default": "requests",
+          "required": false
+        },
+        {
+          "name": "wait_for_result",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Determines if incoming requests are blocked until the request is processed or not.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "storage",
+          "type": "capsule(otelcol.Handler)",
+          "capsules": [],
+          "description": "Handler from an otelcol.storage component to use to enable a persistent queue mechanism.",
+          "required": false
+        }
+      ]
+    },
+    "batch": {
+      "name": "batch",
+      "description": "The batch block configures batching requests based on a timeout and a minimum number of items.",
+      "attributes": [
+        {
+          "name": "flush_timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "Time after which a batch will be sent regardless of its size. Must be a non-zero value.",
+          "default": "200ms",
+          "required": false
+        },
+        {
+          "name": "min_size",
+          "type": "number",
+          "capsules": [],
+          "description": "The minimum size of a batch.",
+          "default": "2000",
+          "required": false
+        },
+        {
+          "name": "max_size",
+          "type": "number",
+          "capsules": [],
+          "description": "The maximum size of a batch, enables batch splitting.",
+          "default": "3000",
+          "required": false
+        },
+        {
+          "name": "sizer",
+          "type": "string",
+          "capsules": [],
+          "description": "How the queue and batching is measured. Overrides the sizer set at the sending_queue level for batching.",
+          "default": "items",
+          "required": false
+        }
+      ]
+    },
+    "traces": {
+      "name": "traces",
+      "description": "The traces block configures the trace exporter settings.",
+      "attributes": [
+        {
+          "name": "compute_stats_by_span_kind",
+          "type": "bool",
+          "capsules": [],
+          "description": "Enables APM stats computation based on span.kind",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "compute_top_level_by_span_kind",
+          "type": "bool",
+          "capsules": [],
+          "description": "Enables top-level span identification based on span.kind",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "endpoint",
+          "type": "string",
+          "capsules": [],
+          "description": "The host of the Datadog intake server to send traces to.",
+          "default": "https://trace.agent.datadoghq.com",
+          "required": false
+        },
+        {
+          "name": "ignore_resources",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A blocklist of regular expressions can be provided to disable traces based on their resource name.",
+          "required": false
+        },
+        {
+          "name": "peer_tags_aggregation",
+          "type": "bool",
+          "capsules": [],
+          "description": "Enables aggregation of peer related tags in Datadog exporter",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "peer_tags",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of supplementary peer tags that go beyond the defaults.",
+          "required": false
+        },
+        {
+          "name": "span_name_as_resource_name",
+          "type": "bool",
+          "capsules": [],
+          "description": "Use OpenTelemetry semantic convention for span naming",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "span_name_remappings",
+          "type": "map(string)",
+          "capsules": [],
+          "description": "A map of Datadog span operation name keys and preferred name values to update those names to.",
+          "required": false
+        },
+        {
+          "name": "trace_buffer",
+          "type": "number",
+          "capsules": [],
+          "description": "Specifies the number of outgoing trace payloads to buffer before dropping",
+          "default": "10",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "input",
+      "type": "otelcol.Consumer",
+      "capsules": [
+        "otelcol.Consumer"
+      ],
+      "description": "A value other components can use to send telemetry data to."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.exporter.datadog/",
+  "wiring": {
+    "accepts": [],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "name": "otelcol.exporter.prometheus",
+  "stage": "general-availability",
+  "summary": "otelcol.exporter.prometheus accepts OTLP-formatted metrics from other otelcol components, converts metrics to Prometheus-formatted metrics, and forwards the resulting metrics to prometheus components.",
+  "usage": "otelcol.exporter.prometheus \"<LABEL>\" {\n  forward_to = [...]\n}",
+  "attributes": [
+    {
+      "name": "forward_to",
+      "type": "list(MetricsReceiver)",
+      "capsules": [
+        "MetricsReceiver"
+      ],
+      "description": "Where to forward converted Prometheus metrics.",
+      "required": true
+    },
+    {
+      "name": "add_metric_suffixes",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to add type and unit suffixes to metric names.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "convert_classic_histograms_to_nhcb",
+      "type": "bool",
+      "capsules": [],
+      "description": "(Experimental) Convert OTel explicit-bucket histograms to NHCB.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "gc_frequency",
+      "type": "duration",
+      "capsules": [],
+      "description": "How often to clean up stale metrics from memory.",
+      "default": "5m",
+      "required": false
+    },
+    {
+      "name": "honor_metadata",
+      "type": "bool",
+      "capsules": [],
+      "description": "(Experimental) Whether to send metric metadata to downstream components.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "include_scope_info",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to include otel_scope_info metrics.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "include_scope_labels",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to include additional OTLP labels in all metrics.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "include_target_info",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to include target_info metrics.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "keep_identifying_resource_attributes",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to keep service.name, service.namespace, and service.instance.id as labels on target_info.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "resource_to_telemetry_conversion",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to convert OTel resource attributes to Prometheus labels.",
+      "default": "false",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "input",
+      "type": "otelcol.Consumer",
+      "capsules": [
+        "otelcol.Consumer"
+      ],
+      "description": "A value that other components can use to send telemetry data to."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.exporter.prometheus/",
+  "wiring": {
+    "accepts": [
+      "MetricsReceiver"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  }
+}

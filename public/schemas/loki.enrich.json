@@ -1,0 +1,55 @@
+{
+  "name": "loki.enrich",
+  "stage": "experimental",
+  "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+  "usage": "loki.enrich \"<LABEL>\" {\n  // List of targets from a discovery component\n  targets = <DISCOVERY_COMPONENT>.targets\n  \n  // Which label from discovered targets to match against\n  target_match_label = \"<LABEL>\"\n  \n  // Which label from incoming logs to match against\n  logs_match_label = \"<LABEL>\"\n  \n  // List of labels to copy from discovered targets to logs\n  labels_to_copy = [\"<LABEL>\", ...]\n  \n  // Where to send enriched logs\n  forward_to = [<RECEIVER_LIST>]\n}",
+  "attributes": [
+    {
+      "name": "forward_to",
+      "type": "[]loki.LogsReceiver",
+      "capsules": [
+        "LogsReceiver"
+      ],
+      "description": "List of receivers to send enriched logs to.",
+      "required": true
+    },
+    {
+      "name": "target_match_label",
+      "type": "string",
+      "capsules": [],
+      "description": "The label from discovered targets to match against, for example, \"__inventory_consul_service\".",
+      "required": true
+    },
+    {
+      "name": "targets",
+      "type": "[]discovery.Target",
+      "capsules": [],
+      "description": "List of targets from a discovery component.",
+      "required": true
+    },
+    {
+      "name": "labels_to_copy",
+      "type": "[]string",
+      "capsules": [],
+      "description": "List of labels to copy from discovered targets to logs. If empty, all labels will be copied.",
+      "required": false
+    },
+    {
+      "name": "logs_match_label",
+      "type": "string",
+      "capsules": [],
+      "description": "The label from incoming logs to match against discovered targets, for example \"service_name\".",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {},
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/loki/loki.enrich/",
+  "wiring": {
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  }
+}

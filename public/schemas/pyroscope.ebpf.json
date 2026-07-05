@@ -1,0 +1,270 @@
+{
+  "name": "pyroscope.ebpf",
+  "stage": "general-availability",
+  "summary": "pyroscope.ebpf configures an eBPF profiling job for the current host. The collected performance profiles are forwarded to the list of receivers passed in forward_to.",
+  "usage": "pyroscope.ebpf \"<LABEL>\" {\n  targets    = <TARGET_LIST>\n  forward_to = <RECEIVER_LIST>\n}",
+  "attributes": [
+    {
+      "name": "forward_to",
+      "type": "list(ProfilesReceiver)",
+      "capsules": [
+        "ProfilesReceiver"
+      ],
+      "description": "List of receivers to send collected profiles to.",
+      "required": true
+    },
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "List of targets to group profiles by container ID.",
+      "required": true
+    },
+    {
+      "name": "build_id_cache_size",
+      "type": "int",
+      "capsules": [],
+      "description": "Deprecated (no-op), previously controlled the size of the elf file build id -> symbols table LRU cache.",
+      "default": "64",
+      "required": false
+    },
+    {
+      "name": "cache_rounds",
+      "type": "int",
+      "capsules": [],
+      "description": "Deprecated (no-op), previously controlled the number of cache rounds.",
+      "required": false
+    },
+    {
+      "name": "collect_interval",
+      "type": "duration",
+      "capsules": [],
+      "description": "How frequently to collect profiles.",
+      "default": "15s",
+      "required": false
+    },
+    {
+      "name": "collect_kernel_profile",
+      "type": "bool",
+      "capsules": [],
+      "description": "Deprecated (no-op), previously enabled collection of kernel-space profiles.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "collect_user_profile",
+      "type": "bool",
+      "capsules": [],
+      "description": "Deprecated (no-op), previously enabled collection of user-space profiles.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "comm",
+      "type": "string",
+      "capsules": [],
+      "description": "How the process command name (comm) is included in profiles. One of none, label, stackframe, or both.",
+      "default": "none",
+      "required": false
+    },
+    {
+      "name": "container_id_cache_size",
+      "type": "int",
+      "capsules": [],
+      "description": "The size of the PID -> container ID table LRU cache.",
+      "default": "1024",
+      "required": false
+    },
+    {
+      "name": "demangle",
+      "type": "string",
+      "capsules": [],
+      "description": "C++ demangle mode. Available options are: none, simplified, templates, or full.",
+      "default": "none",
+      "required": false
+    },
+    {
+      "name": "dotnet_enabled",
+      "type": "bool",
+      "capsules": [],
+      "description": "A flag to enable or disable .NET profiling.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "go_table_fallback",
+      "type": "bool",
+      "capsules": [],
+      "description": "Deprecated (no-op), previously enabled symbol lookup in .sym / .dynsym sections when .gopclntab lookup failed.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "hotspot_enabled",
+      "type": "bool",
+      "capsules": [],
+      "description": "A flag to enable or disable HotSpot profiling.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "kernel_frames",
+      "type": "bool",
+      "capsules": [],
+      "description": "Include kernel-space frames in collected profiles. Set to false to drop kernel frames from each stack trace.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "no_kernel_version_check",
+      "type": "bool",
+      "capsules": [],
+      "description": "Skip the kernel version check for eBPF support.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "perl_enabled",
+      "type": "bool",
+      "capsules": [],
+      "description": "A flag to enable or disable Perl profiling.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "php_enabled",
+      "type": "bool",
+      "capsules": [],
+      "description": "A flag to enable or disable PHP profiling.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "pid_cache_size",
+      "type": "int",
+      "capsules": [],
+      "description": "Deprecated (no-op), previously controlled the size of the PID -> proc symbols table LRU cache.",
+      "default": "32",
+      "required": false
+    },
+    {
+      "name": "pid_label",
+      "type": "bool",
+      "capsules": [],
+      "description": "Attach the process PID to each pprof sample as a pid label.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "pid_map_size",
+      "type": "int",
+      "capsules": [],
+      "description": "Deprecated (no-op), previously controlled the size of eBPF PID map.",
+      "default": "2048",
+      "required": false
+    },
+    {
+      "name": "python_enabled",
+      "type": "bool",
+      "capsules": [],
+      "description": "A flag to enable or disable python profiling.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "ruby_enabled",
+      "type": "bool",
+      "capsules": [],
+      "description": "A flag to enable or disable Ruby profiling.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "same_file_cache_size",
+      "type": "int",
+      "capsules": [],
+      "description": "Deprecated (no-op), previously controlled the size of the elf file -> symbols table LRU cache.",
+      "default": "8",
+      "required": false
+    },
+    {
+      "name": "sample_rate",
+      "type": "int",
+      "capsules": [],
+      "description": "How many times per second to collect profile samples.",
+      "default": "19",
+      "required": false
+    },
+    {
+      "name": "symbols_map_size",
+      "type": "int",
+      "capsules": [],
+      "description": "Deprecated (no-op), previously controlled the size of eBPF symbols map .",
+      "default": "16384",
+      "required": false
+    },
+    {
+      "name": "load_probe",
+      "type": "bool",
+      "capsules": [],
+      "description": "Enable loading uprobe dynamically during runtime.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "u_probe_links",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "List of user-space symbols to collect stack-trace from, e.g. [\"/usr/lib/libc.so.6:malloc\"].",
+      "required": false
+    },
+    {
+      "name": "v8_enabled",
+      "type": "bool",
+      "capsules": [],
+      "description": "A flag to enable/disable V8 profiling.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "off_cpu_threshold",
+      "type": "float",
+      "capsules": [],
+      "description": "A flag to adjust the off-cpu profiling threshold between 0 and 1 as float.",
+      "default": "0",
+      "required": false
+    },
+    {
+      "name": "verbose_mode",
+      "type": "bool",
+      "capsules": [],
+      "description": "Enable verbose logging for the eBPF profiler.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "lazy_mode",
+      "type": "bool",
+      "capsules": [],
+      "description": "Enable lazy mode to defer eBPF profiler startup until targets are discovered.",
+      "default": "false",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {
+    "Targets": {
+      "name": "Targets",
+      "description": "One of the following special labels _must_ be included in each target of targets and the label must correspond to the container or process that is profiled:",
+      "attributes": []
+    }
+  },
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/pyroscope/pyroscope.ebpf/",
+  "wiring": {
+    "accepts": [
+      "ProfilesReceiver"
+    ],
+    "provides": []
+  }
+}

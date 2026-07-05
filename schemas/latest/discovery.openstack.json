@@ -1,0 +1,224 @@
+{
+  "name": "discovery.openstack",
+  "stage": "general-availability",
+  "summary": "discovery.openstack discovers OpenStack Nova instances and exposes them as targets.",
+  "usage": "discovery.openstack \"<LABEL>\" {\n  role   = \"<OPENSTACK_ROLE>\"\n  region = \"<OPENSTACK_REGION>\"\n}",
+  "attributes": [
+    {
+      "name": "region",
+      "type": "string",
+      "capsules": [],
+      "description": "OpenStack region.",
+      "required": true
+    },
+    {
+      "name": "role",
+      "type": "string",
+      "capsules": [],
+      "description": "Role of the discovered targets.",
+      "required": true
+    },
+    {
+      "name": "all_tenants",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether the service discovery should list all instances for all projects.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "application_credential_id",
+      "type": "string",
+      "capsules": [],
+      "description": "OpenStack application credential ID for the Identity V2 and V3 APIs.",
+      "required": false
+    },
+    {
+      "name": "application_credential_name",
+      "type": "string",
+      "capsules": [],
+      "description": "OpenStack application credential name for the Identity V2 and V3 APIs.",
+      "required": false
+    },
+    {
+      "name": "application_credential_secret",
+      "type": "secret",
+      "capsules": [],
+      "description": "OpenStack application credential secret for the Identity V2 and V3 APIs.",
+      "required": false
+    },
+    {
+      "name": "availability",
+      "type": "string",
+      "capsules": [],
+      "description": "The availability of the endpoint to connect to.",
+      "default": "public",
+      "required": false
+    },
+    {
+      "name": "domain_id",
+      "type": "string",
+      "capsules": [],
+      "description": "OpenStack domain ID for the Identity V2 and V3 APIs.",
+      "required": false
+    },
+    {
+      "name": "domain_name",
+      "type": "string",
+      "capsules": [],
+      "description": "OpenStack domain name for the Identity V2 and V3 APIs.",
+      "required": false
+    },
+    {
+      "name": "identity_endpoint",
+      "type": "string",
+      "capsules": [],
+      "description": "Specifies the HTTP endpoint that's required to work with the Identity API of the appropriate version",
+      "required": false
+    },
+    {
+      "name": "password",
+      "type": "secret",
+      "capsules": [],
+      "description": "Password for the Identity V2 and V3 APIs.",
+      "required": false
+    },
+    {
+      "name": "port",
+      "type": "int",
+      "capsules": [],
+      "description": "The port to scrape metrics from.",
+      "default": "80",
+      "required": false
+    },
+    {
+      "name": "project_id",
+      "type": "string",
+      "capsules": [],
+      "description": "OpenStack project ID for the Identity V2 and V3 APIs.",
+      "required": false
+    },
+    {
+      "name": "project_name",
+      "type": "string",
+      "capsules": [],
+      "description": "OpenStack project name for the Identity V2 and V3 APIs.",
+      "required": false
+    },
+    {
+      "name": "refresh_interval",
+      "type": "duration",
+      "capsules": [],
+      "description": "Refresh interval to re-read the instance list.",
+      "default": "60s",
+      "required": false
+    },
+    {
+      "name": "userid",
+      "type": "string",
+      "capsules": [],
+      "description": "OpenStack user ID for the Identity V2 and V3 APIs.",
+      "required": false
+    },
+    {
+      "name": "username",
+      "type": "string",
+      "capsules": [],
+      "description": "OpenStack username for the Identity V2 and V3 APIs.",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "tls_config"
+      ],
+      "description": "TLS configuration for requests to the OpenStack API.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "tls_config": {
+      "name": "tls_config",
+      "description": "The following pairs of arguments are mutually exclusive and can't both be set simultaneously:",
+      "attributes": [
+        {
+          "name": "ca_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "CA PEM-encoded text to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "CA certificate to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "cert_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "cert_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "insecure_skip_verify",
+          "type": "bool",
+          "capsules": [],
+          "description": "Disables validation of the server certificate.",
+          "required": false
+        },
+        {
+          "name": "key_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Key file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "key_pem",
+          "type": "secret",
+          "capsules": [],
+          "description": "Key PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "min_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Minimum acceptable TLS version.",
+          "required": false
+        },
+        {
+          "name": "server_name",
+          "type": "string",
+          "capsules": [],
+          "description": "ServerName extension to indicate the name of the server.",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The set of targets discovered from the OpenStack API."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/discovery/discovery.openstack/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

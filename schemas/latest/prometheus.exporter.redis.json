@@ -1,0 +1,247 @@
+{
+  "name": "prometheus.exporter.redis",
+  "stage": "general-availability",
+  "summary": "The prometheus.exporter.redis component embeds the redis_exporter for collecting metrics from a Redis database.",
+  "usage": "prometheus.exporter.redis \"<LABEL>\" {\n    redis_addr = \"<REDIS_ADDRESS>\"\n}",
+  "attributes": [
+    {
+      "name": "redis_addr",
+      "type": "string",
+      "capsules": [],
+      "description": "Address (host and port) of the Redis instance to connect to.",
+      "required": true
+    },
+    {
+      "name": "check_key_groups_batch_size",
+      "type": "int",
+      "capsules": [],
+      "description": "Check key or key groups batch size hint for the underlying SCAN.",
+      "default": "10000",
+      "required": false
+    },
+    {
+      "name": "check_key_groups",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "List of Lua regular expressions (regex) for grouping keys.",
+      "required": false
+    },
+    {
+      "name": "check_keys",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "List of key-patterns to export value and length/size, searched for with SCAN.",
+      "required": false
+    },
+    {
+      "name": "check_single_keys",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "List of single keys to export value and length/size.",
+      "required": false
+    },
+    {
+      "name": "check_single_streams",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "List of single streams to export info about streams, groups, and consumers.",
+      "required": false
+    },
+    {
+      "name": "check_streams",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "List of stream-patterns to export info about streams, groups, and consumers to search for with SCAN.",
+      "required": false
+    },
+    {
+      "name": "config_command",
+      "type": "string",
+      "capsules": [],
+      "description": "What to use for the CONFIG command.",
+      "default": "CONFIG",
+      "required": false
+    },
+    {
+      "name": "connection_timeout",
+      "type": "duration",
+      "capsules": [],
+      "description": "Timeout for connection to Redis instance (in Golang duration format).",
+      "default": "15s",
+      "required": false
+    },
+    {
+      "name": "count_keys",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "List of individual keys to export counts for.",
+      "required": false
+    },
+    {
+      "name": "export_client_list",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to scrape Client List specific metrics.",
+      "required": false
+    },
+    {
+      "name": "export_client_port",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to include the client's port when exporting the client list.",
+      "required": false
+    },
+    {
+      "name": "export_key_values",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to export key values as labels when using check_keys or check_single_keys.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "incl_system_metrics",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to include system metrics. For example redis_total_system_memory_bytes.",
+      "required": false
+    },
+    {
+      "name": "is_cluster",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether the connection is to a Redis cluster.",
+      "required": false
+    },
+    {
+      "name": "is_tile38",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to scrape Tile38-specific metrics.",
+      "required": false
+    },
+    {
+      "name": "max_distinct_key_groups",
+      "type": "int",
+      "capsules": [],
+      "description": "The maximum number of distinct key groups with the most memory utilization to present as distinct metrics per database.",
+      "default": "100",
+      "required": false
+    },
+    {
+      "name": "namespace",
+      "type": "string",
+      "capsules": [],
+      "description": "Namespace for the metrics.",
+      "default": "redis",
+      "required": false
+    },
+    {
+      "name": "ping_on_connect",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to ping the Redis instance after connecting.",
+      "required": false
+    },
+    {
+      "name": "redis_metrics_only",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to just export metrics or to also export go runtime metrics.",
+      "required": false
+    },
+    {
+      "name": "redis_password_file",
+      "type": "string",
+      "capsules": [],
+      "description": "Path of a file containing a password.",
+      "required": false
+    },
+    {
+      "name": "redis_password_map_file",
+      "type": "string",
+      "capsules": [],
+      "description": "Path of a JSON file containing a map of Redis URIs to passwords.",
+      "required": false
+    },
+    {
+      "name": "redis_password",
+      "type": "secret",
+      "capsules": [],
+      "description": "Password of the Redis instance.",
+      "required": false
+    },
+    {
+      "name": "redis_user",
+      "type": "string",
+      "capsules": [],
+      "description": "User name to use for authentication. Redis ACL for Redis 6.0 and newer.",
+      "required": false
+    },
+    {
+      "name": "script_path",
+      "type": "string",
+      "capsules": [],
+      "description": "Path to Lua Redis script for collecting extra metrics.",
+      "required": false
+    },
+    {
+      "name": "script_paths",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "List of paths to Lua Redis scripts for collecting extra metrics.",
+      "required": false
+    },
+    {
+      "name": "set_client_name",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to set client name to redis_exporter.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "skip_tls_verification",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to skip TLS verification.",
+      "required": false
+    },
+    {
+      "name": "tls_ca_cert_file",
+      "type": "string",
+      "capsules": [],
+      "description": "Name of the CA certificate file (including full path) if the server requires TLS client authentication.",
+      "required": false
+    },
+    {
+      "name": "tls_client_cert_file",
+      "type": "string",
+      "capsules": [],
+      "description": "Name of the client certificate file (including full path) if the server requires TLS client authentication.",
+      "required": false
+    },
+    {
+      "name": "tls_client_key_file",
+      "type": "string",
+      "capsules": [],
+      "description": "Name of the client key file (including full path) if the server requires TLS client authentication.",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {},
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The targets that can be used to collect exporter metrics."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.redis/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

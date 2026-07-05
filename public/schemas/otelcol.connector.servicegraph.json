@@ -1,0 +1,184 @@
+{
+  "name": "otelcol.connector.servicegraph",
+  "stage": "general-availability",
+  "summary": "otelcol.connector.servicegraph accepts span data from other otelcol components and outputs metrics representing the relationship between various services in a system. A metric represents an edge in the service graph.",
+  "usage": "otelcol.connector.servicegraph \"<LABEL>\" {\n  output {\n    metrics = [...]\n  }\n}",
+  "attributes": [
+    {
+      "name": "cache_loop",
+      "type": "duration",
+      "capsules": [],
+      "description": "Configures how often to delete series which have not been updated.",
+      "default": "1m",
+      "required": false
+    },
+    {
+      "name": "database_name_attribute",
+      "type": "string",
+      "capsules": [],
+      "description": "(Deprecated) The attribute name used to identify the database name from span attributes.",
+      "default": "db.name",
+      "required": false
+    },
+    {
+      "name": "database_name_attributes",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "The list of attribute names used to identify the database name from span attributes.",
+      "default": "[\"db.name\"]",
+      "required": false
+    },
+    {
+      "name": "dimensions",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "A list of dimensions to add with the default dimensions.",
+      "default": "[]",
+      "required": false
+    },
+    {
+      "name": "exponential_histogram_max_size",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "the maximum number of buckets per positive or negative number range.",
+      "default": "[]",
+      "required": false
+    },
+    {
+      "name": "latency_histogram_buckets",
+      "type": "list(duration)",
+      "capsules": [],
+      "description": "Buckets for latency histogram metrics.",
+      "default": "[\"2ms\", \"4ms\", \"6ms\", \"8ms\", \"10ms\", \"50ms\", \"100ms\", \"200ms\", \"400ms\", \"800ms\", \"1s\", \"1400ms\", \"2s\", \"5s\", \"10s\", \"15s\"]",
+      "required": false
+    },
+    {
+      "name": "metrics_flush_interval",
+      "type": "duration",
+      "capsules": [],
+      "description": "The interval at which metrics are flushed to downstream components.",
+      "default": "60s",
+      "required": false
+    },
+    {
+      "name": "store_expiration_loop",
+      "type": "duration",
+      "capsules": [],
+      "description": "The time to expire old entries from the store periodically.",
+      "default": "2s",
+      "required": false
+    },
+    {
+      "name": "virtual_node_extra_label",
+      "type": "bool",
+      "capsules": [],
+      "description": "Adds an extra virtual_node label with an optional value of client or server, indicating which node is the uninstrumented one.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "virtual_node_peer_attributes",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "The list of attributes used to identify virtual node peer.",
+      "default": "[\"peer.service\", \"db.name\", \"db.system\"]",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "output"
+      ],
+      "description": "Configures where to send telemetry data.",
+      "required": true
+    },
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    },
+    {
+      "path": [
+        "store"
+      ],
+      "description": "Configures the in-memory store for spans.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "output": {
+      "name": "output",
+      "description": "The output block configures a set of components to forward resulting telemetry data to.",
+      "attributes": [
+        {
+          "name": "metrics",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send metrics to.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "store": {
+      "name": "store",
+      "description": "The store block configures the in-memory store for spans.",
+      "attributes": [
+        {
+          "name": "max_items",
+          "type": "number",
+          "capsules": [],
+          "description": "Maximum number of items to keep in the store.",
+          "default": "1000",
+          "required": false
+        },
+        {
+          "name": "ttl",
+          "type": "duration",
+          "capsules": [],
+          "description": "The time to live for spans in the store.",
+          "default": "2s",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "input",
+      "type": "otelcol.Consumer",
+      "capsules": [
+        "otelcol.Consumer"
+      ],
+      "description": "A value that other components can use to send telemetry data to."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.connector.servicegraph/",
+  "wiring": {
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  }
+}

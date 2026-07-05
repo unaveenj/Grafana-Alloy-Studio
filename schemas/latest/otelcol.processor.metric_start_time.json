@@ -1,0 +1,124 @@
+{
+  "name": "otelcol.processor.metric_start_time",
+  "stage": "general-availability",
+  "summary": "otelcol.processor.metric_start_time accepts metrics from other otelcol components and sets the start time for cumulative metric datapoints which do not already have a start time. This processor is commonly used with otelcol.receiver.prometheus, which produces metric points without a start time.",
+  "usage": "otelcol.processor.metric_start_time \"<LABEL>\" {\n  output {\n    metrics = [...]\n  }\n}",
+  "attributes": [
+    {
+      "name": "strategy",
+      "type": "string",
+      "capsules": [],
+      "description": "Strategy to use for setting start time.",
+      "default": "true_reset_point",
+      "required": false
+    },
+    {
+      "name": "gc_interval",
+      "type": "duration",
+      "capsules": [],
+      "description": "How long to wait before removing a metric from the cache.",
+      "default": "10m",
+      "required": false
+    },
+    {
+      "name": "start_time_metric_regex",
+      "type": "string",
+      "capsules": [],
+      "description": "Regex for a metric name containing the start time. Only applies when strategy is start_time_metric.",
+      "default": "",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "output"
+      ],
+      "description": "Configures where to send received telemetry data.",
+      "required": true
+    },
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "Strategies": {
+      "name": "Strategies",
+      "description": "The strategy argument determines how the processor handles missing start times for cumulative metrics. Valid values are:",
+      "attributes": []
+    },
+    "output": {
+      "name": "output",
+      "description": "The output block configures a set of components to forward resulting telemetry data to.",
+      "attributes": [
+        {
+          "name": "logs",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send logs to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "metrics",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send metrics to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "traces",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send traces to.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "input",
+      "type": "otelcol.Consumer",
+      "capsules": [
+        "otelcol.Consumer"
+      ],
+      "description": "A value that other components can use to send telemetry data to."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.processor.metric_start_time/",
+  "wiring": {
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  }
+}

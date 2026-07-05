@@ -1,0 +1,96 @@
+{
+  "name": "loki.source.journal",
+  "stage": "general-availability",
+  "summary": "loki.source.journal reads from the systemd journal and forwards them to other loki.* components.",
+  "usage": "loki.source.journal \"<LABEL>\" {\n  forward_to    = <RECEIVER_LIST>\n}",
+  "attributes": [
+    {
+      "name": "forward_to",
+      "type": "list(LogsReceiver)",
+      "capsules": [
+        "LogsReceiver"
+      ],
+      "description": "List of receivers to send log entries to.",
+      "required": true
+    },
+    {
+      "name": "format_as_json",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to forward the original journal entry as JSON.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "labels",
+      "type": "map(string)",
+      "capsules": [],
+      "description": "The labels to apply to every log coming out of the journal.",
+      "default": "{}",
+      "required": false
+    },
+    {
+      "name": "matches",
+      "type": "string",
+      "capsules": [],
+      "description": "Journal field matches to filter entries using systemd journal match syntax.",
+      "default": "",
+      "required": false
+    },
+    {
+      "name": "max_age",
+      "type": "duration",
+      "capsules": [],
+      "description": "The oldest relative time from process start that Alloy reads.",
+      "default": "7h",
+      "required": false
+    },
+    {
+      "name": "path",
+      "type": "string",
+      "capsules": [],
+      "description": "Path to a directory to read entries from.",
+      "default": "",
+      "required": false
+    },
+    {
+      "name": "relabel_rules",
+      "type": "RelabelRules",
+      "capsules": [],
+      "description": "Relabeling rules to apply on log entries.",
+      "default": "{}",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {
+    "legacy_position": {
+      "name": "legacy_position",
+      "description": "The translation of legacy position file will happens if there is no position file already and is a valid yaml file to convert.",
+      "attributes": [
+        {
+          "name": "file",
+          "type": "string",
+          "capsules": [],
+          "description": "File to convert.",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "capsules": [],
+          "description": "Job name used for journal (agent static or promtail)",
+          "required": true
+        }
+      ]
+    }
+  },
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/loki/loki.source.journal/",
+  "wiring": {
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  }
+}

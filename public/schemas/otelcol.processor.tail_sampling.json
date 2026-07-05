@@ -1,0 +1,1154 @@
+{
+  "name": "otelcol.processor.tail_sampling",
+  "stage": "general-availability",
+  "summary": "otelcol.processor.tail_sampling samples traces based on a set of defined policies. All spans for a given trace _must_ be received by the same collector instance for effective sampling decisions.",
+  "usage": "otelcol.processor.tail_sampling \"<LABEL>\" {\n  policy {\n    ...\n  }\n  ...\n\n  output {\n    traces  = [...]\n  }\n}",
+  "attributes": [
+    {
+      "name": "decision_wait",
+      "type": "duration",
+      "capsules": [],
+      "description": "Wait time since the first span of a trace before making a sampling decision.",
+      "default": "30s",
+      "required": false
+    },
+    {
+      "name": "decision_wait_after_root_received",
+      "type": "duration",
+      "capsules": [],
+      "description": "Wait time since receiving the root span before making a sampling decision.",
+      "default": "0s",
+      "required": false
+    },
+    {
+      "name": "num_traces",
+      "type": "int",
+      "capsules": [],
+      "description": "Number of traces kept in memory.",
+      "default": "50000",
+      "required": false
+    },
+    {
+      "name": "block_on_overflow",
+      "type": "boolean",
+      "capsules": [],
+      "description": "If true, wait for space when the num_traces limit is reached. If false, old traces will be evicted to make space.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "expected_new_traces_per_sec",
+      "type": "int",
+      "capsules": [],
+      "description": "Expected number of new traces (helps in allocating data structures).",
+      "default": "0",
+      "required": false
+    },
+    {
+      "name": "sample_on_first_match",
+      "type": "boolean",
+      "capsules": [],
+      "description": "Make a sampling decision as soon as any policy matches.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "drop_pending_traces_on_shutdown",
+      "type": "boolean",
+      "capsules": [],
+      "description": "Drop pending traces on shutdown instead of deciding with partial data.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "maximum_trace_size_bytes",
+      "type": "int",
+      "capsules": [],
+      "description": "Drop traces early when they exceed this size in bytes. 0 disables early dropping.",
+      "default": "0",
+      "required": false
+    },
+    {
+      "name": "decision_cache",
+      "type": "object",
+      "capsules": [],
+      "description": "Configures caches for sampling decisions.",
+      "default": "{}",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "output"
+      ],
+      "description": "Configures where to send received telemetry data.",
+      "required": true
+    },
+    {
+      "path": [
+        "policy"
+      ],
+      "description": "Policies used to make a sampling decision.",
+      "required": true
+    },
+    {
+      "path": [
+        "policy",
+        "boolean_attribute"
+      ],
+      "description": "The policy samples based on a boolean attribute (resource and record).",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "latency"
+      ],
+      "description": "The policy samples based on the duration of the trace.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "numeric_attribute"
+      ],
+      "description": "The policy samples based on the number attributes (resource and record).",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "ottl_condition"
+      ],
+      "description": "The policy samples based on a given boolean OTTL condition (span and span event).",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "probabilistic"
+      ],
+      "description": "The policy samples a percentage of traces.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "rate_limiting"
+      ],
+      "description": "The policy samples based on rate.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "bytes_limiting"
+      ],
+      "description": "The policy samples based on the rate of bytes per second.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "span_count"
+      ],
+      "description": "The policy samples based on the minimum number of spans within a batch.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "status_code"
+      ],
+      "description": "The policy samples based upon the status code.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "string_attribute"
+      ],
+      "description": "The policy samples based on string attributes (resource and record) value matches.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "trace_state"
+      ],
+      "description": "The policy samples based on TraceState value matches.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "not"
+      ],
+      "description": "The policy inverts a nested policy decision.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "not",
+        "not_sub_policy"
+      ],
+      "description": "A nested policy for not inversion.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "not",
+        "not_sub_policy",
+        "boolean_attribute"
+      ],
+      "description": "The policy samples based on a boolean attribute (resource and record).",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "not",
+        "not_sub_policy",
+        "latency"
+      ],
+      "description": "The policy samples based on the duration of the trace.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "not",
+        "not_sub_policy",
+        "numeric_attribute"
+      ],
+      "description": "The policy samples based on number attributes (resource and record).",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "not",
+        "not_sub_policy",
+        "ottl_condition"
+      ],
+      "description": "The policy samples based on a given boolean OTTL condition (span and span event).",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "not",
+        "not_sub_policy",
+        "probabilistic"
+      ],
+      "description": "The policy samples a percentage of traces.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "not",
+        "not_sub_policy",
+        "rate_limiting"
+      ],
+      "description": "The policy samples based on rate.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "not",
+        "not_sub_policy",
+        "bytes_limiting"
+      ],
+      "description": "The policy samples based on the rate of bytes per second.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "not",
+        "not_sub_policy",
+        "span_count"
+      ],
+      "description": "The policy samples based on the minimum number of spans within a batch.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "not",
+        "not_sub_policy",
+        "status_code"
+      ],
+      "description": "The policy samples based upon the status code.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "not",
+        "not_sub_policy",
+        "string_attribute"
+      ],
+      "description": "The policy samples based on string attributes (resource and record) value matches.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "not",
+        "not_sub_policy",
+        "trace_state"
+      ],
+      "description": "The policy samples based on TraceState value matches.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "and"
+      ],
+      "description": "The policy samples based on multiple policies, creates an and policy.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "and",
+        "and_sub_policy"
+      ],
+      "description": "A set of policies underneath an and policy type.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "and",
+        "and_sub_policy",
+        "boolean_attribute"
+      ],
+      "description": "The policy samples based on a boolean attribute (resource and record).",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "and",
+        "and_sub_policy",
+        "latency"
+      ],
+      "description": "The policy samples based on the duration of the trace.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "and",
+        "and_sub_policy",
+        "numeric_attribute"
+      ],
+      "description": "The policy samples based on number attributes (resource and record).",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "and",
+        "and_sub_policy",
+        "ottl_condition"
+      ],
+      "description": "The policy samples based on a given boolean OTTL condition (span and span event).",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "and",
+        "and_sub_policy",
+        "probabilistic"
+      ],
+      "description": "The policy samples a percentage of traces.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "and",
+        "and_sub_policy",
+        "rate_limiting"
+      ],
+      "description": "The policy samples based on rate.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "and",
+        "and_sub_policy",
+        "bytes_limiting"
+      ],
+      "description": "The policy samples based on the rate of bytes per second.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "and",
+        "and_sub_policy",
+        "span_count"
+      ],
+      "description": "The policy samples based on the minimum number of spans within a batch.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "and",
+        "and_sub_policy",
+        "status_code"
+      ],
+      "description": "The policy samples based upon the status code.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "and",
+        "and_sub_policy",
+        "string_attribute"
+      ],
+      "description": "The policy samples based on string attributes (resource and record) value matches.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "and",
+        "and_sub_policy",
+        "trace_state"
+      ],
+      "description": "The policy samples based on TraceState value matches.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "drop"
+      ],
+      "description": "The policy drops traces based on multiple sub-policies.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "drop",
+        "drop_sub_policy"
+      ],
+      "description": "A set of policies underneath a drop policy type.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "drop",
+        "drop_sub_policy",
+        "boolean_attribute"
+      ],
+      "description": "The policy samples based on a boolean attribute (resource and record).",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "drop",
+        "drop_sub_policy",
+        "latency"
+      ],
+      "description": "The policy samples based on the duration of the trace.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "drop",
+        "drop_sub_policy",
+        "numeric_attribute"
+      ],
+      "description": "The policy samples based on number attributes (resource and record).",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "drop",
+        "drop_sub_policy",
+        "ottl_condition"
+      ],
+      "description": "The policy samples based on a given boolean OTTL condition (span and span event).",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "drop",
+        "drop_sub_policy",
+        "probabilistic"
+      ],
+      "description": "The policy samples a percentage of traces.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "drop",
+        "drop_sub_policy",
+        "rate_limiting"
+      ],
+      "description": "The policy samples based on rate.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "drop",
+        "drop_sub_policy",
+        "bytes_limiting"
+      ],
+      "description": "The policy samples based on the rate of bytes per second.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "drop",
+        "drop_sub_policy",
+        "span_count"
+      ],
+      "description": "The policy samples based on the minimum number of spans within a batch.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "drop",
+        "drop_sub_policy",
+        "status_code"
+      ],
+      "description": "The policy samples based upon the status code.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "drop",
+        "drop_sub_policy",
+        "string_attribute"
+      ],
+      "description": "The policy samples based on string attributes (resource and record) value matches.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "drop",
+        "drop_sub_policy",
+        "trace_state"
+      ],
+      "description": "The policy samples based on TraceState value matches.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "composite"
+      ],
+      "description": "The policy samples based on a combination of above samplers, with ordering and rate allocation per sampler.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "composite",
+        "composite_sub_policy"
+      ],
+      "description": "A set of policies underneath a composite policy type.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "composite",
+        "composite_sub_policy",
+        "boolean_attribute"
+      ],
+      "description": "The policy samples based on a boolean attribute (resource and record).",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "composite",
+        "composite_sub_policy",
+        "latency"
+      ],
+      "description": "The policy samples based on the duration of the trace.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "composite",
+        "composite_sub_policy",
+        "numeric_attribute"
+      ],
+      "description": "The policy samples based on number attributes (resource and record).",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "composite",
+        "composite_sub_policy",
+        "ottl_condition"
+      ],
+      "description": "The policy samples based on a given boolean OTTL condition (span and span event).",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "composite",
+        "composite_sub_policy",
+        "probabilistic"
+      ],
+      "description": "The policy samples a percentage of traces.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "composite",
+        "composite_sub_policy",
+        "rate_limiting"
+      ],
+      "description": "The policy samples based on rate.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "composite",
+        "composite_sub_policy",
+        "bytes_limiting"
+      ],
+      "description": "The policy samples based on the rate of bytes per second.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "composite",
+        "composite_sub_policy",
+        "span_count"
+      ],
+      "description": "The policy samples based on the minimum number of spans within a batch.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "composite",
+        "composite_sub_policy",
+        "status_code"
+      ],
+      "description": "The policy samples based upon the status code.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "composite",
+        "composite_sub_policy",
+        "string_attribute"
+      ],
+      "description": "The policy samples based on string attributes (resource and record) value matches.",
+      "required": false
+    },
+    {
+      "path": [
+        "policy",
+        "composite",
+        "composite_sub_policy",
+        "trace_state"
+      ],
+      "description": "The policy samples based on TraceState value matches.",
+      "required": false
+    },
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "output": {
+      "name": "output",
+      "description": "The output block configures a set of components to forward resulting telemetry data to.",
+      "attributes": [
+        {
+          "name": "logs",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send logs to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "metrics",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send metrics to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "traces",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send traces to.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "policy": {
+      "name": "policy",
+      "description": "The policy block configures a sampling policy used by the component. At least one policy block is required.",
+      "attributes": [
+        {
+          "name": "name",
+          "type": "string",
+          "capsules": [],
+          "description": "The custom name given to the policy.",
+          "required": true
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "capsules": [],
+          "description": "The valid policy type for this policy.",
+          "required": true
+        }
+      ]
+    },
+    "boolean_attribute": {
+      "name": "boolean_attribute",
+      "description": "The boolean_attribute block configures a policy of type boolean_attribute.",
+      "attributes": [
+        {
+          "name": "key",
+          "type": "string",
+          "capsules": [],
+          "description": "Attribute key to match against.",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "bool",
+          "capsules": [],
+          "description": "The boolean value, true or false, to use when matching against attribute values.",
+          "required": true
+        },
+        {
+          "name": "invert_match",
+          "type": "bool",
+          "capsules": [],
+          "description": "Indicates that values must not match against attribute values.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "latency": {
+      "name": "latency",
+      "description": "The latency block configures a policy of type latency.",
+      "attributes": [
+        {
+          "name": "threshold_ms",
+          "type": "number",
+          "capsules": [],
+          "description": "Lower latency threshold for sampling, in milliseconds.",
+          "required": true
+        },
+        {
+          "name": "upper_threshold_ms",
+          "type": "number",
+          "capsules": [],
+          "description": "Upper latency threshold for sampling, in milliseconds.",
+          "default": "0",
+          "required": false
+        }
+      ]
+    },
+    "numeric_attribute": {
+      "name": "numeric_attribute",
+      "description": "The numeric_attribute block configures a policy of type numeric_attribute.",
+      "attributes": [
+        {
+          "name": "key",
+          "type": "string",
+          "capsules": [],
+          "description": "Tag that the filter is matched against.",
+          "required": true
+        },
+        {
+          "name": "min_value",
+          "type": "number",
+          "capsules": [],
+          "description": "The minimum value of the attribute to be considered a match.",
+          "required": true
+        },
+        {
+          "name": "max_value",
+          "type": "number",
+          "capsules": [],
+          "description": "The maximum value of the attribute to be considered a match.",
+          "required": true
+        },
+        {
+          "name": "invert_match",
+          "type": "bool",
+          "capsules": [],
+          "description": "Indicates that values must not match against attribute values.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "ottl_condition": {
+      "name": "ottl_condition",
+      "description": "The ottl_condition block configures a policy of type ottl_condition.",
+      "attributes": [
+        {
+          "name": "error_mode",
+          "type": "string",
+          "capsules": [],
+          "description": "Error handling if OTTL conditions fail to evaluate.",
+          "required": true
+        },
+        {
+          "name": "span",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "OTTL conditions for spans.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "spanevent",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "OTTL conditions for span events.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "probabilistic": {
+      "name": "probabilistic",
+      "description": "The probabilistic block configures a policy of type probabilistic.",
+      "attributes": [
+        {
+          "name": "sampling_percentage",
+          "type": "number",
+          "capsules": [],
+          "description": "The percentage rate at which traces are sampled.",
+          "required": true
+        },
+        {
+          "name": "hash_salt",
+          "type": "string",
+          "capsules": [],
+          "description": "See below.",
+          "required": false
+        }
+      ]
+    },
+    "rate_limiting": {
+      "name": "rate_limiting",
+      "description": "The rate_limiting block configures a policy of type rate_limiting.",
+      "attributes": [
+        {
+          "name": "spans_per_second",
+          "type": "number",
+          "capsules": [],
+          "description": "Sets the maximum number of spans that can be processed each second.",
+          "required": true
+        }
+      ]
+    },
+    "bytes_limiting": {
+      "name": "bytes_limiting",
+      "description": "The bytes_limiting block configures a policy of type bytes_limiting.",
+      "attributes": [
+        {
+          "name": "bytes_per_second",
+          "type": "number",
+          "capsules": [],
+          "description": "Sets the sustained byte throughput limit.",
+          "required": true
+        },
+        {
+          "name": "burst_capacity",
+          "type": "number",
+          "capsules": [],
+          "description": "Sets the maximum burst size in bytes. If omitted, it defaults to 2 * bytes_per_second in the upstream policy.",
+          "default": "0",
+          "required": false
+        }
+      ]
+    },
+    "span_count": {
+      "name": "span_count",
+      "description": "The span_count block configures a policy of type span_count.",
+      "attributes": [
+        {
+          "name": "min_spans",
+          "type": "number",
+          "capsules": [],
+          "description": "Minimum number of spans in a trace.",
+          "required": true
+        },
+        {
+          "name": "max_spans",
+          "type": "number",
+          "capsules": [],
+          "description": "Maximum number of spans in a trace.",
+          "default": "0",
+          "required": false
+        }
+      ]
+    },
+    "status_code": {
+      "name": "status_code",
+      "description": "The status_code block configures a policy of type status_code.",
+      "attributes": [
+        {
+          "name": "status_codes",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Holds the configurable settings to create a status code filter sampling policy evaluator.",
+          "required": true
+        }
+      ]
+    },
+    "string_attribute": {
+      "name": "string_attribute",
+      "description": "The string_attribute block configures a policy of type string_attribute.",
+      "attributes": [
+        {
+          "name": "key",
+          "type": "string",
+          "capsules": [],
+          "description": "Tag that the filter is matched against.",
+          "required": true
+        },
+        {
+          "name": "values",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Set of values or regular expressions to use when matching against attribute values.",
+          "required": true
+        },
+        {
+          "name": "enabled_regex_matching",
+          "type": "bool",
+          "capsules": [],
+          "description": "Determines whether to match attribute values by regular expression string.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "cache_max_size",
+          "type": "string",
+          "capsules": [],
+          "description": "The maximum number of attribute entries of Least Recently Used (LRU) Cache that stores the matched result from the regular expressions defined in values.",
+          "required": false
+        },
+        {
+          "name": "invert_match",
+          "type": "bool",
+          "capsules": [],
+          "description": "Indicates that values or regular expressions must not match against attribute values.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "trace_state": {
+      "name": "trace_state",
+      "description": "The trace_state block configures a policy of type trace_state.",
+      "attributes": [
+        {
+          "name": "key",
+          "type": "string",
+          "capsules": [],
+          "description": "Tag that the filter is matched against.",
+          "required": true
+        },
+        {
+          "name": "values",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Set of values to use when matching against trace_state values.",
+          "required": true
+        }
+      ]
+    },
+    "not": {
+      "name": "not",
+      "description": "The not block configures a policy of type not.",
+      "attributes": []
+    },
+    "not_sub_policy": {
+      "name": "not_sub_policy",
+      "description": "The not_sub_policy block configures a sampling policy used by the not block.",
+      "attributes": [
+        {
+          "name": "name",
+          "type": "string",
+          "capsules": [],
+          "description": "The custom name given to the policy.",
+          "required": true
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "capsules": [],
+          "description": "The valid policy type for this policy.",
+          "required": true
+        }
+      ]
+    },
+    "and": {
+      "name": "and",
+      "description": "The and block configures a policy of type and.",
+      "attributes": []
+    },
+    "and_sub_policy": {
+      "name": "and_sub_policy",
+      "description": "The and_sub_policy block configures a sampling policy used by the and block.",
+      "attributes": [
+        {
+          "name": "name",
+          "type": "string",
+          "capsules": [],
+          "description": "The custom name given to the policy.",
+          "required": true
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "capsules": [],
+          "description": "The valid policy type for this policy.",
+          "required": true
+        }
+      ]
+    },
+    "drop": {
+      "name": "drop",
+      "description": "The drop block configures a policy of type drop.",
+      "attributes": []
+    },
+    "drop_sub_policy": {
+      "name": "drop_sub_policy",
+      "description": "The drop_sub_policy block configures a sampling policy used by the drop block.",
+      "attributes": [
+        {
+          "name": "name",
+          "type": "string",
+          "capsules": [],
+          "description": "The custom name given to the policy.",
+          "required": true
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "capsules": [],
+          "description": "The valid policy type for this policy.",
+          "required": true
+        }
+      ]
+    },
+    "composite": {
+      "name": "composite",
+      "description": "The composite block configures a policy of type composite.",
+      "attributes": []
+    },
+    "composite_sub_policy": {
+      "name": "composite_sub_policy",
+      "description": "The composite_sub_policy block configures a sampling policy used by the composite block. At least onecomposite_sub_policy block is required inside a composite block.",
+      "attributes": [
+        {
+          "name": "name",
+          "type": "string",
+          "capsules": [],
+          "description": "The custom name given to the policy.",
+          "required": true
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "capsules": [],
+          "description": "The valid policy type for this policy.",
+          "required": true
+        }
+      ]
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "input",
+      "type": "otelcol.Consumer",
+      "capsules": [
+        "otelcol.Consumer"
+      ],
+      "description": "A value that other components can use to send telemetry data to."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.processor.tail_sampling/",
+  "wiring": {
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "discovery.dns",
+  "stage": "general-availability",
+  "summary": "discovery.dns discovers scrape targets from DNS records.",
+  "usage": "discovery.dns \"<LABEL>\" {\n  names = [\"<NAME_1>\", \"<NAME_2>\", ...]\n}",
+  "attributes": [
+    {
+      "name": "names",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "DNS names to look up.",
+      "required": true
+    },
+    {
+      "name": "port",
+      "type": "number",
+      "capsules": [],
+      "description": "Port to use for collecting metrics. Not used for SRV records.",
+      "default": "0",
+      "required": false
+    },
+    {
+      "name": "refresh_interval",
+      "type": "duration",
+      "capsules": [],
+      "description": "How often to query DNS for updates.",
+      "default": "30s",
+      "required": false
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "capsules": [],
+      "description": "Type of DNS record to query. Must be one of SRV, A, AAAA, MX, or NS.",
+      "default": "SRV",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {},
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The set of targets discovered from the DNS records."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/discovery/discovery.dns/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

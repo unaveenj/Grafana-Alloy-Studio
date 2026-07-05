@@ -1,0 +1,101 @@
+{
+  "name": "prometheus.exporter.github",
+  "stage": "general-availability",
+  "summary": "The prometheus.exporter.github component embeds the github_exporter for collecting statistics from GitHub.",
+  "usage": "prometheus.exporter.github \"<LABEL>\" {\n}",
+  "attributes": [
+    {
+      "name": "api_token_file",
+      "type": "string",
+      "capsules": [],
+      "description": "File containing API token to use to authenticate against GitHub.",
+      "required": false
+    },
+    {
+      "name": "api_token",
+      "type": "secret",
+      "capsules": [],
+      "description": "API token to use to authenticate against GitHub.",
+      "required": false
+    },
+    {
+      "name": "api_url",
+      "type": "string",
+      "capsules": [],
+      "description": "The full URI of the GitHub API.",
+      "default": "https://api.github.com",
+      "required": false
+    },
+    {
+      "name": "github_app_id",
+      "type": "number",
+      "capsules": [],
+      "description": "The GitHub App ID for authentication.",
+      "required": false
+    },
+    {
+      "name": "github_app_installation_id",
+      "type": "number",
+      "capsules": [],
+      "description": "The GitHub App installation ID for authentication.",
+      "required": false
+    },
+    {
+      "name": "github_app_key_path",
+      "type": "string",
+      "capsules": [],
+      "description": "Path to the GitHub App private key file.",
+      "required": false
+    },
+    {
+      "name": "github_rate_limit",
+      "type": "number",
+      "capsules": [],
+      "description": "Threshold for GitHub App rate limit to trigger re-authentication.",
+      "default": "15000",
+      "required": false
+    },
+    {
+      "name": "organizations",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "GitHub organizations for which to collect metrics.",
+      "required": false
+    },
+    {
+      "name": "repositories",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "GitHub repositories for which to collect metrics.",
+      "required": false
+    },
+    {
+      "name": "users",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "A list of GitHub users for which to collect metrics.",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {
+    "Authentication": {
+      "name": "Authentication",
+      "description": "GitHub uses an aggressive rate limit for unauthenticated requests based on IP address.",
+      "attributes": []
+    }
+  },
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The targets that can be used to collect exporter metrics."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.github/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "loki.source.gelf",
+  "stage": "general-availability",
+  "summary": "loki.source.gelf reads Graylog Extended Long Format (GELF) logs from a UDP listener and forwards them to other loki.* components.",
+  "usage": "loki.source.gelf \"<LABEL>\" {\n  forward_to    = <RECEIVER_LIST>\n}",
+  "attributes": [
+    {
+      "name": "forward_to",
+      "type": "list(LogsReceiver)",
+      "capsules": [
+        "LogsReceiver"
+      ],
+      "description": "List of receivers to send log entries to.",
+      "required": true
+    },
+    {
+      "name": "listen_address",
+      "type": "string",
+      "capsules": [],
+      "description": "UDP address and port to listen for Graylog messages.",
+      "default": "0.0.0.0:12201",
+      "required": false
+    },
+    {
+      "name": "relabel_rules",
+      "type": "RelabelRules",
+      "capsules": [],
+      "description": "Relabeling rules to apply on log entries.",
+      "default": "{}",
+      "required": false
+    },
+    {
+      "name": "use_incoming_timestamp",
+      "type": "bool",
+      "capsules": [],
+      "description": "When false, assigns the current timestamp to the log when it was processed",
+      "default": "false",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {},
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/loki/loki.source.gelf/",
+  "wiring": {
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  }
+}

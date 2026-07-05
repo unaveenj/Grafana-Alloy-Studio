@@ -1,0 +1,445 @@
+{
+  "name": "remote.vault",
+  "stage": "general-availability",
+  "summary": "remote.vault connects to a HashiCorp Vault server to retrieve secrets. It can retrieve a secret using the KV v2 secrets engine.",
+  "usage": "remote.vault \"<LABEL>\" {\n  server = \"<VAULT_SERVER>\"\n  path   = \"<VAULT_PATH>\"\n  key    = \"<VAULT_KEY>\"\n\n  // Alternatively, use one of the other auth.* mechanisms.\n  auth.token {\n    token = \"<AUTH_TOKEN>\"\n  }\n}",
+  "attributes": [
+    {
+      "name": "path",
+      "type": "string",
+      "capsules": [],
+      "description": "The path to retrieve a secret from.",
+      "required": true
+    },
+    {
+      "name": "server",
+      "type": "string",
+      "capsules": [],
+      "description": "The Vault server to connect to.",
+      "required": true
+    },
+    {
+      "name": "namespace",
+      "type": "string",
+      "capsules": [],
+      "description": "The Vault namespace to connect to (Vault Enterprise only).",
+      "required": false
+    },
+    {
+      "name": "key",
+      "type": "string",
+      "capsules": [],
+      "description": "The key to retrieve a secret from.",
+      "required": false
+    },
+    {
+      "name": "reread_frequency",
+      "type": "duration",
+      "capsules": [],
+      "description": "Rate to re-read keys.",
+      "default": "0s",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "auth.approle"
+      ],
+      "description": "Authenticate to Vault using AppRole.",
+      "required": false
+    },
+    {
+      "path": [
+        "auth.aws"
+      ],
+      "description": "Authenticate to Vault using AWS.",
+      "required": false
+    },
+    {
+      "path": [
+        "auth.azure"
+      ],
+      "description": "Authenticate to Vault using Azure.",
+      "required": false
+    },
+    {
+      "path": [
+        "auth.custom"
+      ],
+      "description": "Authenticate to Vault with custom authentication.",
+      "required": false
+    },
+    {
+      "path": [
+        "auth.gcp"
+      ],
+      "description": "Authenticate to Vault using GCP.",
+      "required": false
+    },
+    {
+      "path": [
+        "auth.kubernetes"
+      ],
+      "description": "Authenticate to Vault using Kubernetes.",
+      "required": false
+    },
+    {
+      "path": [
+        "auth.ldap"
+      ],
+      "description": "Authenticate to Vault using LDAP.",
+      "required": false
+    },
+    {
+      "path": [
+        "auth.token"
+      ],
+      "description": "Authenticate to Vault with a token.",
+      "required": false
+    },
+    {
+      "path": [
+        "auth.userpass"
+      ],
+      "description": "Authenticate to Vault using a username and password.",
+      "required": false
+    },
+    {
+      "path": [
+        "client_options"
+      ],
+      "description": "Options for the Vault client.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "auth.approle": {
+      "name": "auth.approle",
+      "description": "The auth.approle block authenticates to Vault using the AppRole auth method.",
+      "attributes": [
+        {
+          "name": "role_id",
+          "type": "string",
+          "capsules": [],
+          "description": "Role ID to authenticate as.",
+          "required": true
+        },
+        {
+          "name": "secret",
+          "type": "secret",
+          "capsules": [],
+          "description": "Secret to authenticate with.",
+          "required": true
+        },
+        {
+          "name": "mount_path",
+          "type": "string",
+          "capsules": [],
+          "description": "Mount path for the login.",
+          "default": "approle",
+          "required": false
+        },
+        {
+          "name": "wrapping_token",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether to unwrap the token.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "auth.aws": {
+      "name": "auth.aws",
+      "description": "The auth.aws block authenticates to Vault using the AWS auth method.",
+      "attributes": [
+        {
+          "name": "type",
+          "type": "string",
+          "capsules": [],
+          "description": "Mechanism to authenticate against AWS with.",
+          "required": true
+        },
+        {
+          "name": "ec2_signature_type",
+          "type": "string",
+          "capsules": [],
+          "description": "Signature to use when authenticating against EC2.",
+          "default": "pkcs7",
+          "required": false
+        },
+        {
+          "name": "iam_server_id_header",
+          "type": "string",
+          "capsules": [],
+          "description": "Configures a X-Vault-AWS-IAM-Server-ID header.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "mount_path",
+          "type": "string",
+          "capsules": [],
+          "description": "Mount path for the login.",
+          "default": "aws",
+          "required": false
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "capsules": [],
+          "description": "AWS region to connect to.",
+          "default": "us-east-1",
+          "required": false
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "capsules": [],
+          "description": "Overrides the inferred role name inferred.",
+          "default": "",
+          "required": false
+        }
+      ]
+    },
+    "auth.azure": {
+      "name": "auth.azure",
+      "description": "The auth.azure block authenticates to Vault using the Azure auth method.",
+      "attributes": [
+        {
+          "name": "role",
+          "type": "string",
+          "capsules": [],
+          "description": "Role name to authenticate as.",
+          "required": true
+        },
+        {
+          "name": "resource_url",
+          "type": "string",
+          "capsules": [],
+          "description": "Resource URL to include with authentication request.",
+          "required": false
+        },
+        {
+          "name": "mount_path",
+          "type": "string",
+          "capsules": [],
+          "description": "Mount path for the login.",
+          "default": "azure",
+          "required": false
+        }
+      ]
+    },
+    "auth.custom": {
+      "name": "auth.custom",
+      "description": "The auth.custom blocks allows authenticating against Vault using an arbitrary authentication path like auth/customservice/login.",
+      "attributes": [
+        {
+          "name": "path",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to write to for creating an authentication token.",
+          "required": true
+        },
+        {
+          "name": "data",
+          "type": "map(secret)",
+          "capsules": [],
+          "description": "Authentication data.",
+          "required": true
+        },
+        {
+          "name": "namespace",
+          "type": "string",
+          "capsules": [],
+          "description": "The namespace to authenticate to.",
+          "required": false
+        }
+      ]
+    },
+    "auth.gcp": {
+      "name": "auth.gcp",
+      "description": "The auth.gcp block authenticates to Vault using the GCP auth method.",
+      "attributes": [
+        {
+          "name": "role",
+          "type": "string",
+          "capsules": [],
+          "description": "Role name to authenticate as.",
+          "required": true
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "capsules": [],
+          "description": "Mechanism to authenticate against GCP with",
+          "required": true
+        },
+        {
+          "name": "iam_service_account",
+          "type": "string",
+          "capsules": [],
+          "description": "IAM service account name to use.",
+          "required": false
+        },
+        {
+          "name": "mount_path",
+          "type": "string",
+          "capsules": [],
+          "description": "Mount path for the login.",
+          "default": "gcp",
+          "required": false
+        }
+      ]
+    },
+    "auth.kubernetes": {
+      "name": "auth.kubernetes",
+      "description": "The auth.kubernetes block authenticates to Vault using the Kubernetes auth method.",
+      "attributes": [
+        {
+          "name": "role",
+          "type": "string",
+          "capsules": [],
+          "description": "Role name to authenticate as.",
+          "required": true
+        },
+        {
+          "name": "service_account_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Override service account token file to use.",
+          "required": false
+        },
+        {
+          "name": "mount_path",
+          "type": "string",
+          "capsules": [],
+          "description": "Mount path for the login.",
+          "default": "kubernetes",
+          "required": false
+        }
+      ]
+    },
+    "auth.ldap": {
+      "name": "auth.ldap",
+      "description": "The auth.ldap block authenticates to Vault using the LDAP auth method.",
+      "attributes": [
+        {
+          "name": "username",
+          "type": "string",
+          "capsules": [],
+          "description": "LDAP username to authenticate as.",
+          "required": true
+        },
+        {
+          "name": "password",
+          "type": "secret",
+          "capsules": [],
+          "description": "LDAP password for the user.",
+          "required": true
+        },
+        {
+          "name": "mount_path",
+          "type": "string",
+          "capsules": [],
+          "description": "Mount path for the login.",
+          "default": "ldap",
+          "required": false
+        }
+      ]
+    },
+    "auth.token": {
+      "name": "auth.token",
+      "description": "The auth.token block authenticates each request to Vault using a token.",
+      "attributes": [
+        {
+          "name": "token",
+          "type": "secret",
+          "capsules": [],
+          "description": "Authentication token to use.",
+          "required": true
+        }
+      ]
+    },
+    "auth.userpass": {
+      "name": "auth.userpass",
+      "description": "The auth.userpass block authenticates to Vault using the UserPass auth method.",
+      "attributes": [
+        {
+          "name": "username",
+          "type": "string",
+          "capsules": [],
+          "description": "Username to authenticate as.",
+          "required": true
+        },
+        {
+          "name": "password",
+          "type": "secret",
+          "capsules": [],
+          "description": "Password for the user.",
+          "required": true
+        },
+        {
+          "name": "mount_path",
+          "type": "string",
+          "capsules": [],
+          "description": "Mount path for the login.",
+          "default": "userpass",
+          "required": false
+        }
+      ]
+    },
+    "client_options": {
+      "name": "client_options",
+      "description": "The client_options block customizes the connection to vault.",
+      "attributes": [
+        {
+          "name": "min_retry_wait",
+          "type": "duration",
+          "capsules": [],
+          "description": "Minimum time to wait before retrying failed requests.",
+          "default": "1000ms",
+          "required": false
+        },
+        {
+          "name": "max_retry_wait",
+          "type": "duration",
+          "capsules": [],
+          "description": "Maximum time to wait before retrying failed requests.",
+          "default": "1500ms",
+          "required": false
+        },
+        {
+          "name": "max_retries",
+          "type": "int",
+          "capsules": [],
+          "description": "Maximum number of times to retry after a 5xx error.",
+          "default": "2",
+          "required": false
+        },
+        {
+          "name": "timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "Maximum time to wait before a request times out.",
+          "default": "60s",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "data",
+      "type": "map(secret)",
+      "capsules": [],
+      "description": "Data from the secret obtained from Vault."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/remote/remote.vault/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

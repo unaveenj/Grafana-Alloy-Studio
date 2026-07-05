@@ -1,0 +1,66 @@
+{
+  "name": "pyroscope.enrich",
+  "stage": "experimental",
+  "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+  "usage": "pyroscope.enrich \"<LABEL>\" {\n  targets = <DISCOVERY_COMPONENT>.targets\n  target_match_label = \"<LABEL>\"\n  forward_to = [<RECEIVER_LIST>]\n}",
+  "attributes": [
+    {
+      "name": "forward_to",
+      "type": "list(ProfilesReceiver)",
+      "capsules": [
+        "ProfilesReceiver"
+      ],
+      "description": "List of receivers to send enriched profiles to.",
+      "required": true
+    },
+    {
+      "name": "target_match_label",
+      "type": "string",
+      "capsules": [],
+      "description": "The label from discovered targets to match against.",
+      "required": true
+    },
+    {
+      "name": "targets",
+      "type": "list(Target)",
+      "capsules": [],
+      "description": "List of targets from a discovery component.",
+      "required": true
+    },
+    {
+      "name": "labels_to_copy",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "List of labels to copy from discovered targets to profiles. If empty, all labels are copied.",
+      "required": false
+    },
+    {
+      "name": "profiles_match_label",
+      "type": "string",
+      "capsules": [],
+      "description": "The label from incoming profiles to match against discovered targets.",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {},
+  "exports": [
+    {
+      "name": "receiver",
+      "type": "ProfilesReceiver",
+      "capsules": [
+        "ProfilesReceiver"
+      ],
+      "description": "The receiver for profiles."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/pyroscope/pyroscope.enrich/",
+  "wiring": {
+    "accepts": [
+      "ProfilesReceiver"
+    ],
+    "provides": [
+      "ProfilesReceiver"
+    ]
+  }
+}

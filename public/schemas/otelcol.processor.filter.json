@@ -1,0 +1,258 @@
+{
+  "name": "otelcol.processor.filter",
+  "stage": "general-availability",
+  "summary": "otelcol.processor.filter filters out accepted telemetry data from other otelcol components using the OpenTelemetry Transformation Language (OTTL). If any of the OTTL statements evaluates to true, the telemetry data is dropped.",
+  "usage": "otelcol.processor.filter \"<LABEL>\" {\n  output {\n    metrics = [...]\n    logs    = [...]\n    traces  = [...]\n  }\n}",
+  "attributes": [
+    {
+      "name": "error_mode",
+      "type": "string",
+      "capsules": [],
+      "description": "How to react to errors if they occur while processing a statement.",
+      "default": "ignore",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "output"
+      ],
+      "description": "Configures where to send received telemetry data.",
+      "required": true
+    },
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    },
+    {
+      "path": [
+        "log_conditions"
+      ],
+      "description": "Inferred-context conditions for logs.",
+      "required": false
+    },
+    {
+      "path": [
+        "logs"
+      ],
+      "description": "Deprecated. Statements which filter logs. Use log_conditions instead.",
+      "required": false
+    },
+    {
+      "path": [
+        "metric_conditions"
+      ],
+      "description": "Inferred-context conditions for metrics.",
+      "required": false
+    },
+    {
+      "path": [
+        "metrics"
+      ],
+      "description": "Deprecated. Statements which filter metrics. Use metric_conditions instead.",
+      "required": false
+    },
+    {
+      "path": [
+        "trace_conditions"
+      ],
+      "description": "Inferred-context conditions for traces.",
+      "required": false
+    },
+    {
+      "path": [
+        "traces"
+      ],
+      "description": "Deprecated. Statements which filter traces. Use trace_conditions instead.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "output": {
+      "name": "output",
+      "description": "The output block configures a set of components to forward resulting telemetry data to.",
+      "attributes": [
+        {
+          "name": "logs",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send logs to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "metrics",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send metrics to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "traces",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send traces to.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "logs": {
+      "name": "logs",
+      "description": "The logs block is deprecated. Use log_conditions instead.",
+      "attributes": [
+        {
+          "name": "log_record",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of OTTL statements filtering OTLP metric.",
+          "required": false
+        }
+      ]
+    },
+    "metrics": {
+      "name": "metrics",
+      "description": "The metrics block is deprecated. Use metric_conditions instead.",
+      "attributes": [
+        {
+          "name": "datapoint",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of OTTL statements filtering OTLP metric datapoints.",
+          "required": false
+        },
+        {
+          "name": "metric",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of OTTL statements filtering OTLP metric.",
+          "required": false
+        }
+      ]
+    },
+    "traces": {
+      "name": "traces",
+      "description": "The traces block is deprecated. Use trace_conditions instead.",
+      "attributes": [
+        {
+          "name": "span",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of OTTL statements filtering OTLP spans.",
+          "required": false
+        },
+        {
+          "name": "spanevent",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of OTTL statements filtering OTLP span events.",
+          "required": false
+        }
+      ]
+    },
+    "trace_conditions": {
+      "name": "trace_conditions",
+      "description": "The trace_conditions block specifies inferred-context OTTL conditions for traces.",
+      "attributes": [
+        {
+          "name": "conditions",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of OTTL conditions.",
+          "required": true
+        },
+        {
+          "name": "context",
+          "type": "string",
+          "capsules": [],
+          "description": "OTTL context for evaluating conditions.",
+          "required": false
+        }
+      ]
+    },
+    "metric_conditions": {
+      "name": "metric_conditions",
+      "description": "The metric_conditions block specifies inferred-context OTTL conditions for metrics.",
+      "attributes": [
+        {
+          "name": "conditions",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of OTTL conditions.",
+          "required": true
+        },
+        {
+          "name": "context",
+          "type": "string",
+          "capsules": [],
+          "description": "OTTL context for evaluating conditions.",
+          "required": false
+        }
+      ]
+    },
+    "log_conditions": {
+      "name": "log_conditions",
+      "description": "The log_conditions block specifies inferred-context OTTL conditions for logs.",
+      "attributes": [
+        {
+          "name": "conditions",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of OTTL conditions.",
+          "required": true
+        },
+        {
+          "name": "context",
+          "type": "string",
+          "capsules": [],
+          "description": "OTTL context for evaluating conditions.",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "input",
+      "type": "otelcol.Consumer",
+      "capsules": [
+        "otelcol.Consumer"
+      ],
+      "description": "A value that other components can use to send telemetry data to."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.processor.filter/",
+  "wiring": {
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  }
+}

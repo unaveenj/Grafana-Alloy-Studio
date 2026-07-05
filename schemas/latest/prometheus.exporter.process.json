@@ -1,0 +1,107 @@
+{
+  "name": "prometheus.exporter.process",
+  "stage": "general-availability",
+  "summary": "The prometheus.exporter.process component embeds the process_exporter for collecting process stats from /proc.",
+  "usage": "prometheus.exporter.process \"<LABEL>\" {\n}",
+  "attributes": [
+    {
+      "name": "gather_smaps",
+      "type": "bool",
+      "capsules": [],
+      "description": "Gather metrics from the smaps file for a process.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "procfs_path",
+      "type": "string",
+      "capsules": [],
+      "description": "The procfs mount point.",
+      "default": "/proc",
+      "required": false
+    },
+    {
+      "name": "recheck_on_scrape",
+      "type": "bool",
+      "capsules": [],
+      "description": "Recheck process names on each scrape.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "remove_empty_groups",
+      "type": "bool",
+      "capsules": [],
+      "description": "Forget process groups with no processes.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "track_children",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to track a process' children.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "track_threads",
+      "type": "bool",
+      "capsules": [],
+      "description": "Report metrics for a process' individual threads.",
+      "default": "true",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {
+    "matcher": {
+      "name": "matcher",
+      "description": "Each matcher block configuration can match multiple processes, which are tracked as a single process \"group.\"",
+      "attributes": [
+        {
+          "name": "cmdline",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of regular expressions applied to the argv of the process.",
+          "required": false
+        },
+        {
+          "name": "comm",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of strings that match the base executable name for a process, truncated to 15 characters.",
+          "required": false
+        },
+        {
+          "name": "exe",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of strings that match argv[0] for a process.",
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "capsules": [],
+          "description": "The name to use for identifying the process group name in the metric.",
+          "default": "{{.ExeBase}}",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The targets that can be used to collect exporter metrics."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.process/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

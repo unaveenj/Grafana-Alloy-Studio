@@ -1,0 +1,341 @@
+{
+  "name": "otelcol.connector.spanmetrics",
+  "stage": "general-availability",
+  "summary": "otelcol.connector.spanmetrics accepts span data from other otelcol components and aggregates Request, Error, and Duration (R.E.D) OpenTelemetry metrics from the spans:",
+  "usage": "otelcol.connector.spanmetrics \"<LABEL>\" {\n  histogram {\n    ...\n  }\n\n  output {\n    metrics = [...]\n  }\n}",
+  "attributes": [
+    {
+      "name": "aggregation_temporality",
+      "type": "string",
+      "capsules": [],
+      "description": "Configures whether to reset the metrics after flushing.",
+      "default": "CUMULATIVE",
+      "required": false
+    },
+    {
+      "name": "dimensions_cache_size",
+      "type": "number",
+      "capsules": [],
+      "description": "(Deprecated: use aggregation_cardinality_limit instead) How many dimensions to cache.",
+      "default": "0",
+      "required": false
+    },
+    {
+      "name": "exclude_dimensions",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "List of dimensions to be excluded from the default set of dimensions.",
+      "default": "[]",
+      "required": false
+    },
+    {
+      "name": "metric_timestamp_cache_size",
+      "type": "number",
+      "capsules": [],
+      "description": "Controls the size of a cache used to keep track of the last time a metric was flushed.",
+      "default": "1000",
+      "required": false
+    },
+    {
+      "name": "metrics_expiration",
+      "type": "duration",
+      "capsules": [],
+      "description": "Time period after which metrics are considered stale and are removed from the cache.",
+      "default": "0s",
+      "required": false
+    },
+    {
+      "name": "metrics_flush_interval",
+      "type": "duration",
+      "capsules": [],
+      "description": "How often to flush generated metrics.",
+      "default": "60s",
+      "required": false
+    },
+    {
+      "name": "namespace",
+      "type": "string",
+      "capsules": [],
+      "description": "Metric namespace.",
+      "default": "traces.span.metrics",
+      "required": false
+    },
+    {
+      "name": "resource_metrics_cache_size",
+      "type": "number",
+      "capsules": [],
+      "description": "The size of the cache holding metrics for a service.",
+      "default": "1000",
+      "required": false
+    },
+    {
+      "name": "resource_metrics_key_attributes",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "Limits the resource attributes used to create the metrics.",
+      "default": "[]",
+      "required": false
+    },
+    {
+      "name": "aggregation_cardinality_limit",
+      "type": "number",
+      "capsules": [],
+      "description": "The maximum number of unique combinations of dimensions that will be tracked for metrics aggregation.",
+      "default": "0",
+      "required": false
+    },
+    {
+      "name": "include_instrumentation_scope",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "A list of instrumentation scope names to include from the traces.",
+      "default": "[]",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "histogram"
+      ],
+      "description": "Configures the histogram derived from spans durations.",
+      "required": true
+    },
+    {
+      "path": [
+        "histogram",
+        "dimension"
+      ],
+      "description": "Span event attributes to add as dimensions to the duration metric, _on top of_ the default ones and the ones configured in the top-level dimension block",
+      "required": false
+    },
+    {
+      "path": [
+        "histogram",
+        "explicit"
+      ],
+      "description": "Configuration for a histogram with explicit buckets.",
+      "required": false
+    },
+    {
+      "path": [
+        "histogram",
+        "exponential"
+      ],
+      "description": "Configuration for a histogram with exponential buckets.",
+      "required": false
+    },
+    {
+      "path": [
+        "output"
+      ],
+      "description": "Configures where to send telemetry data.",
+      "required": true
+    },
+    {
+      "path": [
+        "calls_dimension"
+      ],
+      "description": "Span event attributes to add as dimensions to the calls metric, _on top of_ the default ones and the ones configured in the top-level dimension block",
+      "required": false
+    },
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    },
+    {
+      "path": [
+        "dimension"
+      ],
+      "description": "Dimensions to be added in addition to the default ones.",
+      "required": false
+    },
+    {
+      "path": [
+        "events"
+      ],
+      "description": "Configures the events metric.",
+      "required": false
+    },
+    {
+      "path": [
+        "events",
+        "dimension"
+      ],
+      "description": "Span event attributes to add as dimensions to the events metric, _on top of_ the default ones and the ones configured in the top-level dimension block.",
+      "required": false
+    },
+    {
+      "path": [
+        "exemplars"
+      ],
+      "description": "Configures how to attach exemplars to histograms.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "histogram": {
+      "name": "histogram",
+      "description": "The histogram block configures the histogram derived from spans' durations.",
+      "attributes": [
+        {
+          "name": "disable",
+          "type": "bool",
+          "capsules": [],
+          "description": "Disable all histogram metrics.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "capsules": [],
+          "description": "Configures the histogram units.",
+          "default": "ms",
+          "required": false
+        }
+      ]
+    },
+    "output": {
+      "name": "output",
+      "description": "The output block configures a set of components to forward resulting telemetry data to.",
+      "attributes": [
+        {
+          "name": "metrics",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send metrics to.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "dimension": {
+      "name": "dimension",
+      "description": "The dimension block configures dimensions to be added in addition to the default ones.",
+      "attributes": [
+        {
+          "name": "name",
+          "type": "string",
+          "capsules": [],
+          "description": "Span attribute or resource attribute to look up.",
+          "required": true
+        },
+        {
+          "name": "default",
+          "type": "string",
+          "capsules": [],
+          "description": "Value to use if the attribute is missing.",
+          "required": false
+        }
+      ]
+    },
+    "calls_dimension": {
+      "name": "calls_dimension",
+      "description": "The attributes and behavior of the calls_dimension block match the dimension block.",
+      "attributes": []
+    },
+    "events": {
+      "name": "events",
+      "description": "The events block configures the events metric, which tracks span events.",
+      "attributes": [
+        {
+          "name": "enabled",
+          "type": "bool",
+          "capsules": [],
+          "description": "Enables all events metric.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "exemplars": {
+      "name": "exemplars",
+      "description": "The exemplars block configures how to attach exemplars to histograms.",
+      "attributes": [
+        {
+          "name": "enabled",
+          "type": "bool",
+          "capsules": [],
+          "description": "Configures whether to add exemplars to histograms.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "max_per_data_point",
+          "type": "number",
+          "capsules": [],
+          "description": "The maximum number of exemplars to attach to a single metric data point.",
+          "default": "5",
+          "required": false
+        }
+      ]
+    },
+    "exponential": {
+      "name": "exponential",
+      "description": "The exponential block configures a histogram with exponential buckets.",
+      "attributes": [
+        {
+          "name": "max_size",
+          "type": "number",
+          "capsules": [],
+          "description": "Maximum number of buckets per positive or negative number range.",
+          "default": "160",
+          "required": false
+        }
+      ]
+    },
+    "explicit": {
+      "name": "explicit",
+      "description": "The explicit block configures a histogram with explicit buckets.",
+      "attributes": [
+        {
+          "name": "buckets",
+          "type": "list(duration)",
+          "capsules": [],
+          "description": "List of histogram buckets.",
+          "default": "[\"2ms\", \"4ms\", \"6ms\", \"8ms\", \"10ms\", \"50ms\", \"100ms\", \"200ms\", \"400ms\", \"800ms\", \"1s\", \"1400ms\", \"2s\", \"5s\", \"10s\", \"15s\"]",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "input",
+      "type": "otelcol.Consumer",
+      "capsules": [
+        "otelcol.Consumer"
+      ],
+      "description": "A value that other components can use to send telemetry data to."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.connector.spanmetrics/",
+  "wiring": {
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  }
+}

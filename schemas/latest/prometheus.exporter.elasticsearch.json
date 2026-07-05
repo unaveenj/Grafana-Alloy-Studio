@@ -1,0 +1,181 @@
+{
+  "name": "prometheus.exporter.elasticsearch",
+  "stage": "general-availability",
+  "summary": "The prometheus.exporter.elasticsearch component embeds the elasticsearch_exporter for the collection of metrics from ElasticSearch servers.",
+  "usage": "prometheus.exporter.elasticsearch \"<LABEL>\" {\n    address = \"<ELASTICSEARCH_ADDRESS>\"\n}",
+  "attributes": [
+    {
+      "name": "address",
+      "type": "string",
+      "capsules": [],
+      "description": "HTTP API address of an Elasticsearch node.",
+      "default": "http://localhost:9200",
+      "required": false
+    },
+    {
+      "name": "aliases",
+      "type": "bool",
+      "capsules": [],
+      "description": "Include informational aliases metrics.",
+      "required": false
+    },
+    {
+      "name": "all",
+      "type": "bool",
+      "capsules": [],
+      "description": "Export stats for all nodes in the cluster. If used, this flag overrides the flag node.",
+      "required": false
+    },
+    {
+      "name": "ca",
+      "type": "string",
+      "capsules": [],
+      "description": "Path to PEM file that contains trusted Certificate Authorities for the Elasticsearch connection.",
+      "required": false
+    },
+    {
+      "name": "client_cert",
+      "type": "string",
+      "capsules": [],
+      "description": "Path to PEM file that contains the corresponding cert for the private key to connect to Elasticsearch.",
+      "required": false
+    },
+    {
+      "name": "client_private_key",
+      "type": "string",
+      "capsules": [],
+      "description": "Path to PEM file that contains the private key for client auth when connecting to Elasticsearch.",
+      "required": false
+    },
+    {
+      "name": "cluster_settings",
+      "type": "bool",
+      "capsules": [],
+      "description": "Export stats for cluster settings.",
+      "required": false
+    },
+    {
+      "name": "clusterinfo_interval",
+      "type": "duration",
+      "capsules": [],
+      "description": "Cluster info update interval for the cluster label.",
+      "default": "5m",
+      "required": false
+    },
+    {
+      "name": "data_stream",
+      "type": "bool",
+      "capsules": [],
+      "description": "Export stats for Data Streams.",
+      "required": false
+    },
+    {
+      "name": "indices_settings",
+      "type": "bool",
+      "capsules": [],
+      "description": "Export stats for settings of all indices of the cluster.",
+      "required": false
+    },
+    {
+      "name": "indices",
+      "type": "bool",
+      "capsules": [],
+      "description": "Export stats for indices in the cluster.",
+      "required": false
+    },
+    {
+      "name": "node",
+      "type": "string",
+      "capsules": [],
+      "description": "Node's name of which metrics should be exposed",
+      "required": false
+    },
+    {
+      "name": "shards",
+      "type": "bool",
+      "capsules": [],
+      "description": "Export stats for shards in the cluster (implies indices).",
+      "required": false
+    },
+    {
+      "name": "slm",
+      "type": "bool",
+      "capsules": [],
+      "description": "Export stats for SLM (Snapshot Lifecycle Management).",
+      "required": false
+    },
+    {
+      "name": "snapshots",
+      "type": "bool",
+      "capsules": [],
+      "description": "Export stats for the cluster snapshots.",
+      "required": false
+    },
+    {
+      "name": "ssl_skip_verify",
+      "type": "bool",
+      "capsules": [],
+      "description": "Skip SSL verification when connecting to Elasticsearch.",
+      "required": false
+    },
+    {
+      "name": "timeout",
+      "type": "duration",
+      "capsules": [],
+      "description": "Timeout for trying to get stats from Elasticsearch.",
+      "default": "5s",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "basic_auth"
+      ],
+      "description": "Configure basic_auth for authenticating to the endpoint.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "basic_auth": {
+      "name": "basic_auth",
+      "description": "password and password_file are mutually exclusive, and only one can be provided inside a basic_auth block.",
+      "attributes": [
+        {
+          "name": "password_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing the basic auth password.",
+          "required": false
+        },
+        {
+          "name": "password",
+          "type": "secret",
+          "capsules": [],
+          "description": "Basic auth password.",
+          "required": false
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "capsules": [],
+          "description": "Basic auth username.",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The targets that can be used to collect exporter metrics."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.elasticsearch/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

@@ -1,0 +1,909 @@
+{
+  "name": "otelcol.receiver.kafka",
+  "stage": "general-availability",
+  "summary": "otelcol.receiver.kafka accepts telemetry data from a Kafka broker and forwards it to other otelcol.* components.",
+  "usage": "otelcol.receiver.kafka \"<LABEL>\" {\n  brokers          = [\"<BROKER_ADDR>\"]\n  protocol_version = \"<PROTOCOL_VERSION>\"\n\n  output {\n    metrics = [...]\n    logs    = [...]\n    traces  = [...]\n  }\n}",
+  "attributes": [
+    {
+      "name": "brokers",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "Kafka brokers to connect to.",
+      "default": "[]",
+      "required": true
+    },
+    {
+      "name": "protocol_version",
+      "type": "string",
+      "capsules": [],
+      "description": "Kafka protocol version to use.",
+      "default": "",
+      "required": true
+    },
+    {
+      "name": "client_id",
+      "type": "string",
+      "capsules": [],
+      "description": "Consumer client ID to use.",
+      "default": "otel-collector",
+      "required": false
+    },
+    {
+      "name": "conn_idle_timeout",
+      "type": "duration",
+      "capsules": [],
+      "description": "Time after which idle connections are not reused and may be closed.",
+      "default": "9m",
+      "required": false
+    },
+    {
+      "name": "encoding",
+      "type": "string",
+      "capsules": [],
+      "description": "(Deprecated) Encoding of payload read from Kafka.",
+      "default": "otlp_proto",
+      "required": false
+    },
+    {
+      "name": "group_id",
+      "type": "string",
+      "capsules": [],
+      "description": "Consumer group to consume messages from.",
+      "default": "otel-collector",
+      "required": false
+    },
+    {
+      "name": "group_instance_id",
+      "type": "string",
+      "capsules": [],
+      "description": "A unique identifier for the consumer instance within a consumer group.",
+      "default": "",
+      "required": false
+    },
+    {
+      "name": "group_rebalance_strategy",
+      "type": "string",
+      "capsules": [],
+      "description": "The strategy used to assign partitions to consumers within a consumer group.",
+      "default": "range",
+      "required": false
+    },
+    {
+      "name": "heartbeat_interval",
+      "type": "duration",
+      "capsules": [],
+      "description": "The expected time between heartbeats to the consumer coordinator when using Kafka group management.",
+      "default": "3s",
+      "required": false
+    },
+    {
+      "name": "initial_offset",
+      "type": "string",
+      "capsules": [],
+      "description": "Initial offset to use if no offset was previously committed.",
+      "default": "latest",
+      "required": false
+    },
+    {
+      "name": "max_fetch_size",
+      "type": "int",
+      "capsules": [],
+      "description": "The maximum number of message bytes to fetch in a request.",
+      "default": "1048576",
+      "required": false
+    },
+    {
+      "name": "max_fetch_wait",
+      "type": "duration",
+      "capsules": [],
+      "description": "The maximum amount of time the broker should wait for min_fetch_size bytes to be available before returning anyway.",
+      "default": "250ms",
+      "required": false
+    },
+    {
+      "name": "max_partition_fetch_size",
+      "type": "int",
+      "capsules": [],
+      "description": "The default number of message bytes to fetch per partition in a request.",
+      "default": "1048576",
+      "required": false
+    },
+    {
+      "name": "min_fetch_size",
+      "type": "int",
+      "capsules": [],
+      "description": "The minimum number of message bytes to fetch in a request.",
+      "default": "1",
+      "required": false
+    },
+    {
+      "name": "rack_id",
+      "type": "string",
+      "capsules": [],
+      "description": "The rack identifier for this client. Used for rack-aware replica selection when supported by the brokers.",
+      "default": "",
+      "required": false
+    },
+    {
+      "name": "resolve_canonical_bootstrap_servers_only",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to resolve then reverse-lookup broker IP addresses during startup. Deprecated: now a no-op after the upstream Kafka client migration from sarama to franz-go.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "session_timeout",
+      "type": "duration",
+      "capsules": [],
+      "description": "The request timeout for detecting client failures when using Kafka group management.",
+      "default": "10s",
+      "required": false
+    },
+    {
+      "name": "use_leader_epoch",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to use leader epoch for log truncation detection (KIP-320).",
+      "default": "true",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "output"
+      ],
+      "description": "Configures where to send received telemetry data.",
+      "required": true
+    },
+    {
+      "path": [
+        "authentication"
+      ],
+      "description": "Configures authentication for connecting to Kafka brokers.",
+      "required": false
+    },
+    {
+      "path": [
+        "authentication",
+        "kerberos"
+      ],
+      "description": "Authenticates against Kafka brokers with Kerberos.",
+      "required": false
+    },
+    {
+      "path": [
+        "authentication",
+        "plaintext"
+      ],
+      "description": "(Deprecated) Authenticates against Kafka brokers with plaintext.",
+      "required": false
+    },
+    {
+      "path": [
+        "authentication",
+        "sasl"
+      ],
+      "description": "Authenticates against Kafka brokers with SASL.",
+      "required": false
+    },
+    {
+      "path": [
+        "authentication",
+        "sasl",
+        "aws_msk"
+      ],
+      "description": "Additional SASL parameters when using AWS_MSK_IAM_OAUTHBEARER.",
+      "required": false
+    },
+    {
+      "path": [
+        "authentication",
+        "tls"
+      ],
+      "description": "(Deprecated) Configures TLS for connecting to the Kafka brokers.",
+      "required": false
+    },
+    {
+      "path": [
+        "authentication",
+        "tls",
+        "tpm"
+      ],
+      "description": "Configures TPM settings for the TLS key_file.",
+      "required": false
+    },
+    {
+      "path": [
+        "autocommit"
+      ],
+      "description": "Configures how to automatically commit updated topic offsets to back to the Kafka brokers.",
+      "required": false
+    },
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics which this component generates to monitor its state.",
+      "required": false
+    },
+    {
+      "path": [
+        "logs"
+      ],
+      "description": "Configures how to send logs to Kafka brokers.",
+      "required": false
+    },
+    {
+      "path": [
+        "error_backoff"
+      ],
+      "description": "Configures how to handle errors when receiving messages from Kafka.",
+      "required": false
+    },
+    {
+      "path": [
+        "header_extraction"
+      ],
+      "description": "Extract headers from Kafka records.",
+      "required": false
+    },
+    {
+      "path": [
+        "message_marking"
+      ],
+      "description": "Configures when Kafka messages are marked as read.",
+      "required": false
+    },
+    {
+      "path": [
+        "metadata"
+      ],
+      "description": "Configures how to retrieve metadata from Kafka brokers.",
+      "required": false
+    },
+    {
+      "path": [
+        "metadata",
+        "retry"
+      ],
+      "description": "Configures how to retry metadata retrieval.",
+      "required": false
+    },
+    {
+      "path": [
+        "metrics"
+      ],
+      "description": "Configures how to send metrics to Kafka brokers.",
+      "required": false
+    },
+    {
+      "path": [
+        "traces"
+      ],
+      "description": "Configures how to send traces to Kafka brokers.",
+      "required": false
+    },
+    {
+      "path": [
+        "tls[]"
+      ],
+      "description": "Configures TLS for connecting to the Kafka brokers.",
+      "required": false
+    },
+    {
+      "path": [
+        "tls",
+        "tpm"
+      ],
+      "description": "Configures TPM settings for the TLS key_file.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "output": {
+      "name": "output",
+      "description": "The output block configures a set of components to forward resulting telemetry data to.",
+      "attributes": [
+        {
+          "name": "logs",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send logs to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "metrics",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send metrics to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "traces",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send traces to.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "logs": {
+      "name": "logs",
+      "description": "The logs block configures how to receive logs from Kafka brokers.",
+      "attributes": [
+        {
+          "name": "encoding",
+          "type": "string",
+          "capsules": [],
+          "description": "The encoding for logs. Refer to Supported encodings.",
+          "default": "otlp_proto",
+          "required": false
+        },
+        {
+          "name": "topic",
+          "type": "string",
+          "capsules": [],
+          "description": "(Deprecated: use topics instead) The name of the Kafka topic on which logs will be received.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "topics",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "The names of the Kafka topics on which logs will be received.",
+          "default": "[\"otlp_logs\"]",
+          "required": false
+        }
+      ]
+    },
+    "metrics": {
+      "name": "metrics",
+      "description": "The metrics block configures how to receive metrics from Kafka brokers.",
+      "attributes": [
+        {
+          "name": "encoding",
+          "type": "string",
+          "capsules": [],
+          "description": "The encoding for logs. Refer to Supported encodings.",
+          "default": "otlp_proto",
+          "required": false
+        },
+        {
+          "name": "topic",
+          "type": "string",
+          "capsules": [],
+          "description": "(Deprecated: use topics instead) The name of the Kafka topic on which metrics will be received.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "topics",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "The names of the Kafka topics on which metrics will be received.",
+          "default": "[\"otlp_metrics\"]",
+          "required": false
+        }
+      ]
+    },
+    "traces": {
+      "name": "traces",
+      "description": "The traces block configures how to receive traces from Kafka brokers.",
+      "attributes": [
+        {
+          "name": "encoding",
+          "type": "string",
+          "capsules": [],
+          "description": "The encoding for logs. Refer to Supported encodings.",
+          "default": "otlp_proto",
+          "required": false
+        },
+        {
+          "name": "topic",
+          "type": "string",
+          "capsules": [],
+          "description": "(Deprecated: use topics instead) The name of the Kafka topic on which traces will be received.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "topics",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "The names of the Kafka topics on which traces will be received.",
+          "default": "[\"otlp_spans\"]",
+          "required": false
+        }
+      ]
+    },
+    "authentication": {
+      "name": "authentication",
+      "description": "The authentication block holds the definition of different authentication mechanisms to use when connecting to Kafka brokers.",
+      "attributes": []
+    },
+    "kerberos": {
+      "name": "kerberos",
+      "description": "The kerberos block configures Kerberos authentication against the Kafka broker.",
+      "attributes": [
+        {
+          "name": "config_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to Kerberos location, for example, /etc/krb5.conf.",
+          "required": false
+        },
+        {
+          "name": "disable_fast_negotiation",
+          "type": "bool",
+          "capsules": [],
+          "description": "Disable PA-FX-FAST negotiation.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "keytab_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to keytab file, for example, /etc/security/kafka.keytab.",
+          "required": false
+        },
+        {
+          "name": "password",
+          "type": "secret",
+          "capsules": [],
+          "description": "Kerberos password to authenticate with.",
+          "required": false
+        },
+        {
+          "name": "realm",
+          "type": "string",
+          "capsules": [],
+          "description": "Kerberos realm.",
+          "required": false
+        },
+        {
+          "name": "service_name",
+          "type": "string",
+          "capsules": [],
+          "description": "Kerberos service name.",
+          "required": false
+        },
+        {
+          "name": "use_keytab",
+          "type": "string",
+          "capsules": [],
+          "description": "Enables using keytab instead of password.",
+          "required": false
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "capsules": [],
+          "description": "Kerberos username to authenticate as.",
+          "required": true
+        }
+      ]
+    },
+    "plaintext": {
+      "name": "plaintext",
+      "description": "The plaintext block has been deprecated.",
+      "attributes": [
+        {
+          "name": "password",
+          "type": "secret",
+          "capsules": [],
+          "description": "Password to use for plain text authentication.",
+          "required": true
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "capsules": [],
+          "description": "Username to use for plain text authentication.",
+          "required": true
+        }
+      ]
+    },
+    "sasl": {
+      "name": "sasl",
+      "description": "The sasl block configures SASL authentication against Kafka brokers.",
+      "attributes": [
+        {
+          "name": "mechanism",
+          "type": "string",
+          "capsules": [],
+          "description": "SASL mechanism to use when authenticating.",
+          "required": true
+        },
+        {
+          "name": "password",
+          "type": "secret",
+          "capsules": [],
+          "description": "Password to use for SASL authentication.",
+          "required": true
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "capsules": [],
+          "description": "Username to use for SASL authentication.",
+          "required": true
+        },
+        {
+          "name": "version",
+          "type": "number",
+          "capsules": [],
+          "description": "Version of the SASL Protocol to use when authenticating.",
+          "default": "0",
+          "required": false
+        }
+      ]
+    },
+    "aws_msk": {
+      "name": "aws_msk",
+      "description": "The aws_msk block configures extra parameters for SASL authentication when using the AWS_MSK_IAM_OAUTHBEARER mechanisms.",
+      "attributes": [
+        {
+          "name": "region",
+          "type": "string",
+          "capsules": [],
+          "description": "AWS region the MSK cluster is based in.",
+          "required": true
+        }
+      ]
+    },
+    "tls": {
+      "name": "tls",
+      "description": "The tls block configures TLS settings used for connecting to the Kafka brokers.",
+      "attributes": [
+        {
+          "name": "ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the CA file.",
+          "required": false
+        },
+        {
+          "name": "ca_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "CA PEM-encoded text to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "cert_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the TLS certificate.",
+          "required": false
+        },
+        {
+          "name": "cert_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "cipher_suites",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of TLS cipher suites that the TLS transport can use.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "curve_preferences",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Set of elliptic curves to use in a handshake.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "include_system_ca_certs_pool",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to load the system certificate authorities pool alongside the certificate authority.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "insecure_skip_verify",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Ignores insecure server TLS certificates.",
+          "required": false
+        },
+        {
+          "name": "insecure",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Disables TLS when connecting to the configured server.",
+          "required": false
+        },
+        {
+          "name": "key_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the TLS certificate key.",
+          "required": false
+        },
+        {
+          "name": "key_pem",
+          "type": "secret",
+          "capsules": [],
+          "description": "Key PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "max_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Maximum acceptable TLS version for connections.",
+          "default": "TLS 1.3",
+          "required": false
+        },
+        {
+          "name": "min_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Minimum acceptable TLS version for connections.",
+          "default": "TLS 1.2",
+          "required": false
+        },
+        {
+          "name": "reload_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "The duration after which the certificate is reloaded.",
+          "default": "0s",
+          "required": false
+        },
+        {
+          "name": "server_name",
+          "type": "string",
+          "capsules": [],
+          "description": "Verifies the hostname of server certificates when set.",
+          "required": false
+        }
+      ]
+    },
+    "tpm": {
+      "name": "tpm",
+      "description": "The tpm block configures retrieving the TLS key_file from a trusted device.",
+      "attributes": [
+        {
+          "name": "auth",
+          "type": "string",
+          "capsules": [],
+          "description": "The authorization value used to authenticate the TPM device.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "enabled",
+          "type": "bool",
+          "capsules": [],
+          "description": "Load the tls.key_file from TPM.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "owner_auth",
+          "type": "string",
+          "capsules": [],
+          "description": "The owner authorization value used to authenticate the TPM device.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the TPM device or Unix domain socket.",
+          "default": "",
+          "required": false
+        }
+      ]
+    },
+    "autocommit": {
+      "name": "autocommit",
+      "description": "The autocommit block configures how to automatically commit updated topic offsets back to the Kafka brokers.",
+      "attributes": [
+        {
+          "name": "enable",
+          "type": "bool",
+          "capsules": [],
+          "description": "Enable autocommitting updated topic offsets.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "How frequently to autocommit.",
+          "default": "1s",
+          "required": false
+        }
+      ]
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "error_backoff": {
+      "name": "error_backoff",
+      "description": "The error_backoff block configures how failed requests to Kafka are retried.",
+      "attributes": [
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Enables retrying failed requests.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "initial_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "Initial time to wait before retrying a failed request.",
+          "default": "0s",
+          "required": false
+        },
+        {
+          "name": "max_elapsed_time",
+          "type": "duration",
+          "capsules": [],
+          "description": "Maximum time to wait before discarding a failed batch.",
+          "default": "0s",
+          "required": false
+        },
+        {
+          "name": "max_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "Maximum time to wait between retries.",
+          "default": "0s",
+          "required": false
+        },
+        {
+          "name": "multiplier",
+          "type": "number",
+          "capsules": [],
+          "description": "Factor to grow wait time before retrying.",
+          "default": "0",
+          "required": false
+        },
+        {
+          "name": "randomization_factor",
+          "type": "number",
+          "capsules": [],
+          "description": "Factor to randomize wait time before retrying.",
+          "default": "0",
+          "required": false
+        }
+      ]
+    },
+    "header_extraction": {
+      "name": "header_extraction",
+      "description": "The header_extraction block configures how to extract headers from Kafka records.",
+      "attributes": [
+        {
+          "name": "extract_headers",
+          "type": "bool",
+          "capsules": [],
+          "description": "Enables attaching header fields to resource attributes.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "headers",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of headers to extract from the Kafka record.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "message_marking": {
+      "name": "message_marking",
+      "description": "The message_marking block configures when Kafka messages are marked as read.",
+      "attributes": [
+        {
+          "name": "after_execution",
+          "type": "bool",
+          "capsules": [],
+          "description": "Mark messages after forwarding telemetry data to other components.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "include_unsuccessful",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether failed forwards should be marked as read.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "metadata": {
+      "name": "metadata",
+      "description": "The metadata block configures how to retrieve and store metadata from the Kafka broker.",
+      "attributes": [
+        {
+          "name": "full",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether to maintain a full set of metadata.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "refresh_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "The frequency at which cluster metadata is refreshed.",
+          "default": "10m",
+          "required": false
+        }
+      ]
+    },
+    "retry": {
+      "name": "retry",
+      "description": "The retry block configures how to retry retrieving metadata when retrieval fails.",
+      "attributes": [
+        {
+          "name": "backoff",
+          "type": "duration",
+          "capsules": [],
+          "description": "Time to wait between retries.",
+          "default": "250ms",
+          "required": false
+        },
+        {
+          "name": "max_retries",
+          "type": "number",
+          "capsules": [],
+          "description": "How many times to reattempt retrieving metadata.",
+          "default": "3",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.receiver.kafka/",
+  "wiring": {
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  }
+}

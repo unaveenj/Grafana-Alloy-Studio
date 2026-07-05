@@ -1,0 +1,237 @@
+{
+  "name": "prometheus.exporter.mysql",
+  "stage": "general-availability",
+  "summary": "The prometheus.exporter.mysql component embeds the mysqld_exporter for collecting stats from a MySQL server.",
+  "usage": "prometheus.exporter.mysql \"<LABEL>\" {\n    data_source_name = \"<DATA_SOURCE_NAME>\"\n}",
+  "attributes": [
+    {
+      "name": "data_source_name",
+      "type": "secret",
+      "capsules": [],
+      "description": "Data Source Name for the MySQL server to connect to.",
+      "required": true
+    },
+    {
+      "name": "disable_collectors",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "A list of collectors to disable from the default set.",
+      "required": false
+    },
+    {
+      "name": "enable_collectors",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "A list of collectors to enable on top of the default set.",
+      "required": false
+    },
+    {
+      "name": "enable_lock_wait_timeout",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to enable the lock_wait_timeout parameter.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "lock_wait_timeout",
+      "type": "int",
+      "capsules": [],
+      "description": "Timeout, in seconds, to acquire a metadata lock.",
+      "default": "2",
+      "required": false
+    },
+    {
+      "name": "log_slow_filter",
+      "type": "bool",
+      "capsules": [],
+      "description": "Used to avoid queries from scrapes being logged in the slow query log.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "set_collectors",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "A list of collectors to run. Fully overrides the default set.",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {
+    "heartbeat": {
+      "name": "heartbeat",
+      "description": "",
+      "attributes": [
+        {
+          "name": "database",
+          "type": "string",
+          "capsules": [],
+          "description": "Database to collect heartbeat data from.",
+          "default": "heartbeat",
+          "required": false
+        },
+        {
+          "name": "table",
+          "type": "string",
+          "capsules": [],
+          "description": "Table to collect heartbeat data from.",
+          "default": "heartbeat",
+          "required": false
+        },
+        {
+          "name": "utc",
+          "type": "bool",
+          "capsules": [],
+          "description": "Use UTC for timestamps of the current server. pt-heartbeat is called with --utc.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "info_schema.processlist": {
+      "name": "info_schema.processlist",
+      "description": "",
+      "attributes": [
+        {
+          "name": "min_time",
+          "type": "int",
+          "capsules": [],
+          "description": "Minimum time a thread must be in each state to be counted.",
+          "default": "0",
+          "required": false
+        },
+        {
+          "name": "processes_by_host",
+          "type": "bool",
+          "capsules": [],
+          "description": "Enable collecting the number of processes by host.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "processes_by_user",
+          "type": "bool",
+          "capsules": [],
+          "description": "Enable collecting the number of processes by user.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "info_schema.tables": {
+      "name": "info_schema.tables",
+      "description": "",
+      "attributes": [
+        {
+          "name": "databases",
+          "type": "string",
+          "capsules": [],
+          "description": "The list of databases to collect table stats for, or \"*\" for all.",
+          "default": "*",
+          "required": false
+        }
+      ]
+    },
+    "mysql.user": {
+      "name": "mysql.user",
+      "description": "",
+      "attributes": [
+        {
+          "name": "privileges",
+          "type": "bool",
+          "capsules": [],
+          "description": "Enable collecting user privileges from mysql.user.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "perf_schema.eventsstatements": {
+      "name": "perf_schema.eventsstatements",
+      "description": "",
+      "attributes": [
+        {
+          "name": "exclude_schemas",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of schemas to exclude from events statements collection.",
+          "required": false
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "capsules": [],
+          "description": "Limit the number of events statements digests, in descending order by last_seen.",
+          "default": "250",
+          "required": false
+        },
+        {
+          "name": "text_limit",
+          "type": "int",
+          "capsules": [],
+          "description": "Maximum length of the normalized statement text.",
+          "default": "120",
+          "required": false
+        },
+        {
+          "name": "time_limit",
+          "type": "int",
+          "capsules": [],
+          "description": "Limit how old, in seconds, the last_seen events statements can be.",
+          "default": "86400",
+          "required": false
+        }
+      ]
+    },
+    "perf_schema.file_instances": {
+      "name": "perf_schema.file_instances",
+      "description": "Refer to the MySQL documentation for more detailed information about the tables used in perf_schema_file_instances_filter and perf_schema_file_instances_remove_prefix.",
+      "attributes": [
+        {
+          "name": "filter",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression to select rows in performance_schema.file_summary_by_instance.",
+          "default": ".*",
+          "required": false
+        },
+        {
+          "name": "remove_prefix",
+          "type": "string",
+          "capsules": [],
+          "description": "Prefix to trim away from file_name.",
+          "default": "/var/lib/mysql",
+          "required": false
+        }
+      ]
+    },
+    "perf_schema.memory_events": {
+      "name": "perf_schema.memory_events",
+      "description": "",
+      "attributes": [
+        {
+          "name": "remove_prefix",
+          "type": "string",
+          "capsules": [],
+          "description": "Prefix to trim away from performance_schema.memory_summary_global_by_event_name.",
+          "default": "memory/",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The targets that can be used to collect exporter metrics."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.mysql/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

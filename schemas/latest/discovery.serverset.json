@@ -1,0 +1,45 @@
+{
+  "name": "discovery.serverset",
+  "stage": "general-availability",
+  "summary": "discovery.serverset discovers Serversets stored in Zookeeper and exposes them as targets. Serversets are commonly used by Finagle and Aurora.",
+  "usage": "discovery.serverset \"<LABEL>\" {\n    servers = \"<SERVERS_LIST>\"\n    paths   = \"<ZOOKEEPER_PATHS_LIST>\"\n}",
+  "attributes": [
+    {
+      "name": "paths",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "The Zookeeper paths to discover Serversets from.",
+      "required": true
+    },
+    {
+      "name": "servers",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "The Zookeeper servers to connect to.",
+      "required": true
+    },
+    {
+      "name": "timeout",
+      "type": "duration",
+      "capsules": [],
+      "description": "The Zookeeper session timeout",
+      "default": "10s",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {},
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The set of targets discovered."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/discovery/discovery.serverset/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

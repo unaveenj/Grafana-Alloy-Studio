@@ -1,0 +1,124 @@
+{
+  "name": "prometheus.exporter.oracledb",
+  "stage": "general-availability",
+  "summary": "The prometheus.exporter.oracledb component embeds oracledb_exporter for collecting statistics from one or more OracleDB servers.",
+  "usage": "prometheus.exporter.oracledb \"<LABEL>\" {\n    connection_string = \"<CONNECTION_STRING>\"\n}",
+  "attributes": [
+    {
+      "name": "connection_string",
+      "type": "secret",
+      "capsules": [],
+      "description": "(Deprecated) The connection string used to connect to an Oracle Database. Required when no database blocks are set.",
+      "required": false
+    },
+    {
+      "name": "custom_metrics",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "The paths to the custom metrics files. (TOML format)",
+      "required": false
+    },
+    {
+      "name": "default_metrics",
+      "type": "string",
+      "capsules": [],
+      "description": "The path to the default metrics file. (TOML format)",
+      "required": false
+    },
+    {
+      "name": "max_idle_conns",
+      "type": "int",
+      "capsules": [],
+      "description": "Number of maximum idle connections in the connection pool.",
+      "default": "0",
+      "required": false
+    },
+    {
+      "name": "max_open_conns",
+      "type": "int",
+      "capsules": [],
+      "description": "Number of maximum open connections in the connection pool.",
+      "default": "10",
+      "required": false
+    },
+    {
+      "name": "password",
+      "type": "secret",
+      "capsules": [],
+      "description": "(Deprecated) The password to use for authentication to the Oracle Database.",
+      "required": false
+    },
+    {
+      "name": "query_timeout",
+      "type": "int",
+      "capsules": [],
+      "description": "The query timeout in seconds.",
+      "default": "5",
+      "required": false
+    },
+    {
+      "name": "username",
+      "type": "string",
+      "capsules": [],
+      "description": "(Deprecated) The username to use for authentication to the Oracle Database.",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {
+    "database": {
+      "name": "database",
+      "description": "The database block configures a single Oracle target when using multi-database mode.",
+      "attributes": [
+        {
+          "name": "name",
+          "type": "string",
+          "capsules": [],
+          "description": "Unique name for this database target.",
+          "required": true
+        },
+        {
+          "name": "connection_string",
+          "type": "secret",
+          "capsules": [],
+          "description": "Connection string for this database (same formats as top-level).",
+          "required": true
+        },
+        {
+          "name": "labels",
+          "type": "map(string)",
+          "capsules": [],
+          "description": "Optional extra labels applied to metrics from this database.",
+          "required": false
+        },
+        {
+          "name": "password",
+          "type": "secret",
+          "capsules": [],
+          "description": "Password when not embedded in connection_string.",
+          "required": false
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "capsules": [],
+          "description": "Username when not embedded in connection_string.",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The targets that can be used to collect exporter metrics."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.oracledb/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

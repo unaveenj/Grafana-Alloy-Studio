@@ -1,0 +1,521 @@
+{
+  "name": "otelcol.exporter.otlp",
+  "stage": "general-availability",
+  "summary": "otelcol.exporter.otlp accepts telemetry data from other otelcol components and writes them over the network using the OTLP gRPC protocol.",
+  "usage": "otelcol.exporter.otlp \"<LABEL>\" {\n  client {\n    endpoint = \"<HOST>:<PORT>\"\n  }\n}",
+  "attributes": [
+    {
+      "name": "timeout",
+      "type": "duration",
+      "capsules": [],
+      "description": "Time to wait before marking a request as failed.",
+      "default": "5s",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "client"
+      ],
+      "description": "Configures the gRPC client to send telemetry data to.",
+      "required": true
+    },
+    {
+      "path": [
+        "client",
+        "keepalive"
+      ],
+      "description": "Configures keepalive settings for the gRPC client.",
+      "required": false
+    },
+    {
+      "path": [
+        "client",
+        "tls"
+      ],
+      "description": "Configures TLS for the gRPC client.",
+      "required": false
+    },
+    {
+      "path": [
+        "client",
+        "tls",
+        "tpm"
+      ],
+      "description": "Configures TPM settings for the TLS key_file.",
+      "required": false
+    },
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    },
+    {
+      "path": [
+        "retry_on_failure"
+      ],
+      "description": "Configures retry mechanism for failed requests.",
+      "required": false
+    },
+    {
+      "path": [
+        "sending_queue"
+      ],
+      "description": "Configures batching of data before sending.",
+      "required": false
+    },
+    {
+      "path": [
+        "sending_queue",
+        "batch"
+      ],
+      "description": "Configures batching requests based on a timeout and a minimum number of items.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "client": {
+      "name": "client",
+      "description": "The client block configures the gRPC client used by the component.",
+      "attributes": [
+        {
+          "name": "endpoint",
+          "type": "string",
+          "capsules": [],
+          "description": "host:port to send telemetry data to.",
+          "required": true
+        },
+        {
+          "name": "auth",
+          "type": "capsule(otelcol.Handler)",
+          "capsules": [],
+          "description": "Handler from an otelcol.auth component to use for authenticating requests.",
+          "required": false
+        },
+        {
+          "name": "authority",
+          "type": "string",
+          "capsules": [],
+          "description": "Overrides the default :authority header in gRPC requests from the gRPC client.",
+          "required": false
+        },
+        {
+          "name": "balancer_name",
+          "type": "string",
+          "capsules": [],
+          "description": "Which gRPC client-side load balancer to use for requests.",
+          "default": "round_robin",
+          "required": false
+        },
+        {
+          "name": "compression",
+          "type": "string",
+          "capsules": [],
+          "description": "Compression mechanism to use for requests.",
+          "default": "gzip",
+          "required": false
+        },
+        {
+          "name": "headers",
+          "type": "map(string)",
+          "capsules": [],
+          "description": "Additional headers to send with the request.",
+          "default": "{}",
+          "required": false
+        },
+        {
+          "name": "read_buffer_size",
+          "type": "string",
+          "capsules": [],
+          "description": "Size of the read buffer the gRPC client to use for reading server responses.",
+          "required": false
+        },
+        {
+          "name": "wait_for_ready",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Waits for gRPC connection to be in the READY state before sending data.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "write_buffer_size",
+          "type": "string",
+          "capsules": [],
+          "description": "Size of the write buffer the gRPC client to use for writing requests.",
+          "default": "512KiB",
+          "required": false
+        }
+      ]
+    },
+    "keepalive": {
+      "name": "keepalive",
+      "description": "The keepalive block configures keepalive settings for gRPC client connections.",
+      "attributes": [
+        {
+          "name": "ping_wait",
+          "type": "duration",
+          "capsules": [],
+          "description": "How often to ping the server after no activity.",
+          "required": false
+        },
+        {
+          "name": "ping_response_timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "Time to wait before closing inactive connections if the server doesn't respond to a ping.",
+          "required": false
+        },
+        {
+          "name": "ping_without_stream",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Send pings even if there is no active stream request.",
+          "required": false
+        }
+      ]
+    },
+    "tls": {
+      "name": "tls",
+      "description": "The tls block configures TLS settings used for the connection to the gRPC",
+      "attributes": [
+        {
+          "name": "ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the CA file.",
+          "required": false
+        },
+        {
+          "name": "ca_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "CA PEM-encoded text to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "cert_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the TLS certificate.",
+          "required": false
+        },
+        {
+          "name": "cert_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "cipher_suites",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of TLS cipher suites that the TLS transport can use.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "curve_preferences",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Set of elliptic curves to use in a handshake.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "include_system_ca_certs_pool",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to load the system certificate authorities pool alongside the certificate authority.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "insecure_skip_verify",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Ignores insecure server TLS certificates.",
+          "required": false
+        },
+        {
+          "name": "insecure",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Disables TLS when connecting to the configured server.",
+          "required": false
+        },
+        {
+          "name": "key_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the TLS certificate key.",
+          "required": false
+        },
+        {
+          "name": "key_pem",
+          "type": "secret",
+          "capsules": [],
+          "description": "Key PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "max_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Maximum acceptable TLS version for connections.",
+          "default": "TLS 1.3",
+          "required": false
+        },
+        {
+          "name": "min_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Minimum acceptable TLS version for connections.",
+          "default": "TLS 1.2",
+          "required": false
+        },
+        {
+          "name": "reload_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "The duration after which the certificate is reloaded.",
+          "default": "0s",
+          "required": false
+        },
+        {
+          "name": "server_name",
+          "type": "string",
+          "capsules": [],
+          "description": "Verifies the hostname of server certificates when set.",
+          "required": false
+        }
+      ]
+    },
+    "tpm": {
+      "name": "tpm",
+      "description": "The tpm block configures retrieving the TLS key_file from a trusted device.",
+      "attributes": [
+        {
+          "name": "auth",
+          "type": "string",
+          "capsules": [],
+          "description": "The authorization value used to authenticate the TPM device.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "enabled",
+          "type": "bool",
+          "capsules": [],
+          "description": "Load the tls.key_file from TPM.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "owner_auth",
+          "type": "string",
+          "capsules": [],
+          "description": "The owner authorization value used to authenticate the TPM device.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the TPM device or Unix domain socket.",
+          "default": "",
+          "required": false
+        }
+      ]
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "retry_on_failure": {
+      "name": "retry_on_failure",
+      "description": "The retry_on_failure block configures how failed requests to the gRPC server are retried.",
+      "attributes": [
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Enables retrying failed requests.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "initial_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "Initial time to wait before retrying a failed request.",
+          "default": "5s",
+          "required": false
+        },
+        {
+          "name": "max_elapsed_time",
+          "type": "duration",
+          "capsules": [],
+          "description": "Maximum time to wait before discarding a failed batch.",
+          "default": "5m",
+          "required": false
+        },
+        {
+          "name": "max_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "Maximum time to wait between retries.",
+          "default": "30s",
+          "required": false
+        },
+        {
+          "name": "multiplier",
+          "type": "number",
+          "capsules": [],
+          "description": "Factor to grow wait time before retrying.",
+          "default": "1.5",
+          "required": false
+        },
+        {
+          "name": "randomization_factor",
+          "type": "number",
+          "capsules": [],
+          "description": "Factor to randomize wait time before retrying.",
+          "default": "0.5",
+          "required": false
+        }
+      ]
+    },
+    "sending_queue": {
+      "name": "sending_queue",
+      "description": "The sending_queue block configures queueing and batching for the exporter.",
+      "attributes": [
+        {
+          "name": "block_on_overflow",
+          "type": "boolean",
+          "capsules": [],
+          "description": "The behavior when the component's TotalSize limit is reached.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Enables a buffer before sending data to the client.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "num_consumers",
+          "type": "number",
+          "capsules": [],
+          "description": "Number of readers to send batches written to the queue in parallel.",
+          "default": "10",
+          "required": false
+        },
+        {
+          "name": "queue_size",
+          "type": "number",
+          "capsules": [],
+          "description": "Maximum number of unwritten batches allowed in the queue at the same time.",
+          "default": "1000",
+          "required": false
+        },
+        {
+          "name": "sizer",
+          "type": "string",
+          "capsules": [],
+          "description": "How the queue and batching is measured.",
+          "default": "requests",
+          "required": false
+        },
+        {
+          "name": "wait_for_result",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Determines if incoming requests are blocked until the request is processed or not.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "storage",
+          "type": "capsule(otelcol.Handler)",
+          "capsules": [],
+          "description": "Handler from an otelcol.storage component to use to enable a persistent queue mechanism.",
+          "required": false
+        }
+      ]
+    },
+    "batch": {
+      "name": "batch",
+      "description": "The batch block configures batching requests based on a timeout and a minimum number of items.",
+      "attributes": [
+        {
+          "name": "flush_timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "Time after which a batch will be sent regardless of its size. Must be a non-zero value.",
+          "default": "200ms",
+          "required": false
+        },
+        {
+          "name": "min_size",
+          "type": "number",
+          "capsules": [],
+          "description": "The minimum size of a batch.",
+          "default": "2000",
+          "required": false
+        },
+        {
+          "name": "max_size",
+          "type": "number",
+          "capsules": [],
+          "description": "The maximum size of a batch, enables batch splitting.",
+          "default": "3000",
+          "required": false
+        },
+        {
+          "name": "sizer",
+          "type": "string",
+          "capsules": [],
+          "description": "How the queue and batching is measured. Overrides the sizer set at the sending_queue level for batching.",
+          "default": "items",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "input",
+      "type": "otelcol.Consumer",
+      "capsules": [
+        "otelcol.Consumer"
+      ],
+      "description": "A value that other components can use to send telemetry data to."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.exporter.otlp/",
+  "wiring": {
+    "accepts": [],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  }
+}

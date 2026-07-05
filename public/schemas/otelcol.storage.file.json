@@ -1,0 +1,166 @@
+{
+  "name": "otelcol.storage.file",
+  "stage": "public-preview",
+  "summary": "> Public preview: This is a public preview component. > Public preview components are subject to breaking changes, and may be replaced with equivalent functionality that cover the same use case. > To enable and use a public preview component, you must set the stability.level flag to public-preview or below.",
+  "usage": "otelcol.storage.file \"<LABEL>\" {\n}",
+  "attributes": [
+    {
+      "name": "create_directory",
+      "type": "bool",
+      "capsules": [],
+      "description": "Will the component be responsible for creating the directory.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "directory",
+      "type": "string",
+      "capsules": [],
+      "description": "The path to the dedicated data storage directory.",
+      "required": false
+    },
+    {
+      "name": "directory_permissions",
+      "type": "string",
+      "capsules": [],
+      "description": "The octal file permissions used when creating the directory if create_directory is set.",
+      "default": "0750",
+      "required": false
+    },
+    {
+      "name": "fsync",
+      "type": "bool",
+      "capsules": [],
+      "description": "Will fsync be called after each write operation.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "timeout",
+      "type": "duration",
+      "capsules": [],
+      "description": "The timeout for file storage operations.",
+      "default": "1s",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "compaction"
+      ],
+      "description": "Configures file storage compaction.",
+      "required": false
+    },
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "compaction": {
+      "name": "compaction",
+      "description": "The compaction block defines the compaction parameters for the file storage.",
+      "attributes": [
+        {
+          "name": "check_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "The interval to check if online compaction is required.",
+          "default": "5s",
+          "required": false
+        },
+        {
+          "name": "cleanup_on_start",
+          "type": "bool",
+          "capsules": [],
+          "description": "Cleanup temporary files on component start.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "directory",
+          "type": "string",
+          "capsules": [],
+          "description": "The path to the directory where temporary compaction artifacts will be stored.",
+          "required": false
+        },
+        {
+          "name": "max_transaction_size",
+          "type": "int",
+          "capsules": [],
+          "description": "Maximum number of items present in a single compaction iteration.",
+          "default": "65536",
+          "required": false
+        },
+        {
+          "name": "on_rebound",
+          "type": "bool",
+          "capsules": [],
+          "description": "Run compaction online when rebound conditions are met.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "on_start",
+          "type": "bool",
+          "capsules": [],
+          "description": "Run compaction on component start.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "rebound_needed_threshold_mib",
+          "type": "int",
+          "capsules": [],
+          "description": "File storage total allocated size boundary to mark need for online compaction.",
+          "default": "100",
+          "required": false
+        },
+        {
+          "name": "rebound_trigger_threshold_mib",
+          "type": "int",
+          "capsules": [],
+          "description": "File storage used allocated size boundary to trigger online compaction.",
+          "default": "10",
+          "required": false
+        }
+      ]
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "otelcol.receiver.filelog": {
+      "name": "otelcol.receiver.filelog",
+      "description": "This examples uses an otelcol.storage.file component to store file offsets for an otelcol.receiver.filelog component.",
+      "attributes": []
+    }
+  },
+  "exports": [
+    {
+      "name": "handler",
+      "type": "capsule(otelcol.Handler)",
+      "capsules": [],
+      "description": "A value that other components can use to persist state to file storage."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.storage.file/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

@@ -1,0 +1,511 @@
+{
+  "name": "prometheus.exporter.windows",
+  "stage": "general-availability",
+  "summary": "The prometheus.exporter.windows component embeds the windows_exporter which exposes a wide variety of hardware and OS metrics for Windows-based systems.",
+  "usage": "prometheus.exporter.windows \"<LABEL>\" {\n}",
+  "attributes": [
+    {
+      "name": "enabled_collectors",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "List of collectors to enable.",
+      "default": "[\"cpu\",\"logical_disk\",\"net\",\"os\",\"service\",\"system\"]",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {
+    "dfsr": {
+      "name": "dfsr",
+      "description": "",
+      "attributes": [
+        {
+          "name": "sources_enabled",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of DFSR Perflib sources to use.",
+          "default": "[\"connection\",\"folder\",\"volume\"]",
+          "required": false
+        }
+      ]
+    },
+    "dns": {
+      "name": "dns",
+      "description": "",
+      "attributes": [
+        {
+          "name": "enabled_list",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of collectors to use.",
+          "default": "[\"metrics\", \"wmi_stats\"]",
+          "required": false
+        }
+      ]
+    },
+    "exchange": {
+      "name": "exchange",
+      "description": "",
+      "attributes": [
+        {
+          "name": "enabled_list",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of collectors to use.",
+          "default": "[\"ADAccessProcesses\", \"TransportQueues\", \"HttpProxy\", \"ActiveSync\", \"AvailabilityService\", \"OutlookWebAccess\", \"Autodiscover\", \"WorkloadManagement\", \"RpcClientAccess\", \"MapiHttpEmsmdb\"]",
+          "required": false
+        }
+      ]
+    },
+    "filetime": {
+      "name": "filetime",
+      "description": "",
+      "attributes": [
+        {
+          "name": "file_patterns",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of glob patterns that match files to monitor.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "iis": {
+      "name": "iis",
+      "description": "The component wraps user-supplied app_exclude, app_include, site_exclude, and site_include strings in a regular expression.",
+      "attributes": [
+        {
+          "name": "app_exclude",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of applications to ignore.",
+          "default": "^$",
+          "required": false
+        },
+        {
+          "name": "app_include",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of applications to report on.",
+          "default": "^.+$",
+          "required": false
+        },
+        {
+          "name": "site_exclude",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of sites to ignore.",
+          "default": "^$",
+          "required": false
+        },
+        {
+          "name": "site_include",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of sites to report on.",
+          "default": "^.+$",
+          "required": false
+        }
+      ]
+    },
+    "logical_disk": {
+      "name": "logical_disk",
+      "description": "The collectors specified by enabled_list can include the following:",
+      "attributes": [
+        {
+          "name": "enabled_list",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of collectors to use.",
+          "default": "[\"metrics\"]",
+          "required": false
+        },
+        {
+          "name": "exclude",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of volumes to exclude.",
+          "default": "^$",
+          "required": false
+        },
+        {
+          "name": "include",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of volumes to include.",
+          "default": "^.+$",
+          "required": false
+        }
+      ]
+    },
+    "mscluster": {
+      "name": "mscluster",
+      "description": "The collectors specified by enabled_list can include the following:",
+      "attributes": [
+        {
+          "name": "enabled_list",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of collectors to use.",
+          "default": "[\"cluster\",\"network\",\"node\",\"resource\",\"resourcegroup\"]",
+          "required": false
+        }
+      ]
+    },
+    "mssql": {
+      "name": "mssql",
+      "description": "",
+      "attributes": [
+        {
+          "name": "enabled_classes",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of MSSQL WMI classes to use.",
+          "default": "[\"accessmethods\", \"availreplica\", \"bufman\", \"databases\", \"dbreplica\", \"genstats\", \"info\", \"locks\", \"memmgr\", \"sqlerrors\", \"sqlstats\", \"transactions\", \"waitstats\"]",
+          "required": false
+        }
+      ]
+    },
+    "net": {
+      "name": "net",
+      "description": "The collectors specified by enabled_list can include the following:",
+      "attributes": [
+        {
+          "name": "enabled_list",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of collectors to use.",
+          "default": "[\"metrics\", \"nic_info\"]",
+          "required": false
+        },
+        {
+          "name": "exclude",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of NICs to exclude.",
+          "default": "^$",
+          "required": false
+        },
+        {
+          "name": "include",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of NICs to include.",
+          "default": "^.+$",
+          "required": false
+        }
+      ]
+    },
+    "network": {
+      "name": "network",
+      "description": "The component includes NIC names that match the regular expression specified by include and don't match the regular expression specified by exclude.",
+      "attributes": [
+        {
+          "name": "exclude",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of NICs to exclude.",
+          "default": "^$",
+          "required": false
+        },
+        {
+          "name": "include",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of NICs to include.",
+          "default": "^.+$",
+          "required": false
+        }
+      ]
+    },
+    "netframework": {
+      "name": "netframework",
+      "description": "The collectors specified by enabled_list can include the following:",
+      "attributes": [
+        {
+          "name": "enabled_list",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of collectors to use.",
+          "default": "[\"clrexceptions\",\"clrinterop\",\"clrjit\",\"clrloading\",\"clrlocksandthreads\",\"clrmemory\",\"clrremoting\",\"clrsecurity\"]",
+          "required": false
+        }
+      ]
+    },
+    "performancecounter": {
+      "name": "performancecounter",
+      "description": "The objects field accepts a YAML string that satisfies the schema in the exporter's [documentation] for the performancecounter collector.",
+      "attributes": [
+        {
+          "name": "objects",
+          "type": "string",
+          "capsules": [],
+          "description": "YAML string representing the counters to monitor.",
+          "default": "",
+          "required": false
+        }
+      ]
+    },
+    "physical_disk": {
+      "name": "physical_disk",
+      "description": "The component wraps user-supplied exclude and include strings in a regular expression.",
+      "attributes": [
+        {
+          "name": "exclude",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of physical disk to exclude.",
+          "default": "^$",
+          "required": false
+        },
+        {
+          "name": "include",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of physical disk to include.",
+          "default": "^.+$",
+          "required": false
+        }
+      ]
+    },
+    "printer": {
+      "name": "printer",
+      "description": "The component includes printers that match the regular expression specified by include and don't match the regular expression specified by exclude.",
+      "attributes": [
+        {
+          "name": "exclude",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of printer to exclude.",
+          "default": "^$",
+          "required": false
+        },
+        {
+          "name": "include",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of printer to include.",
+          "default": "^.+$",
+          "required": false
+        }
+      ]
+    },
+    "process": {
+      "name": "process",
+      "description": "The counter_version may be 0, 1, or 2.",
+      "attributes": [
+        {
+          "name": "counter_version",
+          "type": "int",
+          "capsules": [],
+          "description": "Version of the process collector to use.",
+          "default": "0",
+          "required": false
+        },
+        {
+          "name": "enable_iis_worker_process",
+          "type": "bool",
+          "capsules": [],
+          "description": "Enable IIS worker process name queries.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "exclude",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of processes to exclude.",
+          "default": "^$",
+          "required": false
+        },
+        {
+          "name": "include",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of processes to include.",
+          "default": "^.+$",
+          "required": false
+        }
+      ]
+    },
+    "scheduled_task": {
+      "name": "scheduled_task",
+      "description": "The component includes tasks that match the regular expression specified by include and don't match the regular expression specified by exclude.",
+      "attributes": [
+        {
+          "name": "exclude",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of tasks to exclude.",
+          "default": "^$",
+          "required": false
+        },
+        {
+          "name": "include",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of tasks to include.",
+          "default": "^.+$",
+          "required": false
+        }
+      ]
+    },
+    "service": {
+      "name": "service",
+      "description": "The component includes services that match the regular expression specified by include and don't match the regular expression specified by exclude.",
+      "attributes": [
+        {
+          "name": "exclude",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of services to exclude.",
+          "default": "^$",
+          "required": false
+        },
+        {
+          "name": "include",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of services to include.",
+          "default": "^.+$",
+          "required": false
+        }
+      ]
+    },
+    "smb": {
+      "name": "smb",
+      "description": "The collectors specified by enabled_list can include the following:",
+      "attributes": [
+        {
+          "name": "enabled_list",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Deprecated (no-op), a list of collectors to use.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "smb_client": {
+      "name": "smb_client",
+      "description": "The collectors specified by enabled_list can include the following:",
+      "attributes": [
+        {
+          "name": "enabled_list",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Deprecated (no-op), a list of collectors to use.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "smtp": {
+      "name": "smtp",
+      "description": "The component includes server names that match the regular expression specified by include and don't match the regular expression specified by exclude.",
+      "attributes": [
+        {
+          "name": "exclude",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of virtual servers to ignore.",
+          "default": "^$",
+          "required": false
+        },
+        {
+          "name": "include",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of virtual servers to include.",
+          "default": "^.+$",
+          "required": false
+        }
+      ]
+    },
+    "tcp": {
+      "name": "tcp",
+      "description": "The collectors specified by enabled_list can include the following:",
+      "attributes": [
+        {
+          "name": "enabled_list",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of collectors to use.",
+          "default": "[\"metrics\",\"connections_state\"]",
+          "required": false
+        }
+      ]
+    },
+    "textfile": {
+      "name": "textfile",
+      "description": "By default, directories contains the textfile_inputs directory in the Alloy installation directory.",
+      "attributes": [
+        {
+          "name": "directories",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "The list of directories containing files to ingest.",
+          "default": "_see below_",
+          "required": false
+        },
+        {
+          "name": "text_file_directory",
+          "type": "string",
+          "capsules": [],
+          "description": "Deprecated. The directory containing files to ingest.",
+          "required": false
+        }
+      ]
+    },
+    "time": {
+      "name": "time",
+      "description": "The time collector exposes the Windows Time Service and other time related metrics.",
+      "attributes": [
+        {
+          "name": "enabled_list",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of collectors to use.",
+          "default": "[\"system_time\",\"clock_source\",\"ntp\"]",
+          "required": false
+        }
+      ]
+    },
+    "update": {
+      "name": "update",
+      "description": "",
+      "attributes": [
+        {
+          "name": "online",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether to search for updates online.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "scrape_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "How frequently to scrape Windows Update information.",
+          "default": "6h",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The targets that can be used to collect exporter metrics."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.windows/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "prometheus.exporter.dnsmasq",
+  "stage": "general-availability",
+  "summary": "The prometheus.exporter.dnsmasq component embeds the dnsmasq_exporter for collecting statistics from a dnsmasq server.",
+  "usage": "prometheus.exporter.dnsmasq \"<LABEL>\" {\n}",
+  "attributes": [
+    {
+      "name": "address",
+      "type": "string",
+      "capsules": [],
+      "description": "The address of the dnsmasq server.",
+      "default": "localhost:53",
+      "required": false
+    },
+    {
+      "name": "expose_leases",
+      "type": "bool",
+      "capsules": [],
+      "description": "Expose dnsmasq leases as metrics (high cardinality).",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "leases_file",
+      "type": "string",
+      "capsules": [],
+      "description": "The path to the dnsmasq leases file.",
+      "default": "/var/lib/misc/dnsmasq.leases",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {},
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The targets that can be used to collect exporter metrics."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.dnsmasq/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

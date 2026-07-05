@@ -1,0 +1,167 @@
+{
+  "name": "prometheus.exporter.cadvisor",
+  "stage": "general-availability",
+  "summary": "The prometheus.exporter.cadvisor component collects container metrics with cAdvisor.",
+  "usage": "prometheus.exporter.cadvisor \"<LABEL>\" {\n}",
+  "attributes": [
+    {
+      "name": "allowlisted_container_labels",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "Allowlist of container labels to convert to Prometheus labels.",
+      "default": "[]",
+      "required": false
+    },
+    {
+      "name": "containerd_host",
+      "type": "string",
+      "capsules": [],
+      "description": "The containerd endpoint.",
+      "default": "/run/containerd/containerd.sock",
+      "required": false
+    },
+    {
+      "name": "containerd_namespace",
+      "type": "string",
+      "capsules": [],
+      "description": "The containerd namespace.",
+      "default": "k8s.io",
+      "required": false
+    },
+    {
+      "name": "disable_root_cgroup_stats",
+      "type": "bool",
+      "capsules": [],
+      "description": "Disable collecting root Cgroup stats.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "disabled_metrics",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "List of metrics to be disabled which, if set, overrides the default disabled metrics.",
+      "default": "(see below)",
+      "required": false
+    },
+    {
+      "name": "docker_host",
+      "type": "string",
+      "capsules": [],
+      "description": "Docker endpoint.",
+      "default": "unix:///var/run/docker.sock",
+      "required": false
+    },
+    {
+      "name": "docker_only",
+      "type": "bool",
+      "capsules": [],
+      "description": "Only report docker containers in addition to root stats.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "docker_tls_ca",
+      "type": "string",
+      "capsules": [],
+      "description": "Path to a trusted CA for TLS connection to docker.",
+      "default": "ca.pem",
+      "required": false
+    },
+    {
+      "name": "docker_tls_cert",
+      "type": "string",
+      "capsules": [],
+      "description": "Path to client certificate for TLS connection to docker.",
+      "default": "cert.pem",
+      "required": false
+    },
+    {
+      "name": "docker_tls_key",
+      "type": "string",
+      "capsules": [],
+      "description": "Path to private key for TLS connection to docker.",
+      "default": "key.pem",
+      "required": false
+    },
+    {
+      "name": "enabled_metrics",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "List of metrics to be enabled which, if set, overrides disabled_metrics.",
+      "default": "[]",
+      "required": false
+    },
+    {
+      "name": "env_metadata_allowlist",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "Allowlist of environment variable keys matched with a specified prefix that needs to be collected for containers.",
+      "default": "[]",
+      "required": false
+    },
+    {
+      "name": "perf_events_config",
+      "type": "string",
+      "capsules": [],
+      "description": "Path to a JSON file containing the configuration of perf events to measure.",
+      "default": "",
+      "required": false
+    },
+    {
+      "name": "raw_cgroup_prefix_allowlist",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "List of cgroup path prefixes that need to be collected, even when docker_only is specified.",
+      "default": "[]",
+      "required": false
+    },
+    {
+      "name": "resctrl_interval",
+      "type": "duration",
+      "capsules": [],
+      "description": "Interval to update resctrl mon groups.",
+      "default": "0",
+      "required": false
+    },
+    {
+      "name": "storage_duration",
+      "type": "duration",
+      "capsules": [],
+      "description": "Length of time to keep data stored in memory.",
+      "default": "2m",
+      "required": false
+    },
+    {
+      "name": "store_container_labels",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to convert container labels and environment variables into labels on Prometheus metrics for each container.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "use_docker_tls",
+      "type": "bool",
+      "capsules": [],
+      "description": "Use TLS to connect to docker.",
+      "default": "false",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {},
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The targets that can be used to collect exporter metrics."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.cadvisor/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

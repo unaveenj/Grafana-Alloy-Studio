@@ -1,0 +1,387 @@
+{
+  "name": "loki.source.docker",
+  "stage": "general-availability",
+  "summary": "loki.source.docker reads log entries from Docker containers and forwards them to other loki.* components. Each component can read from a single Docker daemon.",
+  "usage": "loki.source.docker \"LABEL\" {\n  host       = HOST\n  targets    = TARGET_LIST\n  forward_to = RECEIVER_LIST\n}",
+  "attributes": [
+    {
+      "name": "forward_to",
+      "type": "list(LogsReceiver)",
+      "capsules": [
+        "LogsReceiver"
+      ],
+      "description": "List of receivers to send log entries to.",
+      "required": true
+    },
+    {
+      "name": "host",
+      "type": "string",
+      "capsules": [],
+      "description": "Address of the Docker daemon.",
+      "required": true
+    },
+    {
+      "name": "labels",
+      "type": "map(string)",
+      "capsules": [],
+      "description": "The default set of labels to apply on entries.",
+      "default": "{}",
+      "required": true
+    },
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "List of containers to read logs from.",
+      "required": true
+    },
+    {
+      "name": "refresh_interval",
+      "type": "duration",
+      "capsules": [],
+      "description": "The refresh interval to use when connecting to the Docker daemon over HTTP(S).",
+      "default": "60s",
+      "required": false
+    },
+    {
+      "name": "relabel_rules",
+      "type": "RelabelRules",
+      "capsules": [],
+      "description": "Relabeling rules to apply on log entries.",
+      "default": "{}",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "http_client_config"
+      ],
+      "description": "HTTP client settings when connecting to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "http_client_config",
+        "authorization"
+      ],
+      "description": "Configure generic authorization to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "http_client_config",
+        "basic_auth"
+      ],
+      "description": "Configure basic_auth for authenticating to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "http_client_config",
+        "oauth2"
+      ],
+      "description": "Configure OAuth 2.0 for authenticating to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "http_client_config",
+        "oauth2",
+        "tls_config"
+      ],
+      "description": "Configure TLS settings for connecting to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "http_client_config",
+        "tls_config"
+      ],
+      "description": "Configure TLS settings for connecting to the endpoint.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "http_client_config": {
+      "name": "http_client_config",
+      "description": "The http_client_config block configures settings used to connect to HTTP(S) Docker daemons.",
+      "attributes": [
+        {
+          "name": "bearer_token_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing a bearer token to authenticate with.",
+          "required": false
+        },
+        {
+          "name": "bearer_token",
+          "type": "secret",
+          "capsules": [],
+          "description": "Bearer token to authenticate with.",
+          "required": false
+        },
+        {
+          "name": "enable_http2",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether HTTP2 is supported for requests.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "follow_redirects",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether redirects returned by the server should be followed.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "http_headers",
+          "type": "map(list(secret))",
+          "capsules": [],
+          "description": "Custom HTTP headers to be sent along with each request. The map key is the header name.",
+          "required": false
+        },
+        {
+          "name": "proxy_url",
+          "type": "string",
+          "capsules": [],
+          "description": "HTTP proxy to send requests through.",
+          "required": false
+        },
+        {
+          "name": "no_proxy",
+          "type": "string",
+          "capsules": [],
+          "description": "Comma-separated list of IP addresses, CIDR notations, and domain names to exclude from proxying.",
+          "required": false
+        },
+        {
+          "name": "proxy_from_environment",
+          "type": "bool",
+          "capsules": [],
+          "description": "Use the proxy URL indicated by environment variables.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "proxy_connect_header",
+          "type": "map(list(secret))",
+          "capsules": [],
+          "description": "Specifies headers to send to proxies during CONNECT requests.",
+          "required": false
+        }
+      ]
+    },
+    "authorization": {
+      "name": "authorization",
+      "description": "The authorization block configures custom authorization to use for the Docker daemon.",
+      "attributes": [
+        {
+          "name": "credentials_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing the secret value.",
+          "required": false
+        },
+        {
+          "name": "credentials",
+          "type": "secret",
+          "capsules": [],
+          "description": "Secret value.",
+          "required": false
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "capsules": [],
+          "description": "Authorization type, for example, \"Bearer\".",
+          "required": false
+        }
+      ]
+    },
+    "basic_auth": {
+      "name": "basic_auth",
+      "description": "The basic_auth block configures basic authentication for HTTP(S) Docker daemons.",
+      "attributes": [
+        {
+          "name": "password_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing the basic auth password.",
+          "required": false
+        },
+        {
+          "name": "password",
+          "type": "secret",
+          "capsules": [],
+          "description": "Basic auth password.",
+          "required": false
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "capsules": [],
+          "description": "Basic auth username.",
+          "required": false
+        }
+      ]
+    },
+    "oauth2": {
+      "name": "oauth2",
+      "description": "The oauth2 block configures OAuth 2.0 authorization to use for the Docker daemon.",
+      "attributes": [
+        {
+          "name": "client_id",
+          "type": "string",
+          "capsules": [],
+          "description": "OAuth2 client ID.",
+          "required": false
+        },
+        {
+          "name": "client_secret_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing the OAuth2 client secret.",
+          "required": false
+        },
+        {
+          "name": "client_secret",
+          "type": "secret",
+          "capsules": [],
+          "description": "OAuth2 client secret.",
+          "required": false
+        },
+        {
+          "name": "endpoint_params",
+          "type": "map(string)",
+          "capsules": [],
+          "description": "Optional parameters to append to the token URL.",
+          "required": false
+        },
+        {
+          "name": "no_proxy",
+          "type": "string",
+          "capsules": [],
+          "description": "Comma-separated list of IP addresses, CIDR notations, and domain names to exclude from proxying.",
+          "required": false
+        },
+        {
+          "name": "proxy_connect_header",
+          "type": "map(list(secret))",
+          "capsules": [],
+          "description": "Specifies headers to send to proxies during CONNECT requests.",
+          "required": false
+        },
+        {
+          "name": "proxy_from_environment",
+          "type": "bool",
+          "capsules": [],
+          "description": "Use the proxy URL indicated by environment variables.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "proxy_url",
+          "type": "string",
+          "capsules": [],
+          "description": "HTTP proxy to send requests through.",
+          "required": false
+        },
+        {
+          "name": "scopes",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of scopes to authenticate with.",
+          "required": false
+        },
+        {
+          "name": "token_url",
+          "type": "string",
+          "capsules": [],
+          "description": "URL to fetch the token from.",
+          "required": false
+        }
+      ]
+    },
+    "tls_config": {
+      "name": "tls_config",
+      "description": "The tls_config block configures TLS settings for connecting to HTTPS Docker daemons.",
+      "attributes": [
+        {
+          "name": "ca_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "CA PEM-encoded text to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "CA certificate to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "cert_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "cert_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "insecure_skip_verify",
+          "type": "bool",
+          "capsules": [],
+          "description": "Disables validation of the server certificate.",
+          "required": false
+        },
+        {
+          "name": "key_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Key file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "key_pem",
+          "type": "secret",
+          "capsules": [],
+          "description": "Key PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "min_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Minimum acceptable TLS version.",
+          "required": false
+        },
+        {
+          "name": "server_name",
+          "type": "string",
+          "capsules": [],
+          "description": "ServerName extension to indicate the name of the server.",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/loki/loki.source.docker/",
+  "wiring": {
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  }
+}

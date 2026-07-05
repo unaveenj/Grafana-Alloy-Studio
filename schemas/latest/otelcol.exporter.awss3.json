@@ -1,0 +1,374 @@
+{
+  "name": "otelcol.exporter.awss3",
+  "stage": "experimental",
+  "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+  "usage": "otelcol.exporter.awss3 \"<LABEL>\" {\n  s3_uploader {\n    region = \"<AWS_REGION>\"\n    s3_bucket = \"<S3_BUCKET_NAME>\"\n    s3_prefix = \"<PREFIX_FOR_S3_KEY>\"\n  }\n}",
+  "attributes": [
+    {
+      "name": "timeout",
+      "type": "duration",
+      "capsules": [],
+      "description": "Time to wait before marking a request as failed.",
+      "default": "5s",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "s3_uploader"
+      ],
+      "description": "Configures the AWS S3 bucket details to send telemetry data to.",
+      "required": true
+    },
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    },
+    {
+      "path": [
+        "marshaler"
+      ],
+      "description": "Marshaler used to produce output data.",
+      "required": false
+    },
+    {
+      "path": [
+        "resource_attrs_to_s3"
+      ],
+      "description": "Configures the mapping of S3 configuration values to resource attribute values for uploading operations.",
+      "required": false
+    },
+    {
+      "path": [
+        "sending_queue"
+      ],
+      "description": "Configures batching of data before sending.",
+      "required": false
+    },
+    {
+      "path": [
+        "sending_queue",
+        "batch"
+      ],
+      "description": "Configures batching requests based on a timeout and a minimum number of items.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "s3_uploader": {
+      "name": "s3_uploader",
+      "description": "The s3_uploader block configures the AWS S3 bucket details used by the component.",
+      "attributes": [
+        {
+          "name": "s3_bucket",
+          "type": "string",
+          "capsules": [],
+          "description": "The S3 bucket.",
+          "required": true
+        },
+        {
+          "name": "s3_prefix",
+          "type": "string",
+          "capsules": [],
+          "description": "Prefix for the S3 key (directory inside the bucket), appended to s3_base_prefix if provided.",
+          "required": true
+        },
+        {
+          "name": "acl",
+          "type": "string",
+          "capsules": [],
+          "description": "The canned ACL to use when uploading objects.",
+          "default": "private",
+          "required": false
+        },
+        {
+          "name": "compression",
+          "type": "string",
+          "capsules": [],
+          "description": "File compression method, none or gzip",
+          "default": "none",
+          "required": false
+        },
+        {
+          "name": "disable_ssl",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Set this to true to disable SSL when sending requests.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "endpoint",
+          "type": "string",
+          "capsules": [],
+          "description": "Overrides the endpoint used by the exporter instead of constructing it from region and s3_bucket.",
+          "required": false
+        },
+        {
+          "name": "file_prefix",
+          "type": "string",
+          "capsules": [],
+          "description": "The file prefix defined by the user.",
+          "required": false
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "capsules": [],
+          "description": "The AWS region.",
+          "default": "us-east-1",
+          "required": false
+        },
+        {
+          "name": "retry_max_attempts",
+          "type": "int",
+          "capsules": [],
+          "description": "The max number of attempts for retrying a request.",
+          "default": "3",
+          "required": false
+        },
+        {
+          "name": "retry_max_backoff",
+          "type": "duration",
+          "capsules": [],
+          "description": "The max backoff delay that can occur before retrying a request.",
+          "default": "20s",
+          "required": false
+        },
+        {
+          "name": "retry_mode",
+          "type": "string",
+          "capsules": [],
+          "description": "The retryer implementation.",
+          "default": "standard",
+          "required": false
+        },
+        {
+          "name": "role_arn",
+          "type": "string",
+          "capsules": [],
+          "description": "The Role ARN to be assumed.",
+          "required": false
+        },
+        {
+          "name": "s3_base_prefix",
+          "type": "string",
+          "capsules": [],
+          "description": "Prefix for the S3 key (root directory inside the bucket).",
+          "required": false
+        },
+        {
+          "name": "s3_force_path_style",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Set this to true to force the request to use path-style requests",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "s3_partition_format",
+          "type": "string",
+          "capsules": [],
+          "description": "Filepath formatting for the partition; Refer to strftime for format specification.",
+          "default": "year=%Y/month=%m/day=%d/hour=%H/minute=%M",
+          "required": false
+        },
+        {
+          "name": "s3_partition_timezone",
+          "type": "string",
+          "capsules": [],
+          "description": "Timezone used for partition time. Local timezone is used if not configured.",
+          "required": false
+        },
+        {
+          "name": "storage_class",
+          "type": "string",
+          "capsules": [],
+          "description": "The storage class to use when uploading objects.",
+          "default": "STANDARD",
+          "required": false
+        },
+        {
+          "name": "unique_key_func_name",
+          "type": "string",
+          "capsules": [],
+          "description": "Function used to generate the unique part of the S3 key. The only supported value is uuidv7.",
+          "required": false
+        }
+      ]
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "marshaler": {
+      "name": "marshaler",
+      "description": "Marshaler determines the format of data sent to AWS S3. Currently, the following marshalers are implemented:",
+      "attributes": [
+        {
+          "name": "type",
+          "type": "string",
+          "capsules": [],
+          "description": "Marshaler used to produce output data.",
+          "default": "otlp_json",
+          "required": false
+        }
+      ]
+    },
+    "sending_queue": {
+      "name": "sending_queue",
+      "description": "The sending_queue block configures queueing and batching for the exporter.",
+      "attributes": [
+        {
+          "name": "block_on_overflow",
+          "type": "boolean",
+          "capsules": [],
+          "description": "The behavior when the component's TotalSize limit is reached.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Enables a buffer before sending data to the client.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "num_consumers",
+          "type": "number",
+          "capsules": [],
+          "description": "Number of readers to send batches written to the queue in parallel.",
+          "default": "10",
+          "required": false
+        },
+        {
+          "name": "queue_size",
+          "type": "number",
+          "capsules": [],
+          "description": "Maximum number of unwritten batches allowed in the queue at the same time.",
+          "default": "1000",
+          "required": false
+        },
+        {
+          "name": "sizer",
+          "type": "string",
+          "capsules": [],
+          "description": "How the queue and batching is measured.",
+          "default": "requests",
+          "required": false
+        },
+        {
+          "name": "wait_for_result",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Determines if incoming requests are blocked until the request is processed or not.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "storage",
+          "type": "capsule(otelcol.Handler)",
+          "capsules": [],
+          "description": "Handler from an otelcol.storage component to use to enable a persistent queue mechanism.",
+          "required": false
+        }
+      ]
+    },
+    "batch": {
+      "name": "batch",
+      "description": "The batch block configures batching requests based on a timeout and a minimum number of items.",
+      "attributes": [
+        {
+          "name": "flush_timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "Time after which a batch will be sent regardless of its size. Must be a non-zero value.",
+          "default": "200ms",
+          "required": false
+        },
+        {
+          "name": "min_size",
+          "type": "number",
+          "capsules": [],
+          "description": "The minimum size of a batch.",
+          "default": "2000",
+          "required": false
+        },
+        {
+          "name": "max_size",
+          "type": "number",
+          "capsules": [],
+          "description": "The maximum size of a batch, enables batch splitting.",
+          "default": "3000",
+          "required": false
+        },
+        {
+          "name": "sizer",
+          "type": "string",
+          "capsules": [],
+          "description": "How the queue and batching is measured. Overrides the sizer set at the sending_queue level for batching.",
+          "default": "items",
+          "required": false
+        }
+      ]
+    },
+    "resource_attrs_to_s3": {
+      "name": "resource_attrs_to_s3",
+      "description": "The following arguments are supported:",
+      "attributes": [
+        {
+          "name": "s3_bucket",
+          "type": "string",
+          "capsules": [],
+          "description": "Configures which resource attribute's value should be used as the S3 prefix.",
+          "required": true
+        },
+        {
+          "name": "s3_prefix",
+          "type": "string",
+          "capsules": [],
+          "description": "Configures which resource attribute's value should be used as the S3 bucket.",
+          "required": false
+        }
+      ]
+    },
+    "Compression": {
+      "name": "Compression",
+      "description": "* none (default): File compression isn't used.",
+      "attributes": []
+    }
+  },
+  "exports": [
+    {
+      "name": "input",
+      "type": "otelcol.Consumer",
+      "capsules": [
+        "otelcol.Consumer"
+      ],
+      "description": "A value that other components can use to send telemetry data to."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.exporter.awss3/",
+  "wiring": {
+    "accepts": [],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  }
+}

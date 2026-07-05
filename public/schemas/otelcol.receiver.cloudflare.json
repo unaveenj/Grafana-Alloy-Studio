@@ -1,0 +1,218 @@
+{
+  "name": "otelcol.receiver.cloudflare",
+  "stage": "experimental",
+  "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+  "usage": "otelcol.receiver.cloudflare \"<LABEL>\" {\n  endpoint = \"<HOST>:<PORT>\"\n\n  output {\n    logs = [...]\n  }\n}",
+  "attributes": [
+    {
+      "name": "endpoint",
+      "type": "string",
+      "capsules": [],
+      "description": "The <HOST:PORT> endpoint address on which the receiver awaits requests from Cloudflare.",
+      "required": true
+    },
+    {
+      "name": "secret",
+      "type": "string",
+      "capsules": [],
+      "description": "If this value is set, the receiver expects to see it in any valid requests under the X-CF-Secret header.",
+      "required": false
+    },
+    {
+      "name": "attributes",
+      "type": "map[string]string",
+      "capsules": [],
+      "description": "Sets log attributes from message fields. Only string, boolean, integer, or float fields can be mapped.",
+      "required": false
+    },
+    {
+      "name": "delimiter",
+      "type": "string",
+      "capsules": [],
+      "description": "The separator to join nested fields in the log message when setting attributes.",
+      "default": ".",
+      "required": false
+    },
+    {
+      "name": "timestamp_field",
+      "type": "string",
+      "capsules": [],
+      "description": "Log field name that contains timestamp.",
+      "default": "EdgeStartTimestamp",
+      "required": false
+    },
+    {
+      "name": "timestamp_format",
+      "type": "string",
+      "capsules": [],
+      "description": "One of unix, unixnano, or rfc3339, matching how your LogPush job encodes the timestamp field.",
+      "default": "rfc3339",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "output"
+      ],
+      "description": "Configures where to send received telemetry data.",
+      "required": true
+    },
+    {
+      "path": [
+        "tls"
+      ],
+      "description": "Custom server TLS configuration.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "output": {
+      "name": "output",
+      "description": "The output block configures a set of components to forward resulting telemetry data to.",
+      "attributes": [
+        {
+          "name": "logs",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send logs to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "metrics",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send metrics to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "traces",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send traces to.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "tls": {
+      "name": "tls",
+      "description": "The tls block configures TLS settings used for a server.",
+      "attributes": [
+        {
+          "name": "ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the CA file.",
+          "required": false
+        },
+        {
+          "name": "ca_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "CA PEM-encoded text to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "cert_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the TLS certificate.",
+          "required": false
+        },
+        {
+          "name": "cert_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "cipher_suites",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of TLS cipher suites that the TLS transport can use.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "client_ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the TLS cert to use by the server to verify a client certificate.",
+          "required": false
+        },
+        {
+          "name": "curve_preferences",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Set of elliptic curves to use in a handshake.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "include_system_ca_certs_pool",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to load the system certificate authorities pool alongside the certificate authority.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "key_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the TLS certificate key.",
+          "required": false
+        },
+        {
+          "name": "key_pem",
+          "type": "secret",
+          "capsules": [],
+          "description": "Key PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "max_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Maximum acceptable TLS version for connections.",
+          "default": "TLS 1.3",
+          "required": false
+        },
+        {
+          "name": "min_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Minimum acceptable TLS version for connections.",
+          "default": "TLS 1.2",
+          "required": false
+        },
+        {
+          "name": "reload_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "The duration after which the certificate is reloaded.",
+          "default": "0s",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.receiver.cloudflare/",
+  "wiring": {
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  }
+}

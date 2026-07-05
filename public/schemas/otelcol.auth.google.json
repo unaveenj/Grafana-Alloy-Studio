@@ -1,0 +1,83 @@
+{
+  "name": "otelcol.auth.google",
+  "stage": "public-preview",
+  "summary": "> Public preview: This is a public preview component. > Public preview components are subject to breaking changes, and may be replaced with equivalent functionality that cover the same use case. > To enable and use a public preview component, you must set the stability.level flag to public-preview or below.",
+  "usage": "otelcol.auth.google \"<LABEL>\" {\n    project     = \"<PROJECT_ID>\"\n}",
+  "attributes": [
+    {
+      "name": "audience",
+      "type": "string",
+      "capsules": [],
+      "description": "The audience claim used for generating an ID token.",
+      "required": false
+    },
+    {
+      "name": "project",
+      "type": "string",
+      "capsules": [],
+      "description": "The project telemetry is sent to.",
+      "required": false
+    },
+    {
+      "name": "quota_project",
+      "type": "string",
+      "capsules": [],
+      "description": "A project for quota and billing purposes.",
+      "required": false
+    },
+    {
+      "name": "scopes",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "Requested permissions associated with the client.",
+      "default": "[]",
+      "required": false
+    },
+    {
+      "name": "token_type",
+      "type": "string",
+      "capsules": [],
+      "description": "The type of token to generate. One of access_token or id_token",
+      "default": "access_token",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "handler",
+      "type": "capsule(otelcol.Handler)",
+      "capsules": [],
+      "description": "A value that other components can use to authenticate requests."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.auth.google/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

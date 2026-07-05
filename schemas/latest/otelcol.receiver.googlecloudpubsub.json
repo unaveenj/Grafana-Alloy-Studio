@@ -1,0 +1,193 @@
+{
+  "name": "otelcol.receiver.googlecloudpubsub",
+  "stage": "general-availability",
+  "summary": "> Community: This component is developed, maintained, and supported by the Alloy user community. > Grafana doesn't offer commercial support for this component. > To enable and use community components, you must set the --feature.community-components.enabled flag to true. > > Refer to Community components for more information.",
+  "usage": "otelcol.receiver.googlecloudpubsub \"<LABEL>\" {\n  subscription = \"projects/<PROJECT-ID>/subscriptions/<SUBSCRIPTION-NAME>\"\n\n  output {\n    logs = [...]\n    metrics = [...]\n    trace = [...]\n  }\n}",
+  "attributes": [
+    {
+      "name": "subscription",
+      "type": "string",
+      "capsules": [],
+      "description": "The subscription name to receive OTLP data from. The subscription name should be a fully qualified resource name, for example: projects/otel-project/subscriptions/otlp.",
+      "default": "",
+      "required": true
+    },
+    {
+      "name": "compression",
+      "type": "string",
+      "capsules": [],
+      "description": "The compression used on data received from the subscription. Only gzip is supported. This is only used when no content-encoding attribute is present.",
+      "default": "",
+      "required": false
+    },
+    {
+      "name": "encoding",
+      "type": "string",
+      "capsules": [],
+      "description": "The encoding used to receive data from the subscription. This can either be otlp_proto_trace, otlp_proto_metric, otlp_proto_log or an encoding extension. This is only used when no media type attribute is present.",
+      "default": "",
+      "required": false
+    },
+    {
+      "name": "endpoint",
+      "type": "string",
+      "capsules": [],
+      "description": "Override the default Pub/Sub endpoint. This is useful when connecting to the Pub/Sub emulator instance or switching between global and regional service endpoints.",
+      "default": "",
+      "required": false
+    },
+    {
+      "name": "ignore_encoding_error",
+      "type": "bool",
+      "capsules": [],
+      "description": "Ignore errors when the configured encoder fails to decode Pub/Sub messages. Ignoring the error causes the receiver to drop the message.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "insecure",
+      "type": "bool",
+      "capsules": [],
+      "description": "Allows performing insecure SSL connections and transfers. This is useful when connecting to a local emulator instance. Only has effect if you set endpoint.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "project",
+      "type": "string",
+      "capsules": [],
+      "description": "The Google Cloud Project project identifier.",
+      "default": "",
+      "required": false
+    },
+    {
+      "name": "timeout",
+      "type": "Duration",
+      "capsules": [],
+      "description": "Timeout for calls to the Pub/Sub API.",
+      "default": "12s",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "output"
+      ],
+      "description": "Configures where to send received telemetry data.",
+      "required": true
+    },
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    },
+    {
+      "path": [
+        "flow_control"
+      ],
+      "description": "Tunes Pub/Sub acknowledgement batching and outstanding-message limits.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "output": {
+      "name": "output",
+      "description": "The output block configures a set of components to forward resulting telemetry data to.",
+      "attributes": [
+        {
+          "name": "logs",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send logs to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "metrics",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send metrics to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "traces",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send traces to.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "flow_control": {
+      "name": "flow_control",
+      "description": "The flow_control block tunes how the receiver acknowledges Pub/Sub messages and bounds outstanding work.",
+      "attributes": [
+        {
+          "name": "trigger_ack_batch_duration",
+          "type": "duration",
+          "capsules": [],
+          "description": "Maximum time to wait before sending acknowledgements.",
+          "default": "10s",
+          "required": false
+        },
+        {
+          "name": "stream_ack_deadline",
+          "type": "duration",
+          "capsules": [],
+          "description": "Acknowledgement deadline to use for the Pub/Sub stream.",
+          "default": "60s",
+          "required": false
+        },
+        {
+          "name": "max_outstanding_messages",
+          "type": "int",
+          "capsules": [],
+          "description": "Maximum number of outstanding messages. 0 uses the client default.",
+          "default": "0",
+          "required": false
+        },
+        {
+          "name": "max_outstanding_bytes",
+          "type": "int",
+          "capsules": [],
+          "description": "Maximum number of outstanding bytes. 0 uses the client default.",
+          "default": "0",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.receiver.googlecloudpubsub/",
+  "wiring": {
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  }
+}

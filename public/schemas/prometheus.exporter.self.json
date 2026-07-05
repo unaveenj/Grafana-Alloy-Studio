@@ -1,0 +1,22 @@
+{
+  "name": "prometheus.exporter.self",
+  "stage": "general-availability",
+  "summary": "The prometheus.exporter.self component collects and exposes metrics about Alloy itself.",
+  "usage": "prometheus.exporter.self \"<LABEL>\" {\n}",
+  "attributes": [],
+  "blockHierarchy": [],
+  "blocks": {},
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The targets that can be used to collect exporter metrics."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.self/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

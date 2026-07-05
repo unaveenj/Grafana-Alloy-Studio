@@ -1,0 +1,99 @@
+{
+  "name": "otelcol.auth.sigv4",
+  "stage": "general-availability",
+  "summary": "otelcol.auth.sigv4 exposes a handler that other otelcol components can use to authenticate requests to AWS services using the AWS Signature Version 4 (SigV4) protocol. For more information about SigV4 refer to the AWS documentation about Signing AWS API requests.",
+  "usage": "otelcol.auth.sigv4 \"<LABEL>\" {\n}",
+  "attributes": [
+    {
+      "name": "region",
+      "type": "string",
+      "capsules": [],
+      "description": "The AWS region to sign with.",
+      "default": "",
+      "required": false
+    },
+    {
+      "name": "service",
+      "type": "string",
+      "capsules": [],
+      "description": "The AWS service to sign with.",
+      "default": "",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "assume_role"
+      ],
+      "description": "Configuration for assuming a role.",
+      "required": false
+    },
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "assume_role": {
+      "name": "assume_role",
+      "description": "The assume_role block specifies the configuration needed to assume a role.",
+      "attributes": [
+        {
+          "name": "arn",
+          "type": "string",
+          "capsules": [],
+          "description": "The Amazon Resource Name (ARN) of a role to assume.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "session_name",
+          "type": "string",
+          "capsules": [],
+          "description": "The name of a role session.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "sts_region",
+          "type": "string",
+          "capsules": [],
+          "description": "The AWS region where STS is used to assume the configured role.",
+          "default": "",
+          "required": false
+        }
+      ]
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "handler",
+      "type": "capsule(otelcol.Handler)",
+      "capsules": [],
+      "description": "A value that other components can use to authenticate requests."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.auth.sigv4/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

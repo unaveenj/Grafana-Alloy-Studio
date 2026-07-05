@@ -1,0 +1,159 @@
+{
+  "name": "otelcol.exporter.file",
+  "stage": "public-preview",
+  "summary": "otelcol.exporter.file accepts metrics, logs, and traces telemetry data from other otelcol components and writes it to files on disk. You can write data in JSON or Protocol Buffers proto format.",
+  "usage": "otelcol.exporter.file \"<LABEL>\" {\n  path = \"<PATH>\"\n}",
+  "attributes": [
+    {
+      "name": "path",
+      "type": "string",
+      "capsules": [],
+      "description": "Path to the file to write telemetry data.",
+      "required": true
+    },
+    {
+      "name": "append",
+      "type": "bool",
+      "capsules": [],
+      "description": "Append to the file when true; truncate when false.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "compression",
+      "type": "string",
+      "capsules": [],
+      "description": "Compression algorithm. Alloy supports only \"zstd\".",
+      "required": false
+    },
+    {
+      "name": "flush_interval",
+      "type": "duration",
+      "capsules": [],
+      "description": "Time between flushes to disk. Must be greater than zero.",
+      "default": "1s",
+      "required": false
+    },
+    {
+      "name": "format",
+      "type": "string",
+      "capsules": [],
+      "description": "Data format. Must be \"json\" or \"proto\".",
+      "default": "json",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures internal metrics for this component.",
+      "required": false
+    },
+    {
+      "path": [
+        "group_by"
+      ],
+      "description": "Writes to separate files based on a resource attribute value.",
+      "required": false
+    },
+    {
+      "path": [
+        "rotation"
+      ],
+      "description": "Configures file rotation. Ignored when group_by.enabled is true.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "group_by": {
+      "name": "group_by",
+      "description": "The group_by block writes telemetry to separate files based on a resource attribute.",
+      "attributes": [
+        {
+          "name": "enabled",
+          "type": "bool",
+          "capsules": [],
+          "description": "Enable group_by behavior.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "max_open_files",
+          "type": "int",
+          "capsules": [],
+          "description": "Maximum number of simultaneously open files.",
+          "default": "100",
+          "required": false
+        },
+        {
+          "name": "resource_attribute",
+          "type": "string",
+          "capsules": [],
+          "description": "Resource attribute whose value replaces * in path.",
+          "default": "fileexporter.path_segment",
+          "required": false
+        }
+      ]
+    },
+    "rotation": {
+      "name": "rotation",
+      "description": "The rotation block configures rolling log file behavior.",
+      "attributes": [
+        {
+          "name": "localtime",
+          "type": "bool",
+          "capsules": [],
+          "description": "Use local time instead of UTC in rotated filenames.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "max_backups",
+          "type": "int",
+          "capsules": [],
+          "description": "Maximum number of rotated files to retain.",
+          "default": "100",
+          "required": false
+        },
+        {
+          "name": "max_days",
+          "type": "int",
+          "capsules": [],
+          "description": "Maximum number of days to retain files. 0 keeps files indefinitely.",
+          "default": "0",
+          "required": false
+        },
+        {
+          "name": "max_megabytes",
+          "type": "int",
+          "capsules": [],
+          "description": "Maximum size in megabytes before the file rotates.",
+          "default": "100",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.exporter.file/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

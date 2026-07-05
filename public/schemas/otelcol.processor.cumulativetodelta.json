@@ -1,0 +1,179 @@
+{
+  "name": "otelcol.processor.cumulativetodelta",
+  "stage": "public-preview",
+  "summary": "> Public preview: This is a public preview component. > Public preview components are subject to breaking changes, and may be replaced with equivalent functionality that cover the same use case. > To enable and use a public preview component, you must set the stability.level flag to public-preview or below.",
+  "usage": "otelcol.processor.cumulativetodelta \"<LABEL>\" {\n  output {\n    metrics = [...]\n  }\n}",
+  "attributes": [
+    {
+      "name": "initial_value",
+      "type": "string",
+      "capsules": [],
+      "description": "Handling of the first observed point for a given metric identity.",
+      "default": "auto",
+      "required": false
+    },
+    {
+      "name": "max_staleness",
+      "type": "duration",
+      "capsules": [],
+      "description": "The total time a state entry will live past the time it was last seen.",
+      "default": "0",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "output"
+      ],
+      "description": "Configures where to send received telemetry data.",
+      "required": true
+    },
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    },
+    {
+      "path": [
+        "exclude"
+      ],
+      "description": "Configures which metrics to not convert to delta.",
+      "required": false
+    },
+    {
+      "path": [
+        "include"
+      ],
+      "description": "Configures which metrics to convert to delta.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "output": {
+      "name": "output",
+      "description": "The output block configures a set of components to forward resulting telemetry data to.",
+      "attributes": [
+        {
+          "name": "logs",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send logs to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "metrics",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send metrics to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "traces",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send traces to.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "include": {
+      "name": "include",
+      "description": "The include block configures which metrics to convert to delta.",
+      "attributes": [
+        {
+          "name": "match_type",
+          "type": "string",
+          "capsules": [],
+          "description": "Match type to use, strict or regexp.",
+          "required": false
+        },
+        {
+          "name": "metric_types",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Metric types to convert to delta.",
+          "required": false
+        },
+        {
+          "name": "metrics",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Names or patterns to convert to delta.",
+          "required": false
+        }
+      ]
+    },
+    "exclude": {
+      "name": "exclude",
+      "description": "The exclude block configures which metrics not to convert to delta.",
+      "attributes": [
+        {
+          "name": "match_type",
+          "type": "string",
+          "capsules": [],
+          "description": "Match type to use, strict or regexp.",
+          "required": false
+        },
+        {
+          "name": "metric_types",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Metric types to exclude when converting to delta.",
+          "required": false
+        },
+        {
+          "name": "metrics",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Names or patterns to exclude when converting to delta.",
+          "required": false
+        }
+      ]
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "input",
+      "type": "otelcol.Consumer",
+      "capsules": [
+        "otelcol.Consumer"
+      ],
+      "description": "A value that other components can use to send telemetry data to."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.processor.cumulativetodelta/",
+  "wiring": {
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  }
+}

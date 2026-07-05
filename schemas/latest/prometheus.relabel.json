@@ -1,0 +1,120 @@
+{
+  "name": "prometheus.relabel",
+  "stage": "general-availability",
+  "summary": "Prometheus metrics follow the OpenMetrics format. Each time series is uniquely identified by its metric name, plus optional key-value pairs called labels.",
+  "usage": "prometheus.relabel \"<LABEL>\" {\n  forward_to = <RECEIVER_LIST>\n\n  rule {\n    ...\n  }\n\n  ...\n}",
+  "attributes": [
+    {
+      "name": "forward_to",
+      "type": "list(MetricsReceiver)",
+      "capsules": [
+        "MetricsReceiver"
+      ],
+      "description": "Where the metrics should be forwarded to, after relabeling takes place.",
+      "required": true
+    },
+    {
+      "name": "max_cache_size",
+      "type": "int",
+      "capsules": [],
+      "description": "The maximum number of elements to hold in the relabeling LRU cache.",
+      "default": "100000",
+      "required": false
+    },
+    {
+      "name": "cache_ttl",
+      "type": "duration",
+      "capsules": [],
+      "description": "When set, switches the cache to TTL mode: entries expire after this duration. Mutually exclusive with max_cache_size > 0.",
+      "default": "0",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {
+    "rule": {
+      "name": "rule",
+      "description": "The rule block contains the definition of any relabeling rules that can be applied to an input metric.",
+      "attributes": [
+        {
+          "name": "action",
+          "type": "string",
+          "capsules": [],
+          "description": "The relabeling action to perform.",
+          "default": "replace",
+          "required": false
+        },
+        {
+          "name": "modulus",
+          "type": "uint",
+          "capsules": [],
+          "description": "A positive integer used to calculate the modulus of the hashed source label values.",
+          "required": false
+        },
+        {
+          "name": "regex",
+          "type": "string",
+          "capsules": [],
+          "description": "A valid RE2 expression with support for parenthesized capture groups. Used to match the extracted value from the combination of the source_label and separator fields or filter labels during the labelkeep/labeldrop/labelmap actions.",
+          "default": "(.*)",
+          "required": false
+        },
+        {
+          "name": "replacement",
+          "type": "string",
+          "capsules": [],
+          "description": "The value against which a regular expression replace is performed, if the regular expression matches the extracted value. Supports previously captured groups.",
+          "default": "$1",
+          "required": false
+        },
+        {
+          "name": "separator",
+          "type": "string",
+          "capsules": [],
+          "description": "The separator used to concatenate the values present in source_labels.",
+          "default": ";",
+          "required": false
+        },
+        {
+          "name": "source_labels",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "The list of labels whose values are to be selected. Their content is concatenated using the separator and matched against regex.",
+          "required": false
+        },
+        {
+          "name": "target_label",
+          "type": "string",
+          "capsules": [],
+          "description": "Label to which the resulting value will be written to.",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "receiver",
+      "type": "MetricsReceiver",
+      "capsules": [
+        "MetricsReceiver"
+      ],
+      "description": "The input receiver where samples are sent to be relabeled."
+    },
+    {
+      "name": "rules",
+      "type": "RelabelRules",
+      "capsules": [],
+      "description": "The currently configured relabeling rules."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.relabel/",
+  "wiring": {
+    "accepts": [
+      "MetricsReceiver"
+    ],
+    "provides": [
+      "MetricsReceiver"
+    ]
+  }
+}

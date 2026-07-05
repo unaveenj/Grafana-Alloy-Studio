@@ -1,0 +1,137 @@
+{
+  "name": "prometheus.exporter.postgres",
+  "stage": "general-availability",
+  "summary": "The prometheus.exporter.postgres component embeds the postgres_exporter for collecting metrics from a PostgreSQL database.",
+  "usage": "prometheus.exporter.postgres \"<LABEL>\" {\n    data_source_names = \"<DATA_SOURCE_NAMES_LIST>\"\n}",
+  "attributes": [
+    {
+      "name": "data_source_names",
+      "type": "list(secret)",
+      "capsules": [],
+      "description": "Specifies the PostgreSQL servers to connect to.",
+      "required": true
+    },
+    {
+      "name": "custom_queries_config_path",
+      "type": "string",
+      "capsules": [],
+      "description": "Path to YAML file containing custom queries to expose as metrics.",
+      "default": "",
+      "required": false
+    },
+    {
+      "name": "disable_default_metrics",
+      "type": "bool",
+      "capsules": [],
+      "description": "When true, only exposes metrics supplied from custom_queries_config_path.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "disable_settings_metrics",
+      "type": "bool",
+      "capsules": [],
+      "description": "Disables collection of metrics from pg_settings.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "enabled_collectors",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "List of collectors to enable. Refer to the information below for more detail.",
+      "default": "[]",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {
+    "autodiscovery": {
+      "name": "autodiscovery",
+      "description": "The autodiscovery block configures discovery of databases, outside of any specified in data_source_names.",
+      "attributes": [
+        {
+          "name": "database_allowlist",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of databases to filter for, meaning only these databases will be scraped.",
+          "required": false
+        },
+        {
+          "name": "database_denylist",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of databases to filter out, meaning all other databases will be scraped.",
+          "required": false
+        },
+        {
+          "name": "enabled",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether to automatically discover other databases.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "stat_statements": {
+      "name": "stat_statements",
+      "description": "The stat_statements block configures the selection of both the query ID and the full SQL statement.",
+      "attributes": [
+        {
+          "name": "exclude_databases",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Comma-separated list of database names to exclude.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "exclude_users",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Comma-separated list of user names to exclude.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "include_query",
+          "type": "bool",
+          "capsules": [],
+          "description": "Enable the selection of query ID and SQL statement.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "capsules": [],
+          "description": "Maximum number of statements to fetch.",
+          "default": "100",
+          "required": false
+        },
+        {
+          "name": "query_length",
+          "type": "number",
+          "capsules": [],
+          "description": "Maximum length of the statement query text.",
+          "default": "120",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The targets that can be used to collect exporter metrics."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.postgres/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

@@ -1,0 +1,548 @@
+{
+  "name": "loki.write",
+  "stage": "general-availability",
+  "summary": "loki.write receives log entries from other loki components and sends them over the network using the Loki logproto format.",
+  "usage": "loki.write \"<LABEL>\" {\n  endpoint {\n    url = \"<REMOTE_WRITE_URL>\"\n  }\n}",
+  "attributes": [
+    {
+      "name": "external_labels",
+      "type": "map(string)",
+      "capsules": [],
+      "description": "Labels to add to logs sent over the network.",
+      "default": "{}",
+      "required": false
+    },
+    {
+      "name": "max_streams",
+      "type": "int",
+      "capsules": [],
+      "description": "Maximum number of active streams.",
+      "default": "0 (no limit)",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "endpoint"
+      ],
+      "description": "Location to send logs to.",
+      "required": false
+    },
+    {
+      "path": [
+        "endpoint",
+        "authorization"
+      ],
+      "description": "Configure generic authorization to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "endpoint",
+        "basic_auth"
+      ],
+      "description": "Configure basic_auth for authenticating to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "endpoint",
+        "oauth2"
+      ],
+      "description": "Configure OAuth 2.0 for authenticating to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "endpoint",
+        "oauth2",
+        "tls_config"
+      ],
+      "description": "Configure TLS settings for connecting to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "endpoint",
+        "queue_config"
+      ],
+      "description": "Configure the queue used for the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "endpoint",
+        "tls_config"
+      ],
+      "description": "Configure TLS settings for connecting to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "wal"
+      ],
+      "description": "Write-ahead log configuration.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "endpoint": {
+      "name": "endpoint",
+      "description": "The endpoint block describes a single location to send logs to.",
+      "attributes": [
+        {
+          "name": "url",
+          "type": "string",
+          "capsules": [],
+          "description": "Full URL to send logs to.",
+          "required": true
+        },
+        {
+          "name": "batch_size",
+          "type": "string",
+          "capsules": [],
+          "description": "Maximum batch size of logs to accumulate before sending.",
+          "default": "1MiB",
+          "required": false
+        },
+        {
+          "name": "batch_wait",
+          "type": "duration",
+          "capsules": [],
+          "description": "Maximum amount of time to wait before sending a batch.",
+          "default": "1s",
+          "required": false
+        },
+        {
+          "name": "bearer_token_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing a bearer token to authenticate with.",
+          "required": false
+        },
+        {
+          "name": "bearer_token",
+          "type": "secret",
+          "capsules": [],
+          "description": "Bearer token to authenticate with.",
+          "required": false
+        },
+        {
+          "name": "enable_http2",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether HTTP2 is supported for requests.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "follow_redirects",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether redirects returned by the server should be followed.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "http_headers",
+          "type": "map(list(secret))",
+          "capsules": [],
+          "description": "Custom HTTP headers to be sent along with each request. The map key is the header name.",
+          "required": false
+        },
+        {
+          "name": "headers",
+          "type": "map(string)",
+          "capsules": [],
+          "description": "Extra headers to deliver with the request.",
+          "required": false
+        },
+        {
+          "name": "max_backoff_period",
+          "type": "duration",
+          "capsules": [],
+          "description": "Maximum backoff time between retries.",
+          "default": "5m",
+          "required": false
+        },
+        {
+          "name": "max_backoff_retries",
+          "type": "int",
+          "capsules": [],
+          "description": "Maximum number of retries.",
+          "default": "10",
+          "required": false
+        },
+        {
+          "name": "min_backoff_period",
+          "type": "duration",
+          "capsules": [],
+          "description": "Initial backoff time between retries.",
+          "default": "500ms",
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "capsules": [],
+          "description": "Optional name to identify this endpoint with.",
+          "required": false
+        },
+        {
+          "name": "no_proxy",
+          "type": "string",
+          "capsules": [],
+          "description": "Comma-separated list of IP addresses, CIDR notations, and domain names to exclude from proxying.",
+          "required": false
+        },
+        {
+          "name": "proxy_connect_header",
+          "type": "map(list(secret))",
+          "capsules": [],
+          "description": "Specifies headers to send to proxies during CONNECT requests.",
+          "required": false
+        },
+        {
+          "name": "proxy_from_environment",
+          "type": "bool",
+          "capsules": [],
+          "description": "Use the proxy URL indicated by environment variables.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "proxy_url",
+          "type": "string",
+          "capsules": [],
+          "description": "HTTP proxy to send requests through.",
+          "required": false
+        },
+        {
+          "name": "remote_timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "Timeout for requests made to the URL.",
+          "default": "10s",
+          "required": false
+        },
+        {
+          "name": "retry_on_http_429",
+          "type": "bool",
+          "capsules": [],
+          "description": "Retry when an HTTP 429 status code is received.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "tenant_id",
+          "type": "string",
+          "capsules": [],
+          "description": "The tenant ID used by default to push logs.",
+          "required": false
+        }
+      ]
+    },
+    "authorization": {
+      "name": "authorization",
+      "description": "credential and credentials_file are mutually exclusive, and only one can be provided inside an authorization block.",
+      "attributes": [
+        {
+          "name": "credentials_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing the secret value.",
+          "required": false
+        },
+        {
+          "name": "credentials",
+          "type": "secret",
+          "capsules": [],
+          "description": "Secret value.",
+          "required": false
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "capsules": [],
+          "description": "Authorization type, for example, \"Bearer\".",
+          "required": false
+        }
+      ]
+    },
+    "basic_auth": {
+      "name": "basic_auth",
+      "description": "password and password_file are mutually exclusive, and only one can be provided inside a basic_auth block.",
+      "attributes": [
+        {
+          "name": "password_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing the basic auth password.",
+          "required": false
+        },
+        {
+          "name": "password",
+          "type": "secret",
+          "capsules": [],
+          "description": "Basic auth password.",
+          "required": false
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "capsules": [],
+          "description": "Basic auth username.",
+          "required": false
+        }
+      ]
+    },
+    "oauth2": {
+      "name": "oauth2",
+      "description": "client_secret and client_secret_file are mutually exclusive, and only one can be provided inside an oauth2 block.",
+      "attributes": [
+        {
+          "name": "client_id",
+          "type": "string",
+          "capsules": [],
+          "description": "OAuth2 client ID.",
+          "required": false
+        },
+        {
+          "name": "client_secret_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing the OAuth2 client secret.",
+          "required": false
+        },
+        {
+          "name": "client_secret",
+          "type": "secret",
+          "capsules": [],
+          "description": "OAuth2 client secret.",
+          "required": false
+        },
+        {
+          "name": "endpoint_params",
+          "type": "map(string)",
+          "capsules": [],
+          "description": "Optional parameters to append to the token URL.",
+          "required": false
+        },
+        {
+          "name": "no_proxy",
+          "type": "string",
+          "capsules": [],
+          "description": "Comma-separated list of IP addresses, CIDR notations, and domain names to exclude from proxying.",
+          "required": false
+        },
+        {
+          "name": "proxy_connect_header",
+          "type": "map(list(secret))",
+          "capsules": [],
+          "description": "Specifies headers to send to proxies during CONNECT requests.",
+          "required": false
+        },
+        {
+          "name": "proxy_from_environment",
+          "type": "bool",
+          "capsules": [],
+          "description": "Use the proxy URL indicated by environment variables.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "proxy_url",
+          "type": "string",
+          "capsules": [],
+          "description": "HTTP proxy to send requests through.",
+          "required": false
+        },
+        {
+          "name": "scopes",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of scopes to authenticate with.",
+          "required": false
+        },
+        {
+          "name": "token_url",
+          "type": "string",
+          "capsules": [],
+          "description": "URL to fetch the token from.",
+          "required": false
+        }
+      ]
+    },
+    "queue_config": {
+      "name": "queue_config",
+      "description": "> EXPERIMENTAL: This is an experimental feature.",
+      "attributes": [
+        {
+          "name": "block_on_overflow",
+          "type": "bool",
+          "capsules": [],
+          "description": "If true, block until there is space in the queue; if false, drop entries when queue is full.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "capacity",
+          "type": "string",
+          "capsules": [],
+          "description": "Controls the size of the underlying send queue buffer. This setting should be considered a worst-case scenario of memory consumption, in which all enqueued batches are full.",
+          "default": "10MiB",
+          "required": false
+        },
+        {
+          "name": "drain_timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "Configures the maximum time the client can take to drain the send queue upon shutdown. During that time, it enqueues pending batches and drains the send queue sending each.",
+          "default": "1m",
+          "required": false
+        },
+        {
+          "name": "min_shards",
+          "type": "number",
+          "capsules": [],
+          "description": "Minimum number of concurrent shards sending samples to the endpoint.",
+          "default": "1",
+          "required": false
+        }
+      ]
+    },
+    "tls_config": {
+      "name": "tls_config",
+      "description": "The following pairs of arguments are mutually exclusive and can't both be set simultaneously:",
+      "attributes": [
+        {
+          "name": "ca_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "CA PEM-encoded text to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "CA certificate to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "cert_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "cert_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "insecure_skip_verify",
+          "type": "bool",
+          "capsules": [],
+          "description": "Disables validation of the server certificate.",
+          "required": false
+        },
+        {
+          "name": "key_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Key file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "key_pem",
+          "type": "secret",
+          "capsules": [],
+          "description": "Key PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "min_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Minimum acceptable TLS version.",
+          "required": false
+        },
+        {
+          "name": "server_name",
+          "type": "string",
+          "capsules": [],
+          "description": "ServerName extension to indicate the name of the server.",
+          "required": false
+        }
+      ]
+    },
+    "wal": {
+      "name": "wal",
+      "description": "> EXPERIMENTAL: This is an experimental feature.",
+      "attributes": [
+        {
+          "name": "drain_timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "Maximum time the WAL drain procedure can take, before being forcefully stopped.",
+          "default": "30s",
+          "required": false
+        },
+        {
+          "name": "enabled",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether to enable the WAL.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "max_read_frequency",
+          "type": "duration",
+          "capsules": [],
+          "description": "Maximum backoff time in the backup read mechanism.",
+          "default": "1s",
+          "required": false
+        },
+        {
+          "name": "max_segment_age",
+          "type": "duration",
+          "capsules": [],
+          "description": "Maximum time a WAL segment should be allowed to live. Segments older than this setting are eventually deleted.",
+          "default": "1h",
+          "required": false
+        },
+        {
+          "name": "min_read_frequency",
+          "type": "duration",
+          "capsules": [],
+          "description": "Minimum backoff time in the backup read mechanism.",
+          "default": "250ms",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "receiver",
+      "type": "LogsReceiver",
+      "capsules": [
+        "LogsReceiver"
+      ],
+      "description": "A value that other components can use to send log entries to."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/loki/loki.write/",
+  "wiring": {
+    "accepts": [],
+    "provides": [
+      "LogsReceiver"
+    ]
+  }
+}

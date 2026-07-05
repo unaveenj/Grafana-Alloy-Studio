@@ -1,0 +1,85 @@
+{
+  "name": "prometheus.exporter.gcp",
+  "stage": "general-availability",
+  "summary": "The prometheus.exporter.gcp component embeds the stackdriver_exporter. You can use this component to collect GCP Cloud Monitoring (formerly stackdriver) metrics, translate them to Prometheus-compatible format, and remote write.",
+  "usage": "prometheus.exporter.gcp \"pubsub\" {\n        project_ids = [\n                \"<PROJECT_ID_1>\",\n                \"<PROJECT_ID_2>\",\n        ]\n\n        metrics_prefixes = [\n                \"pubsub.googleapis.com/snapshot\",\n                \"pubsub.googleapis.com/subscription/num_undelivered_messages\",\n                \"pubsub.googleapis.com/subscription/oldest_unacked_message_age\",\n        ]\n}",
+  "attributes": [
+    {
+      "name": "metrics_prefixes",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "One or more values from the supported GCP Metrics. These can be as targeted or loose as needed.",
+      "required": true
+    },
+    {
+      "name": "project_ids",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "Configure the GCP Projects to scrape for metrics.",
+      "required": true
+    },
+    {
+      "name": "drop_delegated_projects",
+      "type": "bool",
+      "capsules": [],
+      "description": "When enabled drops metrics from attached projects and only fetches metrics from the explicitly configured project_ids.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "extra_filters",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "Used to refine the resources you would like to collect metrics from. Any string value within a filter string must be enclosed in escaped double-quotes. The structure for these filters is <targeted_metric_prefix>:<filter_query>.",
+      "default": "[]",
+      "required": false
+    },
+    {
+      "name": "gcp_client_timeout",
+      "type": "duration",
+      "capsules": [],
+      "description": "Sets a timeout on the client used to make API calls to GCP. A single scrape can initiate numerous calls to GCP, so be mindful if you choose to override this value.",
+      "default": "15s",
+      "required": false
+    },
+    {
+      "name": "ingest_delay",
+      "type": "bool",
+      "capsules": [],
+      "description": "When enabled, this automatically adjusts the time range used when querying for metrics backwards based on the metadata GCP has published for how long the data can take to be ingested.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "request_interval",
+      "type": "duration",
+      "capsules": [],
+      "description": "The time range used when querying for metrics.",
+      "default": "5m",
+      "required": false
+    },
+    {
+      "name": "request_offset",
+      "type": "duration",
+      "capsules": [],
+      "description": "When enabled this offsets the time range used when querying for metrics by a set amount.",
+      "default": "0s",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {},
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The targets that can be used to collect exporter metrics."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.gcp/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "name": "loki.source.heroku",
+  "stage": "general-availability",
+  "summary": "loki.source.heroku listens for Heroku messages over TCP connections and forwards them to other loki.* components.",
+  "usage": "loki.source.heroku \"<LABEL>\" {\n    http {\n        listen_address = \"<LISTEN_ADDRESS>\"\n        listen_port    = \"<LISTEN_PORT>\"\n    }\n    forward_to = <RECEIVER_LIST>\n}",
+  "attributes": [
+    {
+      "name": "forward_to",
+      "type": "list(LogsReceiver)",
+      "capsules": [
+        "LogsReceiver"
+      ],
+      "description": "List of receivers to send log entries to.",
+      "required": true
+    },
+    {
+      "name": "graceful_shutdown_timeout",
+      "type": "duration",
+      "capsules": [],
+      "description": "Timeout for servers graceful shutdown. If configured, should be greater than zero.",
+      "default": "30s",
+      "required": false
+    },
+    {
+      "name": "labels",
+      "type": "map(string)",
+      "capsules": [],
+      "description": "The labels to associate with each received Heroku record.",
+      "default": "{}",
+      "required": false
+    },
+    {
+      "name": "relabel_rules",
+      "type": "RelabelRules",
+      "capsules": [],
+      "description": "Relabeling rules to apply on log entries.",
+      "default": "{}",
+      "required": false
+    },
+    {
+      "name": "use_incoming_timestamp",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to use the timestamp received from Heroku.",
+      "default": "false",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {
+    "grpc": {
+      "name": "grpc",
+      "description": "The grpc block configures the gRPC server.",
+      "attributes": [
+        {
+          "name": "conn_limit",
+          "type": "int",
+          "capsules": [],
+          "description": "Maximum number of simultaneous gRPC connections. Defaults to no limit.",
+          "default": "0",
+          "required": false
+        },
+        {
+          "name": "listen_address",
+          "type": "string",
+          "capsules": [],
+          "description": "Network address on which the server listens for new connections. It defaults to accepting all incoming connections.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "listen_port",
+          "type": "int",
+          "capsules": [],
+          "description": "Port number on which the server listens for new connections. Defaults to a random free port.",
+          "default": "0",
+          "required": false
+        },
+        {
+          "name": "max_connection_age_grace",
+          "type": "duration",
+          "capsules": [],
+          "description": "An additive period after max_connection_age after which the connection is forcibly closed.",
+          "default": "infinity",
+          "required": false
+        },
+        {
+          "name": "max_connection_age",
+          "type": "duration",
+          "capsules": [],
+          "description": "The duration for the maximum time a connection may exist before it's closed.",
+          "default": "infinity",
+          "required": false
+        },
+        {
+          "name": "max_connection_idle",
+          "type": "duration",
+          "capsules": [],
+          "description": "The duration after which an idle connection is closed.",
+          "default": "infinity",
+          "required": false
+        },
+        {
+          "name": "server_max_concurrent_streams",
+          "type": "int",
+          "capsules": [],
+          "description": "Limit on the number of concurrent streams for gRPC calls (0 = unlimited).",
+          "default": "100",
+          "required": false
+        },
+        {
+          "name": "server_max_recv_msg_size",
+          "type": "int",
+          "capsules": [],
+          "description": "Limit on the size of a gRPC message this server can receive (bytes).",
+          "default": "4MB",
+          "required": false
+        },
+        {
+          "name": "server_max_send_msg_size",
+          "type": "int",
+          "capsules": [],
+          "description": "Limit on the size of a gRPC message this server can send (bytes).",
+          "default": "4MB",
+          "required": false
+        }
+      ]
+    },
+    "http": {
+      "name": "http",
+      "description": "The http block configures the HTTP server.",
+      "attributes": [
+        {
+          "name": "conn_limit",
+          "type": "int",
+          "capsules": [],
+          "description": "Maximum number of simultaneous HTTP connections. Defaults to no limit.",
+          "default": "0",
+          "required": false
+        },
+        {
+          "name": "listen_address",
+          "type": "string",
+          "capsules": [],
+          "description": "Network address on which the server listens for new connections. Defaults to accepting all incoming connections.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "listen_port",
+          "type": "int",
+          "capsules": [],
+          "description": "Port number on which the server listens for new connections.",
+          "default": "8080",
+          "required": false
+        },
+        {
+          "name": "server_idle_timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "Idle timeout for HTTP server.",
+          "default": "120s",
+          "required": false
+        },
+        {
+          "name": "server_read_timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "Read timeout for HTTP server.",
+          "default": "30s",
+          "required": false
+        },
+        {
+          "name": "server_write_timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "Write timeout for HTTP server.",
+          "default": "30s",
+          "required": false
+        }
+      ]
+    },
+    "tls": {
+      "name": "tls",
+      "description": "The tls block configures TLS for the HTTP and gRPC servers.",
+      "attributes": [
+        {
+          "name": "cert_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "PEM data of the server TLS certificate.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "cert_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the server TLS certificate on disk.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "client_auth_type",
+          "type": "string",
+          "capsules": [],
+          "description": "Client authentication to use.",
+          "default": "NoClientCert",
+          "required": false
+        },
+        {
+          "name": "client_ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the client CA file on disk to validate requests against.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "client_ca_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "PEM data of the client CA to validate requests against.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "key_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the server TLS key on disk.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "key_pem",
+          "type": "secret",
+          "capsules": [],
+          "description": "PEM data of the server TLS key.",
+          "default": "",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/loki/loki.source.heroku/",
+  "wiring": {
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  }
+}

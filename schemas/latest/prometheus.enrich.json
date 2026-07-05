@@ -1,0 +1,62 @@
+{
+  "name": "prometheus.enrich",
+  "stage": "experimental",
+  "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+  "usage": "prometheus.enrich \"<LABEL>\" {\n  targets = <DISCOVERY_COMPONENT>.targets\n\n  target_to_metric_match = {\n    \"<TARGET_LABEL_1>\" = \"<METRIC_LABEL_1>\",\n    \"<TARGET_LABEL_2>\" = \"<METRIC_LABEL_2>\",\n  }\n\n  forward_to = [<RECEIVER_LIST>]\n}",
+  "attributes": [
+    {
+      "name": "forward_to",
+      "type": "list(MetricsReceiver)",
+      "capsules": [
+        "MetricsReceiver"
+      ],
+      "description": "Where the metrics should be forwarded to, after enrichment.",
+      "required": true
+    },
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "List of targets from a discovery component.",
+      "required": true
+    },
+    {
+      "name": "target_to_metric_match",
+      "type": "map(string)",
+      "capsules": [],
+      "description": "Map of target label name to metric label name. All entries must match for enrichment.",
+      "required": false
+    },
+    {
+      "name": "target_match_label",
+      "type": "string",
+      "capsules": [],
+      "description": "(Deprecated) The label from discovered targets to match against, for example, \"__inventory_consul_service\".",
+      "required": false
+    },
+    {
+      "name": "metrics_match_label",
+      "type": "string",
+      "capsules": [],
+      "description": "(Deprecated) The label from incoming metrics to match against discovered targets, for example \"service_name\".",
+      "required": false
+    },
+    {
+      "name": "labels_to_copy",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "List of labels to copy from discovered targets to metrics. If empty, all labels are copied.",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {},
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.enrich/",
+  "wiring": {
+    "accepts": [
+      "MetricsReceiver"
+    ],
+    "provides": []
+  }
+}

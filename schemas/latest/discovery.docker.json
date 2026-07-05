@@ -1,0 +1,393 @@
+{
+  "name": "discovery.docker",
+  "stage": "general-availability",
+  "summary": "discovery.docker discovers Docker Engine containers and exposes them as targets.",
+  "usage": "discovery.docker \"<LABEL>\" {\n  host = \"<DOCKER_ENGINE_HOST>\"\n}",
+  "attributes": [
+    {
+      "name": "host",
+      "type": "string",
+      "capsules": [],
+      "description": "Address of the Docker Daemon to connect to.",
+      "required": true
+    },
+    {
+      "name": "bearer_token_file",
+      "type": "string",
+      "capsules": [],
+      "description": "File containing a bearer token to authenticate with.",
+      "required": false
+    },
+    {
+      "name": "bearer_token",
+      "type": "secret",
+      "capsules": [],
+      "description": "Bearer token to authenticate with.",
+      "required": false
+    },
+    {
+      "name": "enable_http2",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether HTTP2 is supported for requests.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "follow_redirects",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether redirects returned by the server should be followed.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "http_headers",
+      "type": "map(list(secret))",
+      "capsules": [],
+      "description": "Custom HTTP headers to be sent along with each request. The map key is the header name.",
+      "required": false
+    },
+    {
+      "name": "host_networking_host",
+      "type": "string",
+      "capsules": [],
+      "description": "Host to use if the container is in host networking mode.",
+      "default": "localhost",
+      "required": false
+    },
+    {
+      "name": "match_first_network",
+      "type": "bool",
+      "capsules": [],
+      "description": "Match the first network if the container has multiple networks defined, thus avoiding collecting duplicate targets.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "no_proxy",
+      "type": "string",
+      "capsules": [],
+      "description": "Comma-separated list of IP addresses, CIDR notations, and domain names to exclude from proxying.",
+      "required": false
+    },
+    {
+      "name": "port",
+      "type": "number",
+      "capsules": [],
+      "description": "Port to use for collecting metrics when containers don't have any port mappings.",
+      "default": "80",
+      "required": false
+    },
+    {
+      "name": "proxy_connect_header",
+      "type": "map(list(secret))",
+      "capsules": [],
+      "description": "Specifies headers to send to proxies during CONNECT requests.",
+      "required": false
+    },
+    {
+      "name": "proxy_from_environment",
+      "type": "bool",
+      "capsules": [],
+      "description": "Use the proxy URL indicated by environment variables.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "proxy_url",
+      "type": "string",
+      "capsules": [],
+      "description": "HTTP proxy to send requests through.",
+      "required": false
+    },
+    {
+      "name": "refresh_interval",
+      "type": "duration",
+      "capsules": [],
+      "description": "Frequency to refresh list of containers.",
+      "default": "1m",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "authorization"
+      ],
+      "description": "Configure generic authorization to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "basic_auth"
+      ],
+      "description": "Configure basic_auth for authenticating to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "filter"
+      ],
+      "description": "Filters discoverable resources.",
+      "required": false
+    },
+    {
+      "path": [
+        "oauth2"
+      ],
+      "description": "Configure OAuth 2.0 for authenticating to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "oauth2",
+        "tls_config"
+      ],
+      "description": "Configure TLS settings for connecting to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "tls_config"
+      ],
+      "description": "Configure TLS settings for connecting to the endpoint.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "authorization": {
+      "name": "authorization",
+      "description": "The authorization block configures generic authorization to the endpoint.",
+      "attributes": [
+        {
+          "name": "credentials_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing the secret value.",
+          "required": false
+        },
+        {
+          "name": "credentials",
+          "type": "secret",
+          "capsules": [],
+          "description": "Secret value.",
+          "required": false
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "capsules": [],
+          "description": "Authorization type, for example, \"Bearer\".",
+          "required": false
+        }
+      ]
+    },
+    "basic_auth": {
+      "name": "basic_auth",
+      "description": "The basic_auth block configures basic authentication to the endpoint.",
+      "attributes": [
+        {
+          "name": "password_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing the basic auth password.",
+          "required": false
+        },
+        {
+          "name": "password",
+          "type": "secret",
+          "capsules": [],
+          "description": "Basic auth password.",
+          "required": false
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "capsules": [],
+          "description": "Basic auth username.",
+          "required": false
+        }
+      ]
+    },
+    "filter": {
+      "name": "filter",
+      "description": "The filter block configures a filter to pass to the Docker Engine to limit the number of containers returned.",
+      "attributes": [
+        {
+          "name": "name",
+          "type": "string",
+          "capsules": [],
+          "description": "Filter name to use.",
+          "required": true
+        },
+        {
+          "name": "values",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Values to pass to the filter.",
+          "required": true
+        }
+      ]
+    },
+    "oauth2": {
+      "name": "oauth2",
+      "description": "The oauth2 block configures OAuth 2.0 authentication to the endpoint.",
+      "attributes": [
+        {
+          "name": "client_id",
+          "type": "string",
+          "capsules": [],
+          "description": "OAuth2 client ID.",
+          "required": false
+        },
+        {
+          "name": "client_secret_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing the OAuth2 client secret.",
+          "required": false
+        },
+        {
+          "name": "client_secret",
+          "type": "secret",
+          "capsules": [],
+          "description": "OAuth2 client secret.",
+          "required": false
+        },
+        {
+          "name": "endpoint_params",
+          "type": "map(string)",
+          "capsules": [],
+          "description": "Optional parameters to append to the token URL.",
+          "required": false
+        },
+        {
+          "name": "no_proxy",
+          "type": "string",
+          "capsules": [],
+          "description": "Comma-separated list of IP addresses, CIDR notations, and domain names to exclude from proxying.",
+          "required": false
+        },
+        {
+          "name": "proxy_connect_header",
+          "type": "map(list(secret))",
+          "capsules": [],
+          "description": "Specifies headers to send to proxies during CONNECT requests.",
+          "required": false
+        },
+        {
+          "name": "proxy_from_environment",
+          "type": "bool",
+          "capsules": [],
+          "description": "Use the proxy URL indicated by environment variables.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "proxy_url",
+          "type": "string",
+          "capsules": [],
+          "description": "HTTP proxy to send requests through.",
+          "required": false
+        },
+        {
+          "name": "scopes",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of scopes to authenticate with.",
+          "required": false
+        },
+        {
+          "name": "token_url",
+          "type": "string",
+          "capsules": [],
+          "description": "URL to fetch the token from.",
+          "required": false
+        }
+      ]
+    },
+    "tls_config": {
+      "name": "tls_config",
+      "description": "The tls_config block configures TLS settings for connecting to the endpoint.",
+      "attributes": [
+        {
+          "name": "ca_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "CA PEM-encoded text to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "CA certificate to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "cert_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "cert_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "insecure_skip_verify",
+          "type": "bool",
+          "capsules": [],
+          "description": "Disables validation of the server certificate.",
+          "required": false
+        },
+        {
+          "name": "key_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Key file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "key_pem",
+          "type": "secret",
+          "capsules": [],
+          "description": "Key PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "min_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Minimum acceptable TLS version.",
+          "required": false
+        },
+        {
+          "name": "server_name",
+          "type": "string",
+          "capsules": [],
+          "description": "ServerName extension to indicate the name of the server.",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The set of targets discovered from the docker API."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/discovery/discovery.docker/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

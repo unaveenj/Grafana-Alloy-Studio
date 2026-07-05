@@ -1,0 +1,54 @@
+{
+  "name": "local.file",
+  "stage": "general-availability",
+  "summary": "local.file exposes the contents of a file on disk to other components. The file is watched for changes so that its latest content is always exposed.",
+  "usage": "local.file \"<LABEL>\" {\n  filename = \"<FILE_NAME>\"\n}",
+  "attributes": [
+    {
+      "name": "filename",
+      "type": "string",
+      "capsules": [],
+      "description": "Path of the file on disk to watch.",
+      "required": true
+    },
+    {
+      "name": "detector",
+      "type": "string",
+      "capsules": [],
+      "description": "Which file change detector to use, fsnotify or poll.",
+      "default": "fsnotify",
+      "required": false
+    },
+    {
+      "name": "is_secret",
+      "type": "bool",
+      "capsules": [],
+      "description": "Marks the file as containing a secret.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "poll_frequency",
+      "type": "duration",
+      "capsules": [],
+      "description": "How often to poll for file changes.",
+      "default": "1m",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {},
+  "exports": [
+    {
+      "name": "content",
+      "type": "string or secret",
+      "capsules": [],
+      "description": "The contents of the file from the most recent read."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/local/local.file/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

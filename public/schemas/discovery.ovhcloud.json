@@ -1,0 +1,67 @@
+{
+  "name": "discovery.ovhcloud",
+  "stage": "general-availability",
+  "summary": "discovery.ovhcloud discovers scrape targets from the OVHcloud dedicated servers and VPS using their API. Alloy periodically checks the REST endpoint and create a target for every discovered server.",
+  "usage": "discovery.ovhcloud \"<LABEL>\" {\n    application_key    = \"<APPLICATION_KEY>\"\n    application_secret = \"<APPLICATION_SECRET>\"\n    consumer_key       = \"<CONSUMER_KEY>\"\n    service            = \"<SERVICE>\"\n}",
+  "attributes": [
+    {
+      "name": "application_key",
+      "type": "string",
+      "capsules": [],
+      "description": "API application key.",
+      "required": true
+    },
+    {
+      "name": "application_secret",
+      "type": "secret",
+      "capsules": [],
+      "description": "API application secret.",
+      "required": true
+    },
+    {
+      "name": "consumer_key",
+      "type": "secret",
+      "capsules": [],
+      "description": "API consumer key.",
+      "required": true
+    },
+    {
+      "name": "service",
+      "type": "string",
+      "capsules": [],
+      "description": "Service of the targets to retrieve.",
+      "required": true
+    },
+    {
+      "name": "endpoint",
+      "type": "string",
+      "capsules": [],
+      "description": "API endpoint.",
+      "default": "ovh-eu",
+      "required": false
+    },
+    {
+      "name": "refresh_interval",
+      "type": "duration",
+      "capsules": [],
+      "description": "Refresh interval to re-read the resources list.",
+      "default": "60s",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {},
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The set of targets discovered from the OVHcloud API."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/discovery/discovery.ovhcloud/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "prometheus.echo",
+  "stage": "general-availability",
+  "summary": "The prometheus.echo component receives Prometheus metrics and writes them to stdout in Prometheus exposition format. This component is useful for debugging and testing the flow of metrics through a pipeline, allowing you to see exactly what metrics are being received at a particular point in your configuration.",
+  "usage": "prometheus.echo \"<LABEL>\" {\n}",
+  "attributes": [
+    {
+      "name": "format",
+      "type": "string",
+      "capsules": [],
+      "description": "The output format for metrics. Must be text or openmetrics.",
+      "default": "text",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {},
+  "exports": [
+    {
+      "name": "receiver",
+      "type": "MetricsReceiver",
+      "capsules": [
+        "MetricsReceiver"
+      ],
+      "description": "A value that other components can use to send metrics to."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.echo/",
+  "wiring": {
+    "accepts": [],
+    "provides": [
+      "MetricsReceiver"
+    ]
+  }
+}

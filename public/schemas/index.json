@@ -1,0 +1,2093 @@
+[
+  {
+    "name": "beyla.ebpf",
+    "stage": "general-availability",
+    "summary": "The beyla.ebpf component uses Grafana Beyla version .",
+    "attributes": 3,
+    "blocks": 13,
+    "exports": 1,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  },
+  {
+    "name": "database_observability.mysql",
+    "stage": "general-availability",
+    "summary": "database_observability.mysql connects to a MySQL database and collects observability data from the performance_schema and information_schema. The component collects query details, schema information, explain plans, query samples, and lock information.",
+    "attributes": 7,
+    "blocks": 13,
+    "exports": 0,
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  },
+  {
+    "name": "database_observability.postgres",
+    "stage": "general-availability",
+    "summary": "database_observability.postgres connects to a PostgreSQL database and collects observability data from system catalogs and the pg_stat_statements extension. The component collects query details, schema information, explain plans, query samples, and processes PostgreSQL logs.",
+    "attributes": 8,
+    "blocks": 10,
+    "exports": 0,
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  },
+  {
+    "name": "database_observability.sql_server",
+    "stage": "experimental",
+    "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+    "attributes": 6,
+    "blocks": 1,
+    "exports": 0,
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  },
+  {
+    "name": "discovery.azure",
+    "stage": "general-availability",
+    "summary": "discovery.azure discovers Azure Virtual Machines and exposes them as targets.",
+    "attributes": 11,
+    "blocks": 3,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "discovery.consul",
+    "stage": "general-availability",
+    "summary": "discovery.consul allows you to retrieve scrape targets from Consul's Catalog API.",
+    "attributes": 23,
+    "blocks": 4,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "discovery.consulagent",
+    "stage": "general-availability",
+    "summary": "discovery.consulagent allows you to retrieve scrape targets from Consul's Agent API. Only the services registered with the local agent running on the same host are watched.",
+    "attributes": 10,
+    "blocks": 1,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "discovery.digitalocean",
+    "stage": "general-availability",
+    "summary": "discovery.digitalocean discovers DigitalOcean Droplets and exposes them as targets.",
+    "attributes": 11,
+    "blocks": 0,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "discovery.dns",
+    "stage": "general-availability",
+    "summary": "discovery.dns discovers scrape targets from DNS records.",
+    "attributes": 4,
+    "blocks": 0,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "discovery.docker",
+    "stage": "general-availability",
+    "summary": "discovery.docker discovers Docker Engine containers and exposes them as targets.",
+    "attributes": 14,
+    "blocks": 5,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "discovery.dockerswarm",
+    "stage": "general-availability",
+    "summary": "discovery.dockerswarm allows you to retrieve scrape targets from Docker Swarm.",
+    "attributes": 13,
+    "blocks": 8,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "discovery.ec2",
+    "stage": "general-availability",
+    "summary": "discovery.ec2 lets you retrieve scrape targets from EC2 instances. The private IP address is used by default, but you can change it to the public IP address using relabeling.",
+    "attributes": 17,
+    "blocks": 5,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "discovery.eureka",
+    "stage": "general-availability",
+    "summary": "discovery.eureka discovers instances in a Eureka Registry and exposes them as targets.",
+    "attributes": 11,
+    "blocks": 4,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "discovery.file",
+    "stage": "general-availability",
+    "summary": "discovery.file discovers targets from a set of files, similar to the Prometheus file_sd_config.",
+    "attributes": 2,
+    "blocks": 0,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "discovery.gce",
+    "stage": "general-availability",
+    "summary": "discovery.gce allows you to retrieve scrape targets from Google Compute Engine (GCE) instances. The private IP address is used by default, but may be changed to the public IP address with relabeling.",
+    "attributes": 6,
+    "blocks": 0,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "discovery.hetzner",
+    "stage": "general-availability",
+    "summary": "discovery.hetzner allows retrieving scrape targets from Hetzner Cloud API and Robot API. This service discovery uses the public IPv4 address by default, but that can be changed with relabeling.",
+    "attributes": 12,
+    "blocks": 6,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "discovery.http",
+    "stage": "general-availability",
+    "summary": "discovery.http provides a flexible way to define targets by querying an external http endpoint.",
+    "attributes": 11,
+    "blocks": 4,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "discovery.ionos",
+    "stage": "general-availability",
+    "summary": "discovery.ionos allows you to retrieve scrape targets from IONOS Cloud API.",
+    "attributes": 12,
+    "blocks": 4,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "discovery.kubelet",
+    "stage": "general-availability",
+    "summary": "discovery.kubelet discovers Kubernetes Pods running on the specified Kubelet and exposes them as scrape targets.",
+    "attributes": 12,
+    "blocks": 4,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "discovery.kubernetes",
+    "stage": "general-availability",
+    "summary": "discovery.kubernetes allows you to find scrape targets from Kubernetes resources. It watches cluster state and ensures targets are continually synced with what's running in your cluster.",
+    "attributes": 12,
+    "blocks": 7,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "discovery.kuma",
+    "stage": "general-availability",
+    "summary": "discovery.kuma discovers scrape target from the Kuma control plane.",
+    "attributes": 12,
+    "blocks": 4,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "discovery.lightsail",
+    "stage": "general-availability",
+    "summary": "discovery.lightsail allows retrieving scrape targets from Amazon Lightsail instances. The private IP address is used by default, but may be changed to the public IP address with relabeling.",
+    "attributes": 17,
+    "blocks": 4,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "discovery.linode",
+    "stage": "general-availability",
+    "summary": "discovery.linode allows you to retrieve scrape targets from Linode's Linode APIv4. This service discovery uses the public IPv4 address by default, but that can be changed with relabeling.",
+    "attributes": 13,
+    "blocks": 4,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "discovery.marathon",
+    "stage": "general-availability",
+    "summary": "discovery.marathon allows you to retrieve scrape targets from Marathon's Service API.",
+    "attributes": 13,
+    "blocks": 4,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "discovery.nerve",
+    "stage": "general-availability",
+    "summary": "discovery.nerve discovers airbnb/nerve targets stored in Zookeeper.",
+    "attributes": 3,
+    "blocks": 0,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "discovery.nomad",
+    "stage": "general-availability",
+    "summary": "discovery.nomad allows you to retrieve scrape targets from Nomad's Service API.",
+    "attributes": 15,
+    "blocks": 4,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "discovery.openstack",
+    "stage": "general-availability",
+    "summary": "discovery.openstack discovers OpenStack Nova instances and exposes them as targets.",
+    "attributes": 17,
+    "blocks": 1,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "discovery.ovhcloud",
+    "stage": "general-availability",
+    "summary": "discovery.ovhcloud discovers scrape targets from the OVHcloud dedicated servers and VPS using their API. Alloy periodically checks the REST endpoint and create a target for every discovered server.",
+    "attributes": 6,
+    "blocks": 0,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "discovery.process",
+    "stage": "general-availability",
+    "summary": "discovery.process discovers processes running on the local Linux OS.",
+    "attributes": 2,
+    "blocks": 1,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "discovery.puppetdb",
+    "stage": "general-availability",
+    "summary": "discovery.puppetdb allows you to retrieve scrape targets from PuppetDB resources.",
+    "attributes": 14,
+    "blocks": 4,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "discovery.relabel",
+    "stage": "general-availability",
+    "summary": "In Alloy, targets are defined as sets of key-value pairs called _labels_.",
+    "attributes": 1,
+    "blocks": 1,
+    "exports": 2,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "discovery.scaleway",
+    "stage": "general-availability",
+    "summary": "discovery.scaleway discovers targets from Scaleway instances and bare metal services.",
+    "attributes": 18,
+    "blocks": 1,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "discovery.serverset",
+    "stage": "general-availability",
+    "summary": "discovery.serverset discovers Serversets stored in Zookeeper and exposes them as targets. Serversets are commonly used by Finagle and Aurora.",
+    "attributes": 3,
+    "blocks": 0,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "discovery.triton",
+    "stage": "general-availability",
+    "summary": "discovery.triton discovers Triton Container Monitors and exposes them as targets.",
+    "attributes": 8,
+    "blocks": 1,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "discovery.uyuni",
+    "stage": "general-availability",
+    "summary": "discovery.uyuni discovers Uyuni Monitoring Endpoints and exposes them as targets.",
+    "attributes": 13,
+    "blocks": 1,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "faro.receiver",
+    "stage": "general-availability",
+    "summary": "faro.receiver accepts web application telemetry data from the Grafana Faro Web SDK and forwards it to other components for processing.",
+    "attributes": 2,
+    "blocks": 3,
+    "exports": 0,
+    "accepts": [
+      "LogsReceiver",
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  },
+  {
+    "name": "local.file",
+    "stage": "general-availability",
+    "summary": "local.file exposes the contents of a file on disk to other components. The file is watched for changes so that its latest content is always exposed.",
+    "attributes": 4,
+    "blocks": 0,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "local.file_match",
+    "stage": "general-availability",
+    "summary": "local.file_match discovers files on the local filesystem using glob patterns and the doublestar library.",
+    "attributes": 3,
+    "blocks": 0,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "loki.echo",
+    "stage": "general-availability",
+    "summary": "loki.echo receives log entries from other loki components and prints them to the process' standard output, stdout.",
+    "attributes": 0,
+    "blocks": 0,
+    "exports": 1,
+    "accepts": [],
+    "provides": [
+      "LogsReceiver"
+    ]
+  },
+  {
+    "name": "loki.enrich",
+    "stage": "experimental",
+    "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+    "attributes": 5,
+    "blocks": 0,
+    "exports": 0,
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  },
+  {
+    "name": "loki.process",
+    "stage": "general-availability",
+    "summary": "loki.process receives log entries from other loki components, applies one or more processing _stages_, and forwards the results to the list of receivers in the component's arguments.",
+    "attributes": 1,
+    "blocks": 30,
+    "exports": 1,
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": [
+      "LogsReceiver"
+    ]
+  },
+  {
+    "name": "loki.relabel",
+    "stage": "general-availability",
+    "summary": "The loki.relabel component rewrites the label set of each log entry passed to its receiver by applying one or more relabeling rules and forwards the results to the list of receivers in the component's arguments.",
+    "attributes": 2,
+    "blocks": 1,
+    "exports": 2,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "loki.rules.kubernetes",
+    "stage": "general-availability",
+    "summary": "loki.rules.kubernetes discovers PrometheusRule Kubernetes resources and loads them into a Loki instance.",
+    "attributes": 13,
+    "blocks": 7,
+    "exports": 0,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "loki.secretfilter",
+    "stage": "experimental",
+    "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+    "attributes": 9,
+    "blocks": 0,
+    "exports": 1,
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": [
+      "LogsReceiver"
+    ]
+  },
+  {
+    "name": "loki.source.api",
+    "stage": "general-availability",
+    "summary": "loki.source.api receives log entries over HTTP and gRPC and forwards them to other loki.* components.",
+    "attributes": 6,
+    "blocks": 3,
+    "exports": 0,
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  },
+  {
+    "name": "loki.source.awsfirehose",
+    "stage": "general-availability",
+    "summary": "loki.source.awsfirehose receives log entries over HTTP from Amazon Data Firehose and forwards them to other loki.* components.",
+    "attributes": 4,
+    "blocks": 2,
+    "exports": 0,
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  },
+  {
+    "name": "loki.source.azure_event_hubs",
+    "stage": "general-availability",
+    "summary": "loki.source.azure_event_hubs receives Azure Event Hubs messages by making use of an Apache Kafka endpoint on Event Hubs. Refer to the Azure Event Hubs documentation for more information.",
+    "attributes": 9,
+    "blocks": 2,
+    "exports": 0,
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  },
+  {
+    "name": "loki.source.cloudflare",
+    "stage": "general-availability",
+    "summary": "loki.source.cloudflare pulls logs from the Cloudflare Logpull API and forwards them to other loki.* components.",
+    "attributes": 8,
+    "blocks": 0,
+    "exports": 0,
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  },
+  {
+    "name": "loki.source.docker",
+    "stage": "general-availability",
+    "summary": "loki.source.docker reads log entries from Docker containers and forwards them to other loki.* components. Each component can read from a single Docker daemon.",
+    "attributes": 6,
+    "blocks": 5,
+    "exports": 0,
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  },
+  {
+    "name": "loki.source.file",
+    "stage": "general-availability",
+    "summary": "loki.source.file reads log entries from files and forwards them to other loki.* components. New log entries are forwarded whenever a log entry line ends with the \\n character.",
+    "attributes": 6,
+    "blocks": 4,
+    "exports": 0,
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  },
+  {
+    "name": "loki.source.gcplog",
+    "stage": "general-availability",
+    "summary": "loki.source.gcplog retrieves logs from cloud resources such as GCS buckets, load balancers, or Kubernetes clusters running on GCP by making use of Pub/Sub subscriptions.",
+    "attributes": 2,
+    "blocks": 6,
+    "exports": 0,
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  },
+  {
+    "name": "loki.source.gelf",
+    "stage": "general-availability",
+    "summary": "loki.source.gelf reads Graylog Extended Long Format (GELF) logs from a UDP listener and forwards them to other loki.* components.",
+    "attributes": 4,
+    "blocks": 0,
+    "exports": 0,
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  },
+  {
+    "name": "loki.source.heroku",
+    "stage": "general-availability",
+    "summary": "loki.source.heroku listens for Heroku messages over TCP connections and forwards them to other loki.* components.",
+    "attributes": 5,
+    "blocks": 3,
+    "exports": 0,
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  },
+  {
+    "name": "loki.source.journal",
+    "stage": "general-availability",
+    "summary": "loki.source.journal reads from the systemd journal and forwards them to other loki.* components.",
+    "attributes": 7,
+    "blocks": 1,
+    "exports": 0,
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  },
+  {
+    "name": "loki.source.kafka",
+    "stage": "general-availability",
+    "summary": "loki.source.kafka reads messages from Kafka using a consumer group and forwards them to other loki.* components.",
+    "attributes": 9,
+    "blocks": 4,
+    "exports": 0,
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  },
+  {
+    "name": "loki.source.kubernetes",
+    "stage": "general-availability",
+    "summary": "loki.source.kubernetes tails logs from Kubernetes containers using the Kubernetes API.",
+    "attributes": 2,
+    "blocks": 6,
+    "exports": 0,
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  },
+  {
+    "name": "loki.source.kubernetes_events",
+    "stage": "general-availability",
+    "summary": "loki.source.kubernetes_events tails events from the Kubernetes API and converts them into log lines to forward to other loki components.",
+    "attributes": 4,
+    "blocks": 6,
+    "exports": 0,
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  },
+  {
+    "name": "loki.source.podlogs",
+    "stage": "general-availability",
+    "summary": "loki.source.podlogs discovers PodLogs resources on Kubernetes. The PodLogs resources provide rules for which Kubernetes Pods to discover on your cluster.",
+    "attributes": 3,
+    "blocks": 9,
+    "exports": 0,
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  },
+  {
+    "name": "loki.source.syslog",
+    "stage": "general-availability",
+    "summary": "loki.source.syslog listens for syslog messages over TCP or UDP connections and forwards them to other loki.* components. The messages must be compliant with the RFC5424 syslog protocol or the RFC3164 BSD syslog protocol.",
+    "attributes": 2,
+    "blocks": 4,
+    "exports": 0,
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  },
+  {
+    "name": "loki.source.windowsevent",
+    "stage": "general-availability",
+    "summary": "loki.source.windowsevent reads events from Windows Event Logs and forwards them to other loki.* components.",
+    "attributes": 11,
+    "blocks": 0,
+    "exports": 0,
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  },
+  {
+    "name": "loki.write",
+    "stage": "general-availability",
+    "summary": "loki.write receives log entries from other loki components and sends them over the network using the Loki logproto format.",
+    "attributes": 2,
+    "blocks": 7,
+    "exports": 1,
+    "accepts": [],
+    "provides": [
+      "LogsReceiver"
+    ]
+  },
+  {
+    "name": "mimir.alerts.kubernetes",
+    "stage": "experimental",
+    "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+    "attributes": 13,
+    "blocks": 6,
+    "exports": 0,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "mimir.rules.kubernetes",
+    "stage": "general-availability",
+    "summary": "mimir.rules.kubernetes discovers PrometheusRule Kubernetes resources and loads them into a Mimir instance.",
+    "attributes": 17,
+    "blocks": 7,
+    "exports": 0,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "otelcol.auth.basic",
+    "stage": "general-availability",
+    "summary": "otelcol.auth.basic exposes a handler that other otelcol components can use to authenticate requests using basic authentication.",
+    "attributes": 2,
+    "blocks": 3,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "otelcol.auth.bearer",
+    "stage": "general-availability",
+    "summary": "otelcol.auth.bearer exposes a handler that other otelcol components can use to authenticate requests using bearer token authentication.",
+    "attributes": 3,
+    "blocks": 1,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "otelcol.auth.google",
+    "stage": "public-preview",
+    "summary": "> Public preview: This is a public preview component. > Public preview components are subject to breaking changes, and may be replaced with equivalent functionality that cover the same use case. > To enable and use a public preview component, you must set the stability.level flag to public-preview or below.",
+    "attributes": 5,
+    "blocks": 1,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "otelcol.auth.headers",
+    "stage": "general-availability",
+    "summary": "otelcol.auth.headers exposes a handler that other otelcol components can use to authenticate requests using custom headers.",
+    "attributes": 0,
+    "blocks": 2,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "otelcol.auth.oauth2",
+    "stage": "general-availability",
+    "summary": "otelcol.auth.oauth2 exposes a handler that other otelcol components can use to authenticate requests using OAuth 2.0.",
+    "attributes": 17,
+    "blocks": 3,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "otelcol.auth.sigv4",
+    "stage": "general-availability",
+    "summary": "otelcol.auth.sigv4 exposes a handler that other otelcol components can use to authenticate requests to AWS services using the AWS Signature Version 4 (SigV4) protocol. For more information about SigV4 refer to the AWS documentation about Signing AWS API requests.",
+    "attributes": 2,
+    "blocks": 2,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "otelcol.connector.count",
+    "stage": "experimental",
+    "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+    "attributes": 0,
+    "blocks": 8,
+    "exports": 1,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.connector.host_info",
+    "stage": "general-availability",
+    "summary": "otelcol.connector.host_info accepts span data from other otelcol components and generates usage metrics.",
+    "attributes": 2,
+    "blocks": 2,
+    "exports": 1,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.connector.servicegraph",
+    "stage": "general-availability",
+    "summary": "otelcol.connector.servicegraph accepts span data from other otelcol components and outputs metrics representing the relationship between various services in a system. A metric represents an edge in the service graph.",
+    "attributes": 10,
+    "blocks": 3,
+    "exports": 1,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.connector.signaltometrics",
+    "stage": "experimental",
+    "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+    "attributes": 1,
+    "blocks": 11,
+    "exports": 1,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.connector.spanlogs",
+    "stage": "general-availability",
+    "summary": "otelcol.connector.spanlogs accepts traces telemetry data from other otelcol components and outputs logs telemetry data for each span, root, or process. This allows you to automatically build a mechanism for trace discovery.",
+    "attributes": 8,
+    "blocks": 2,
+    "exports": 1,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.connector.spanmetrics",
+    "stage": "general-availability",
+    "summary": "otelcol.connector.spanmetrics accepts span data from other otelcol components and aggregates Request, Error, and Duration (R.E.D) OpenTelemetry metrics from the spans:",
+    "attributes": 11,
+    "blocks": 9,
+    "exports": 1,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.exporter.awss3",
+    "stage": "experimental",
+    "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+    "attributes": 1,
+    "blocks": 7,
+    "exports": 1,
+    "accepts": [],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.exporter.datadog",
+    "stage": "general-availability",
+    "summary": "> Community: This component is developed, maintained, and supported by the Alloy user community. > Grafana doesn't offer commercial support for this component. > To enable and use community components, you must set the --feature.community-components.enabled flag to true. > > Refer to Community components for more information.",
+    "attributes": 3,
+    "blocks": 14,
+    "exports": 1,
+    "accepts": [],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.exporter.debug",
+    "stage": "experimental",
+    "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+    "attributes": 5,
+    "blocks": 1,
+    "exports": 1,
+    "accepts": [],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.exporter.faro",
+    "stage": "experimental",
+    "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+    "attributes": 0,
+    "blocks": 9,
+    "exports": 1,
+    "accepts": [],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.exporter.file",
+    "stage": "public-preview",
+    "summary": "otelcol.exporter.file accepts metrics, logs, and traces telemetry data from other otelcol components and writes it to files on disk. You can write data in JSON or Protocol Buffers proto format.",
+    "attributes": 5,
+    "blocks": 3,
+    "exports": 0,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "otelcol.exporter.googlecloud",
+    "stage": "general-availability",
+    "summary": "> Community: This component is developed, maintained, and supported by the Alloy user community. > Grafana doesn't offer commercial support for this component. > To enable and use community components, you must set the --feature.community-components.enabled flag to true. > > Refer to Community components for more information.",
+    "attributes": 3,
+    "blocks": 9,
+    "exports": 1,
+    "accepts": [],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.exporter.googlecloudpubsub",
+    "stage": "general-availability",
+    "summary": "> Community: This component is developed, maintained, and supported by the Alloy user community. > Grafana doesn't offer commercial support for this component. > To enable and use community components, you must set the --feature.community-components.enabled flag to true. > > Refer to Community components for more information.",
+    "attributes": 7,
+    "blocks": 6,
+    "exports": 1,
+    "accepts": [],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.exporter.kafka",
+    "stage": "general-availability",
+    "summary": "otelcol.exporter.kafka accepts logs, metrics, and traces telemetry data from other otelcol components and sends it to Kafka.",
+    "attributes": 15,
+    "blocks": 20,
+    "exports": 1,
+    "accepts": [],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.exporter.loadbalancing",
+    "stage": "general-availability",
+    "summary": "<!-- Include a picture of the LB architecture? -->",
+    "attributes": 2,
+    "blocks": 18,
+    "exports": 1,
+    "accepts": [],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.exporter.loki",
+    "stage": "general-availability",
+    "summary": "otelcol.exporter.loki accepts OTLP-formatted logs from other otelcol components, converts them to Loki-formatted log entries, and forwards them to loki components.",
+    "attributes": 1,
+    "blocks": 0,
+    "exports": 1,
+    "accepts": [],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.exporter.otlp",
+    "stage": "general-availability",
+    "summary": "otelcol.exporter.otlp accepts telemetry data from other otelcol components and writes them over the network using the OTLP gRPC protocol.",
+    "attributes": 1,
+    "blocks": 8,
+    "exports": 1,
+    "accepts": [],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.exporter.otlphttp",
+    "stage": "general-availability",
+    "summary": "otelcol.exporter.otlphttp accepts telemetry data from other otelcol components and writes them over the network using the OTLP HTTP protocol.",
+    "attributes": 4,
+    "blocks": 9,
+    "exports": 1,
+    "accepts": [],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.exporter.prometheus",
+    "stage": "general-availability",
+    "summary": "otelcol.exporter.prometheus accepts OTLP-formatted metrics from other otelcol components, converts metrics to Prometheus-formatted metrics, and forwards the resulting metrics to prometheus components.",
+    "attributes": 10,
+    "blocks": 1,
+    "exports": 1,
+    "accepts": [
+      "MetricsReceiver"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.exporter.splunkhec",
+    "stage": "general-availability",
+    "summary": "> Community: This component is developed, maintained, and supported by the Alloy user community. > Grafana doesn't offer commercial support for this component. > To enable and use community components, you must set the --feature.community-components.enabled flag to true. > > Refer to Community components for more information.",
+    "attributes": 0,
+    "blocks": 7,
+    "exports": 1,
+    "accepts": [],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.exporter.syslog",
+    "stage": "public-preview",
+    "summary": "> Public preview: This is a public preview component. > Public preview components are subject to breaking changes, and may be replaced with equivalent functionality that cover the same use case. > To enable and use a public preview component, you must set the stability.level flag to public-preview or below.",
+    "attributes": 6,
+    "blocks": 6,
+    "exports": 1,
+    "accepts": [],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.extension.jaeger_remote_sampling",
+    "stage": "general-availability",
+    "summary": "otelcol.extension.jaeger_remote_sampling serves a specified Jaeger remote sampling document.",
+    "attributes": 0,
+    "blocks": 11,
+    "exports": 0,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "otelcol.processor.attributes",
+    "stage": "general-availability",
+    "summary": "otelcol.processor.attributes accepts telemetry data from other otelcol components and modifies attributes of a span, log, or metric. It also supports the ability to filter and match input data to determine if it should be included or excluded for attribute modifications.",
+    "attributes": 0,
+    "blocks": 10,
+    "exports": 1,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.processor.batch",
+    "stage": "general-availability",
+    "summary": "otelcol.processor.batch accepts telemetry data from other otelcol components and places them into batches. Batching improves the compression of data and reduces the number of outgoing network requests required to transmit data.",
+    "attributes": 5,
+    "blocks": 2,
+    "exports": 1,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.processor.cumulativetodelta",
+    "stage": "public-preview",
+    "summary": "> Public preview: This is a public preview component. > Public preview components are subject to breaking changes, and may be replaced with equivalent functionality that cover the same use case. > To enable and use a public preview component, you must set the stability.level flag to public-preview or below.",
+    "attributes": 2,
+    "blocks": 4,
+    "exports": 1,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.processor.deltatocumulative",
+    "stage": "experimental",
+    "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+    "attributes": 2,
+    "blocks": 2,
+    "exports": 1,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.processor.discovery",
+    "stage": "general-availability",
+    "summary": "otelcol.processor.discovery accepts traces telemetry data from other otelcol components. It can be paired with discovery.* components, which supply a list of labels for each discovered target. otelcol.processor.discovery adds resource attributes to spans which have a hostname matching the one in the __address__ label provided by the discovery.* component.",
+    "attributes": 3,
+    "blocks": 1,
+    "exports": 1,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.processor.filter",
+    "stage": "general-availability",
+    "summary": "otelcol.processor.filter filters out accepted telemetry data from other otelcol components using the OpenTelemetry Transformation Language (OTTL). If any of the OTTL statements evaluates to true, the telemetry data is dropped.",
+    "attributes": 1,
+    "blocks": 8,
+    "exports": 1,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.processor.groupbyattrs",
+    "stage": "general-availability",
+    "summary": "otelcol.processor.groupbyattrs accepts spans, metrics, and traces from other otelcol components and groups them under the same resource.",
+    "attributes": 1,
+    "blocks": 3,
+    "exports": 1,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.processor.interval",
+    "stage": "experimental",
+    "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+    "attributes": 1,
+    "blocks": 3,
+    "exports": 1,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.processor.k8sattributes",
+    "stage": "general-availability",
+    "summary": "otelcol.processor.k8sattributes accepts telemetry data from other otelcol components and adds Kubernetes metadata to the resource attributes of spans, logs, or metrics.",
+    "attributes": 4,
+    "blocks": 10,
+    "exports": 1,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.processor.memory_limiter",
+    "stage": "general-availability",
+    "summary": "otelcol.processor.memory_limiter is used to prevent out of memory situations on a telemetry pipeline by performing periodic checks of memory usage. If usage exceeds the defined limits, data is dropped and garbage collections are triggered to reduce it.",
+    "attributes": 5,
+    "blocks": 2,
+    "exports": 1,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.processor.metric_start_time",
+    "stage": "general-availability",
+    "summary": "otelcol.processor.metric_start_time accepts metrics from other otelcol components and sets the start time for cumulative metric datapoints which do not already have a start time. This processor is commonly used with otelcol.receiver.prometheus, which produces metric points without a start time.",
+    "attributes": 3,
+    "blocks": 3,
+    "exports": 1,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.processor.probabilistic_sampler",
+    "stage": "general-availability",
+    "summary": "otelcol.processor.probabilistic_sampler accepts logs and traces data from other otelcol components and applies probabilistic sampling based on configuration options.",
+    "attributes": 8,
+    "blocks": 1,
+    "exports": 1,
+    "accepts": [],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.processor.resourcedetection",
+    "stage": "general-availability",
+    "summary": "otelcol.processor.resourcedetection detects resource information from the host in a format that conforms to the OpenTelemetry resource semantic conventions, and appends or overrides the resource values in the telemetry data with this information.",
+    "attributes": 3,
+    "blocks": 28,
+    "exports": 1,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.processor.span",
+    "stage": "general-availability",
+    "summary": "otelcol.processor.span accepts traces telemetry data from other otelcol components and modifies the names and attributes of the spans. It also supports the ability to filter input data to determine if it should be included or excluded from this processor.",
+    "attributes": 0,
+    "blocks": 11,
+    "exports": 1,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.processor.tail_sampling",
+    "stage": "general-availability",
+    "summary": "otelcol.processor.tail_sampling samples traces based on a set of defined policies. All spans for a given trace _must_ be received by the same collector instance for effective sampling decisions.",
+    "attributes": 9,
+    "blocks": 22,
+    "exports": 1,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.processor.transform",
+    "stage": "general-availability",
+    "summary": "otelcol.processor.transform accepts telemetry data from other otelcol components and modifies it using the OpenTelemetry Transformation Language (OTTL). OTTL statements consist of OTTL functions, which act on paths.",
+    "attributes": 1,
+    "blocks": 6,
+    "exports": 1,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  },
+  {
+    "name": "otelcol.receiver.awscloudwatch",
+    "stage": "experimental",
+    "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+    "attributes": 4,
+    "blocks": 3,
+    "exports": 0,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  },
+  {
+    "name": "otelcol.receiver.awsecscontainermetrics",
+    "stage": "experimental",
+    "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+    "attributes": 1,
+    "blocks": 2,
+    "exports": 0,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  },
+  {
+    "name": "otelcol.receiver.awss3",
+    "stage": "experimental",
+    "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+    "attributes": 2,
+    "blocks": 3,
+    "exports": 0,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  },
+  {
+    "name": "otelcol.receiver.cloudflare",
+    "stage": "experimental",
+    "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+    "attributes": 6,
+    "blocks": 2,
+    "exports": 0,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  },
+  {
+    "name": "otelcol.receiver.datadog",
+    "stage": "experimental",
+    "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+    "attributes": 8,
+    "blocks": 8,
+    "exports": 0,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  },
+  {
+    "name": "otelcol.receiver.faro",
+    "stage": "experimental",
+    "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+    "attributes": 6,
+    "blocks": 5,
+    "exports": 0,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  },
+  {
+    "name": "otelcol.receiver.file_stats",
+    "stage": "general-availability",
+    "summary": "otelcol.receiver.file_stats collects metrics from files and folders specified with a glob pattern.",
+    "attributes": 4,
+    "blocks": 13,
+    "exports": 0,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  },
+  {
+    "name": "otelcol.receiver.filelog",
+    "stage": "public-preview",
+    "summary": "> Public preview: This is a public preview component. > Public preview components are subject to breaking changes, and may be replaced with equivalent functionality that cover the same use case. > To enable and use a public preview component, you must set the stability.level flag to public-preview or below.",
+    "attributes": 28,
+    "blocks": 8,
+    "exports": 0,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  },
+  {
+    "name": "otelcol.receiver.fluentforward",
+    "stage": "experimental",
+    "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+    "attributes": 1,
+    "blocks": 2,
+    "exports": 0,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  },
+  {
+    "name": "otelcol.receiver.googlecloudpubsub",
+    "stage": "general-availability",
+    "summary": "> Community: This component is developed, maintained, and supported by the Alloy user community. > Grafana doesn't offer commercial support for this component. > To enable and use community components, you must set the --feature.community-components.enabled flag to true. > > Refer to Community components for more information.",
+    "attributes": 8,
+    "blocks": 3,
+    "exports": 0,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  },
+  {
+    "name": "otelcol.receiver.influxdb",
+    "stage": "general-availability",
+    "summary": "otelcol.receiver.influxdb receives InfluxDB metrics, converts them into OpenTelemetry (OTEL) format, and forwards them to other otelcol.* components over the network.",
+    "attributes": 6,
+    "blocks": 5,
+    "exports": 0,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  },
+  {
+    "name": "otelcol.receiver.jaeger",
+    "stage": "general-availability",
+    "summary": "otelcol.receiver.jaeger accepts Jaeger-formatted data over the network and forwards it to other otelcol.* components.",
+    "attributes": 0,
+    "blocks": 13,
+    "exports": 0,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  },
+  {
+    "name": "otelcol.receiver.kafka",
+    "stage": "general-availability",
+    "summary": "otelcol.receiver.kafka accepts telemetry data from a Kafka broker and forwards it to other otelcol.* components.",
+    "attributes": 18,
+    "blocks": 18,
+    "exports": 0,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  },
+  {
+    "name": "otelcol.receiver.loki",
+    "stage": "general-availability",
+    "summary": "otelcol.receiver.loki receives Loki log entries, converts them to the OpenTelemetry logs format, and forwards them to other otelcol.* components.",
+    "attributes": 0,
+    "blocks": 1,
+    "exports": 1,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "LogsReceiver"
+    ]
+  },
+  {
+    "name": "otelcol.receiver.nginx",
+    "stage": "experimental",
+    "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+    "attributes": 3,
+    "blocks": 2,
+    "exports": 0,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  },
+  {
+    "name": "otelcol.receiver.otlp",
+    "stage": "general-availability",
+    "summary": "otelcol.receiver.otlp accepts OTLP-formatted data over the network and forwards it to other otelcol.* components.",
+    "attributes": 0,
+    "blocks": 10,
+    "exports": 0,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  },
+  {
+    "name": "otelcol.receiver.prometheus",
+    "stage": "general-availability",
+    "summary": "otelcol.receiver.prometheus receives Prometheus metrics, converts them to the OpenTelemetry metrics format, and forwards them to other otelcol.* components. This is a custom component built on a fork of the upstream OpenTelemetry Collector receiver.",
+    "attributes": 0,
+    "blocks": 2,
+    "exports": 1,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "MetricsReceiver"
+    ]
+  },
+  {
+    "name": "otelcol.receiver.solace",
+    "stage": "general-availability",
+    "summary": "otelcol.receiver.solace accepts traces from a Solace PubSub+ Event Broker and forwards it to other otelcol.* components.",
+    "attributes": 3,
+    "blocks": 10,
+    "exports": 0,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  },
+  {
+    "name": "otelcol.receiver.splunkhec",
+    "stage": "public-preview",
+    "summary": "> Public preview: This is a public preview component. > Public preview components are subject to breaking changes, and may be replaced with equivalent functionality that cover the same use case. > To enable and use a public preview component, you must set the stability.level flag to public-preview or below.",
+    "attributes": 10,
+    "blocks": 6,
+    "exports": 0,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  },
+  {
+    "name": "otelcol.receiver.syslog",
+    "stage": "public-preview",
+    "summary": "> Public preview: This is a public preview component. > Public preview components are subject to breaking changes, and may be replaced with equivalent functionality that cover the same use case. > To enable and use a public preview component, you must set the stability.level flag to public-preview or below.",
+    "attributes": 7,
+    "blocks": 9,
+    "exports": 0,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  },
+  {
+    "name": "otelcol.receiver.tcplog",
+    "stage": "experimental",
+    "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+    "attributes": 5,
+    "blocks": 6,
+    "exports": 0,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  },
+  {
+    "name": "otelcol.receiver.vcenter",
+    "stage": "experimental",
+    "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+    "attributes": 6,
+    "blocks": 6,
+    "exports": 0,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  },
+  {
+    "name": "otelcol.receiver.zipkin",
+    "stage": "general-availability",
+    "summary": "otelcol.receiver.zipkin accepts Zipkin-formatted traces over the network and forwards it to other otelcol.* components.",
+    "attributes": 7,
+    "blocks": 5,
+    "exports": 0,
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  },
+  {
+    "name": "otelcol.storage.file",
+    "stage": "public-preview",
+    "summary": "> Public preview: This is a public preview component. > Public preview components are subject to breaking changes, and may be replaced with equivalent functionality that cover the same use case. > To enable and use a public preview component, you must set the stability.level flag to public-preview or below.",
+    "attributes": 5,
+    "blocks": 3,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "prometheus.echo",
+    "stage": "general-availability",
+    "summary": "The prometheus.echo component receives Prometheus metrics and writes them to stdout in Prometheus exposition format. This component is useful for debugging and testing the flow of metrics through a pipeline, allowing you to see exactly what metrics are being received at a particular point in your configuration.",
+    "attributes": 1,
+    "blocks": 0,
+    "exports": 1,
+    "accepts": [],
+    "provides": [
+      "MetricsReceiver"
+    ]
+  },
+  {
+    "name": "prometheus.enrich",
+    "stage": "experimental",
+    "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+    "attributes": 6,
+    "blocks": 0,
+    "exports": 0,
+    "accepts": [
+      "MetricsReceiver"
+    ],
+    "provides": []
+  },
+  {
+    "name": "prometheus.exporter.apache",
+    "stage": "general-availability",
+    "summary": "The prometheus.exporter.apache component embeds apache_exporter for collecting mod_status statistics from an Apache server.",
+    "attributes": 3,
+    "blocks": 0,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "prometheus.exporter.azure",
+    "stage": "general-availability",
+    "summary": "The prometheus.exporter.azure component embeds azure-metrics-exporter to collect metrics from Azure Monitor.",
+    "attributes": 15,
+    "blocks": 0,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "prometheus.exporter.blackbox",
+    "stage": "general-availability",
+    "summary": "The prometheus.exporter.blackbox component embeds the blackbox_exporter. The blackbox_exporter lets you collect blackbox metrics (probes) and expose them as Prometheus metrics.",
+    "attributes": 4,
+    "blocks": 1,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "prometheus.exporter.cadvisor",
+    "stage": "general-availability",
+    "summary": "The prometheus.exporter.cadvisor component collects container metrics with cAdvisor.",
+    "attributes": 18,
+    "blocks": 0,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "prometheus.exporter.catchpoint",
+    "stage": "experimental",
+    "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+    "attributes": 3,
+    "blocks": 0,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "prometheus.exporter.cloudwatch",
+    "stage": "general-availability",
+    "summary": "The prometheus.exporter.cloudwatch component embeds yet-another-cloudwatch-exporter, letting you collect Amazon CloudWatch metrics in a Prometheus-compatible format.",
+    "attributes": 6,
+    "blocks": 6,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "prometheus.exporter.consul",
+    "stage": "general-availability",
+    "summary": "The prometheus.exporter.consul component embeds the consul_exporter for collecting metrics from a Consul installation.",
+    "attributes": 13,
+    "blocks": 0,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "prometheus.exporter.databricks",
+    "stage": "general-availability",
+    "summary": "The prometheus.exporter.databricks component embeds the databricks_exporter for collecting billing, jobs, pipelines, and SQL warehouse metrics from Databricks System Tables via HTTP for Prometheus consumption.",
+    "attributes": 11,
+    "blocks": 0,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "prometheus.exporter.dnsmasq",
+    "stage": "general-availability",
+    "summary": "The prometheus.exporter.dnsmasq component embeds the dnsmasq_exporter for collecting statistics from a dnsmasq server.",
+    "attributes": 3,
+    "blocks": 0,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "prometheus.exporter.elasticsearch",
+    "stage": "general-availability",
+    "summary": "The prometheus.exporter.elasticsearch component embeds the elasticsearch_exporter for the collection of metrics from ElasticSearch servers.",
+    "attributes": 17,
+    "blocks": 1,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "prometheus.exporter.gcp",
+    "stage": "general-availability",
+    "summary": "The prometheus.exporter.gcp component embeds the stackdriver_exporter. You can use this component to collect GCP Cloud Monitoring (formerly stackdriver) metrics, translate them to Prometheus-compatible format, and remote write.",
+    "attributes": 8,
+    "blocks": 0,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "prometheus.exporter.github",
+    "stage": "general-availability",
+    "summary": "The prometheus.exporter.github component embeds the github_exporter for collecting statistics from GitHub.",
+    "attributes": 10,
+    "blocks": 1,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "prometheus.exporter.kafka",
+    "stage": "general-availability",
+    "summary": "The prometheus.exporter.kafka component embeds the kafka_exporter for collecting metrics from a Kafka server.",
+    "attributes": 34,
+    "blocks": 0,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "prometheus.exporter.memcached",
+    "stage": "general-availability",
+    "summary": "The prometheus.exporter.memcached component embeds the memcached_exporter for collecting metrics from a Memcached server.",
+    "attributes": 2,
+    "blocks": 1,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "prometheus.exporter.mongodb",
+    "stage": "general-availability",
+    "summary": "The prometheus.exporter.mongodb component embeds the Percona mongodb_exporter.",
+    "attributes": 19,
+    "blocks": 0,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "prometheus.exporter.mssql",
+    "stage": "general-availability",
+    "summary": "The prometheus.exporter.mssql component embeds the sql_exporter for collecting stats from a Microsoft SQL Server and exposing them as Prometheus metrics.",
+    "attributes": 6,
+    "blocks": 1,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "prometheus.exporter.mysql",
+    "stage": "general-availability",
+    "summary": "The prometheus.exporter.mysql component embeds the mysqld_exporter for collecting stats from a MySQL server.",
+    "attributes": 7,
+    "blocks": 7,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "prometheus.exporter.oracledb",
+    "stage": "general-availability",
+    "summary": "The prometheus.exporter.oracledb component embeds oracledb_exporter for collecting statistics from one or more OracleDB servers.",
+    "attributes": 8,
+    "blocks": 1,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "prometheus.exporter.postgres",
+    "stage": "general-availability",
+    "summary": "The prometheus.exporter.postgres component embeds the postgres_exporter for collecting metrics from a PostgreSQL database.",
+    "attributes": 5,
+    "blocks": 2,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "prometheus.exporter.process",
+    "stage": "general-availability",
+    "summary": "The prometheus.exporter.process component embeds the process_exporter for collecting process stats from /proc.",
+    "attributes": 6,
+    "blocks": 1,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "prometheus.exporter.redis",
+    "stage": "general-availability",
+    "summary": "The prometheus.exporter.redis component embeds the redis_exporter for collecting metrics from a Redis database.",
+    "attributes": 31,
+    "blocks": 0,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "prometheus.exporter.self",
+    "stage": "general-availability",
+    "summary": "The prometheus.exporter.self component collects and exposes metrics about Alloy itself.",
+    "attributes": 0,
+    "blocks": 0,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "prometheus.exporter.snmp",
+    "stage": "general-availability",
+    "summary": "The prometheus.exporter.snmp component embeds the snmp_exporter. The snmp_exporter lets you collect SNMP data and expose them as Prometheus metrics.",
+    "attributes": 5,
+    "blocks": 2,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "prometheus.exporter.snowflake",
+    "stage": "general-availability",
+    "summary": "The prometheus.exporter.snowflake component embeds the snowflake_exporter for collecting warehouse, database, table, and replication statistics from a Snowflake account via HTTP for Prometheus consumption.",
+    "attributes": 9,
+    "blocks": 0,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "prometheus.exporter.squid",
+    "stage": "general-availability",
+    "summary": "The prometheus.exporter.squid component embeds the squid_exporter for collecting metrics from a squid instance.",
+    "attributes": 3,
+    "blocks": 0,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "prometheus.exporter.static",
+    "stage": "experimental",
+    "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+    "attributes": 1,
+    "blocks": 0,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "prometheus.exporter.statsd",
+    "stage": "general-availability",
+    "summary": "The prometheus.exporter.statsd component embeds the statsd_exporter for collecting StatsD-style metrics and exporting them as Prometheus metrics.",
+    "attributes": 17,
+    "blocks": 1,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "prometheus.exporter.unix",
+    "stage": "general-availability",
+    "summary": "The prometheus.exporter.unix component uses the node_exporter to expose a wide variety of hardware and OS metrics for Unix-based systems.",
+    "attributes": 8,
+    "blocks": 21,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "prometheus.exporter.windows",
+    "stage": "general-availability",
+    "summary": "The prometheus.exporter.windows component embeds the windows_exporter which exposes a wide variety of hardware and OS metrics for Windows-based systems.",
+    "attributes": 1,
+    "blocks": 24,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "prometheus.operator.podmonitors",
+    "stage": "general-availability",
+    "summary": "prometheus.operator.podmonitors discovers PodMonitor resources in your Kubernetes cluster and scrapes the targets they reference. This component performs three main functions:",
+    "attributes": 3,
+    "blocks": 10,
+    "exports": 0,
+    "accepts": [
+      "MetricsReceiver"
+    ],
+    "provides": []
+  },
+  {
+    "name": "prometheus.operator.probes",
+    "stage": "general-availability",
+    "summary": "prometheus.operator.probes discovers Probe resources in your Kubernetes cluster and scrapes the targets they reference. This component performs three main functions:",
+    "attributes": 3,
+    "blocks": 10,
+    "exports": 0,
+    "accepts": [
+      "MetricsReceiver"
+    ],
+    "provides": []
+  },
+  {
+    "name": "prometheus.operator.scrapeconfigs",
+    "stage": "experimental",
+    "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+    "attributes": 3,
+    "blocks": 10,
+    "exports": 0,
+    "accepts": [
+      "MetricsReceiver"
+    ],
+    "provides": []
+  },
+  {
+    "name": "prometheus.operator.servicemonitors",
+    "stage": "general-availability",
+    "summary": "prometheus.operator.servicemonitors discovers ServiceMonitor resources in your Kubernetes cluster and scrapes the targets they reference. This component performs three main functions:",
+    "attributes": 4,
+    "blocks": 10,
+    "exports": 0,
+    "accepts": [
+      "MetricsReceiver"
+    ],
+    "provides": []
+  },
+  {
+    "name": "prometheus.receive_http",
+    "stage": "general-availability",
+    "summary": "prometheus.receive_http listens for HTTP requests containing Prometheus metric samples and forwards them to other components capable of receiving metrics.",
+    "attributes": 4,
+    "blocks": 2,
+    "exports": 0,
+    "accepts": [
+      "MetricsReceiver"
+    ],
+    "provides": []
+  },
+  {
+    "name": "prometheus.relabel",
+    "stage": "general-availability",
+    "summary": "Prometheus metrics follow the OpenMetrics format. Each time series is uniquely identified by its metric name, plus optional key-value pairs called labels.",
+    "attributes": 3,
+    "blocks": 1,
+    "exports": 2,
+    "accepts": [
+      "MetricsReceiver"
+    ],
+    "provides": [
+      "MetricsReceiver"
+    ]
+  },
+  {
+    "name": "prometheus.remote_write",
+    "stage": "general-availability",
+    "summary": "prometheus.remote_write collects metrics sent from other components into a Write-Ahead Log (WAL) and forwards them over the network to a series of user-supplied endpoints. Metrics are sent over the network using the Prometheus Remote Write protocol.",
+    "attributes": 1,
+    "blocks": 14,
+    "exports": 1,
+    "accepts": [],
+    "provides": [
+      "MetricsReceiver"
+    ]
+  },
+  {
+    "name": "prometheus.scrape",
+    "stage": "general-availability",
+    "summary": "prometheus.scrape configures a Prometheus scraping job for a given set of targets. The scraped metrics are forwarded to the list of receivers passed in forward_to.",
+    "attributes": 41,
+    "blocks": 5,
+    "exports": 0,
+    "accepts": [
+      "MetricsReceiver"
+    ],
+    "provides": []
+  },
+  {
+    "name": "prometheus.write.queue",
+    "stage": "experimental",
+    "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+    "attributes": 1,
+    "blocks": 7,
+    "exports": 1,
+    "accepts": [],
+    "provides": [
+      "MetricsReceiver"
+    ]
+  },
+  {
+    "name": "pyroscope.ebpf",
+    "stage": "general-availability",
+    "summary": "pyroscope.ebpf configures an eBPF profiling job for the current host. The collected performance profiles are forwarded to the list of receivers passed in forward_to.",
+    "attributes": 31,
+    "blocks": 1,
+    "exports": 0,
+    "accepts": [
+      "ProfilesReceiver"
+    ],
+    "provides": []
+  },
+  {
+    "name": "pyroscope.enrich",
+    "stage": "experimental",
+    "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+    "attributes": 5,
+    "blocks": 0,
+    "exports": 1,
+    "accepts": [
+      "ProfilesReceiver"
+    ],
+    "provides": [
+      "ProfilesReceiver"
+    ]
+  },
+  {
+    "name": "pyroscope.java",
+    "stage": "general-availability",
+    "summary": "pyroscope.java continuously profiles Java processes running on the local Linux OS using async-profiler.",
+    "attributes": 3,
+    "blocks": 3,
+    "exports": 0,
+    "accepts": [
+      "ProfilesReceiver"
+    ],
+    "provides": []
+  },
+  {
+    "name": "pyroscope.receive_http",
+    "stage": "general-availability",
+    "summary": "pyroscope.receive_http receives profiles over HTTP and forwards them to pyroscope.* components capable of receiving profiles.",
+    "attributes": 1,
+    "blocks": 2,
+    "exports": 0,
+    "accepts": [
+      "ProfilesReceiver"
+    ],
+    "provides": []
+  },
+  {
+    "name": "pyroscope.relabel",
+    "stage": "general-availability",
+    "summary": "The pyroscope.relabel component rewrites the external label set of each profile passed to its receiver by applying one or more relabeling rules and forwards the results to the list of receivers.",
+    "attributes": 2,
+    "blocks": 1,
+    "exports": 2,
+    "accepts": [],
+    "provides": [
+      "ProfilesReceiver"
+    ]
+  },
+  {
+    "name": "pyroscope.scrape",
+    "stage": "general-availability",
+    "summary": "pyroscope.scrape collects [pprof] performance profiles for a given set of HTTP targets.",
+    "attributes": 17,
+    "blocks": 18,
+    "exports": 0,
+    "accepts": [
+      "ProfilesReceiver"
+    ],
+    "provides": []
+  },
+  {
+    "name": "pyroscope.write",
+    "stage": "general-availability",
+    "summary": "pyroscope.write receives performance profiles from other components and forwards them to a series of user-supplied endpoints. When pyroscope.write forwards profiles, all labels starting with double underscore (__) are dropped before the data is sent, with the following exceptions:",
+    "attributes": 1,
+    "blocks": 5,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "remote.http",
+    "stage": "general-availability",
+    "summary": "remote.http exposes the response body of a URL to other components. The URL is polled for changes so that the most recent content is always available.",
+    "attributes": 7,
+    "blocks": 5,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "remote.kubernetes.configmap",
+    "stage": "general-availability",
+    "summary": "remote.kubernetes.configmap reads a ConfigMap from the Kubernetes API server and exposes its data for other components to consume.",
+    "attributes": 4,
+    "blocks": 5,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "remote.kubernetes.secret",
+    "stage": "general-availability",
+    "summary": "remote.kubernetes.secret reads a Secret from the Kubernetes API server and exposes its data for other components to consume.",
+    "attributes": 4,
+    "blocks": 5,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "remote.s3",
+    "stage": "general-availability",
+    "summary": "remote.s3 exposes the string contents of a file located in AWS S3 to other components. The file is polled for changes so that the most recent content is always available.",
+    "attributes": 3,
+    "blocks": 1,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  },
+  {
+    "name": "remote.vault",
+    "stage": "general-availability",
+    "summary": "remote.vault connects to a HashiCorp Vault server to retrieve secrets. It can retrieve a secret using the KV v2 secrets engine.",
+    "attributes": 5,
+    "blocks": 10,
+    "exports": 1,
+    "accepts": [],
+    "provides": []
+  }
+]

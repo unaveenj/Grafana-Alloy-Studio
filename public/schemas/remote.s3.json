@@ -1,0 +1,104 @@
+{
+  "name": "remote.s3",
+  "stage": "general-availability",
+  "summary": "remote.s3 exposes the string contents of a file located in AWS S3 to other components. The file is polled for changes so that the most recent content is always available.",
+  "usage": "remote.s3 \"<LABEL>\" {\n  path = \"<S3_FILE_PATH>\"\n}",
+  "attributes": [
+    {
+      "name": "path",
+      "type": "string",
+      "capsules": [],
+      "description": "Path in the format of \"s3://bucket/file\".",
+      "required": true
+    },
+    {
+      "name": "is_secret",
+      "type": "bool",
+      "capsules": [],
+      "description": "Marks the file as containing a secret.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "poll_frequency",
+      "type": "duration",
+      "capsules": [],
+      "description": "How often to poll the file for changes. Must be greater than 30 seconds.",
+      "default": "10m",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {
+    "client": {
+      "name": "client",
+      "description": "The client block customizes options to connect to the S3 server.",
+      "attributes": [
+        {
+          "name": "key",
+          "type": "string",
+          "capsules": [],
+          "description": "Used to override default access key.",
+          "required": false
+        },
+        {
+          "name": "secret",
+          "type": "secret",
+          "capsules": [],
+          "description": "Used to override default secret value.",
+          "required": false
+        },
+        {
+          "name": "endpoint",
+          "type": "string",
+          "capsules": [],
+          "description": "Specifies a custom URL to access, used generally for S3-compatible systems.",
+          "required": false
+        },
+        {
+          "name": "disable_ssl",
+          "type": "bool",
+          "capsules": [],
+          "description": "Used to disable SSL, generally used for testing.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "use_path_style",
+          "type": "bool",
+          "capsules": [],
+          "description": "Path style is a deprecated setting that's generally enabled for S3 compatible systems.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "capsules": [],
+          "description": "Used to override default region.",
+          "required": false
+        },
+        {
+          "name": "signing_region",
+          "type": "string",
+          "capsules": [],
+          "description": "Used to override the signing region when using a custom endpoint.",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "content",
+      "type": "string or secret",
+      "capsules": [],
+      "description": "The contents of the file."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/remote/remote.s3/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

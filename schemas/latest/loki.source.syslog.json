@@ -1,0 +1,274 @@
+{
+  "name": "loki.source.syslog",
+  "stage": "general-availability",
+  "summary": "loki.source.syslog listens for syslog messages over TCP or UDP connections and forwards them to other loki.* components. The messages must be compliant with the RFC5424 syslog protocol or the RFC3164 BSD syslog protocol.",
+  "usage": "loki.source.syslog \"<LABEL>\" {\n  listener {\n    address = \"<LISTEN_ADDRESS>\"\n  }\n  ...\n\n  forward_to = <RECEIVER_LIST>\n}",
+  "attributes": [
+    {
+      "name": "forward_to",
+      "type": "list(LogsReceiver)",
+      "capsules": [
+        "LogsReceiver"
+      ],
+      "description": "List of receivers to send log entries to.",
+      "required": true
+    },
+    {
+      "name": "relabel_rules",
+      "type": "RelabelRules",
+      "capsules": [],
+      "description": "Relabel rules for log entries.",
+      "default": "{}",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {
+    "listener": {
+      "name": "listener",
+      "description": "The listener block defines the listen address and protocol for syslog messages, and sets behavior options for how the component handles them.",
+      "attributes": [
+        {
+          "name": "address",
+          "type": "string",
+          "capsules": [],
+          "description": "The <host:port> address to listen to for syslog messages.",
+          "required": true
+        },
+        {
+          "name": "idle_timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "The idle timeout for TCP connections.",
+          "default": "120s",
+          "required": false
+        },
+        {
+          "name": "label_structured_data",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether to translate syslog structured data to Loki labels.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "labels",
+          "type": "map(string)",
+          "capsules": [],
+          "description": "The labels to associate with each received syslog record.",
+          "default": "{}",
+          "required": false
+        },
+        {
+          "name": "max_message_length",
+          "type": "int",
+          "capsules": [],
+          "description": "The maximum limit to the length of syslog messages.",
+          "default": "8192",
+          "required": false
+        },
+        {
+          "name": "protocol",
+          "type": "string",
+          "capsules": [],
+          "description": "The protocol to listen to for syslog messages. Must be either tcp or udp.",
+          "default": "tcp",
+          "required": false
+        },
+        {
+          "name": "rfc3164_default_to_current_year",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether to default the incoming timestamp of an rfc3164 message to the current year.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "rfc5424_allow_empty_msg",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether to forward RFC5424 messages with empty MSG content. When false, such messages are dropped. Only applies when syslog_format is rfc5424.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "syslog_format",
+          "type": "string",
+          "capsules": [],
+          "description": "The format for incoming messages. See supported formats.",
+          "default": "rfc5424",
+          "required": false
+        },
+        {
+          "name": "udp_host_cache_size",
+          "type": "int",
+          "capsules": [],
+          "description": "The capacity of the LRU cache for reverse-DNS hostname lookups. Only applies when protocol is udp.",
+          "default": "128",
+          "required": false
+        },
+        {
+          "name": "udp_queue_size",
+          "type": "int",
+          "capsules": [],
+          "description": "The maximum number of UDP datagrams that can wait in the internal processing queue before the listener blocks. Only applies when protocol is udp.",
+          "default": "10",
+          "required": false
+        },
+        {
+          "name": "use_incoming_timestamp",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether to set the timestamp to the incoming syslog record timestamp.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "use_rfc5424_message",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether to forward the full RFC5424-formatted syslog message.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "raw_format_options": {
+      "name": "raw_format_options",
+      "description": "> EXPERIMENTAL: This is an experimental feature.",
+      "attributes": [
+        {
+          "name": "use_null_terminator_delimiter",
+          "type": "bool",
+          "capsules": [],
+          "description": "Split log lines on \\0 instead of \\n.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "rfc3164_cisco_components": {
+      "name": "rfc3164_cisco_components",
+      "description": "> EXPERIMENTAL: This is an experimental feature.",
+      "attributes": [
+        {
+          "name": "enable_all",
+          "type": "bool",
+          "capsules": [],
+          "description": "Enables all components below.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "message_counter",
+          "type": "bool",
+          "capsules": [],
+          "description": "Enables syslog message counter field parsing.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "sequence_number",
+          "type": "bool",
+          "capsules": [],
+          "description": "Enables service sequence number field parsing.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "hostname",
+          "type": "bool",
+          "capsules": [],
+          "description": "Enables origin hostname field parsing.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "second_fractions",
+          "type": "bool",
+          "capsules": [],
+          "description": "Enables milliseconds parsing in timestamp field.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "tls_config": {
+      "name": "tls_config",
+      "description": "The following pairs of arguments are mutually exclusive and can't both be set simultaneously:",
+      "attributes": [
+        {
+          "name": "ca_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "CA PEM-encoded text to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "CA certificate to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "cert_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "cert_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "insecure_skip_verify",
+          "type": "bool",
+          "capsules": [],
+          "description": "Disables validation of the server certificate.",
+          "required": false
+        },
+        {
+          "name": "key_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Key file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "key_pem",
+          "type": "secret",
+          "capsules": [],
+          "description": "Key PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "min_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Minimum acceptable TLS version.",
+          "required": false
+        },
+        {
+          "name": "server_name",
+          "type": "string",
+          "capsules": [],
+          "description": "ServerName extension to indicate the name of the server.",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/loki/loki.source.syslog/",
+  "wiring": {
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  }
+}

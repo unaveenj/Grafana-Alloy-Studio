@@ -1,0 +1,86 @@
+{
+  "name": "database_observability.sql_server",
+  "stage": "experimental",
+  "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+  "usage": "database_observability.sql_server \"<LABEL>\" {\n  data_source_name = <DATA_SOURCE_NAME>\n  forward_to       = [<LOKI_RECEIVERS>]\n}",
+  "attributes": [
+    {
+      "name": "data_source_name",
+      "type": "secret",
+      "capsules": [],
+      "description": "Data Source Name for the SQL Server instance to connect to.",
+      "required": true
+    },
+    {
+      "name": "forward_to",
+      "type": "list(LogsReceiver)",
+      "capsules": [
+        "LogsReceiver"
+      ],
+      "description": "Where to forward log entries after processing.",
+      "required": true
+    },
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "List of external targets to scrape.",
+      "required": false
+    },
+    {
+      "name": "disable_collectors",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "A list of collectors to disable from the default set.",
+      "required": false
+    },
+    {
+      "name": "enable_collectors",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "A list of collectors to enable on top of the default set.",
+      "required": false
+    },
+    {
+      "name": "exclude_schemas",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "A list of schemas to exclude from monitoring, on top of the always-excluded system schemas sys and information_schema.",
+      "default": "[\"alloydbadmin\", \"alloydbmetadata\", \"azure_maintenance\", \"azure_sys\", \"cloudsqladmin\", \"rdsadmin\"]",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "schema_details"
+      ],
+      "description": "Configure the schema and table details collector.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "schema_details": {
+      "name": "schema_details",
+      "description": "",
+      "attributes": [
+        {
+          "name": "collect_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "How frequently to collect information from database.",
+          "default": "1m",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/database_observability/database_observability.sql_server/",
+  "wiring": {
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  }
+}

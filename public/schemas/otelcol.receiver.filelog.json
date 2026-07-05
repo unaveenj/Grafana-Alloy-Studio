@@ -1,0 +1,508 @@
+{
+  "name": "otelcol.receiver.filelog",
+  "stage": "public-preview",
+  "summary": "> Public preview: This is a public preview component. > Public preview components are subject to breaking changes, and may be replaced with equivalent functionality that cover the same use case. > To enable and use a public preview component, you must set the stability.level flag to public-preview or below.",
+  "usage": "otelcol.receiver.filelog \"<LABEL>\" {\n  include = [...]\n  output {\n    logs    = [...]\n  }\n}",
+  "attributes": [
+    {
+      "name": "include",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "A list of glob patterns to include files.",
+      "required": true
+    },
+    {
+      "name": "acquire_fs_lock",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to acquire a file system lock while reading the file (Unix only).",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "attributes",
+      "type": "map(string)",
+      "capsules": [],
+      "description": "A map of attributes to add to each log entry.",
+      "default": "{}",
+      "required": false
+    },
+    {
+      "name": "compression",
+      "type": "string",
+      "capsules": [],
+      "description": "The compression type used for the log file.",
+      "default": "",
+      "required": false
+    },
+    {
+      "name": "delete_after_read",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to delete the file after reading.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "encoding",
+      "type": "string",
+      "capsules": [],
+      "description": "The encoding of the log file.",
+      "default": "utf-8",
+      "required": false
+    },
+    {
+      "name": "exclude_older_than",
+      "type": "duration",
+      "capsules": [],
+      "description": "Exclude files with a modification time older than the specified duration.",
+      "default": "0s",
+      "required": false
+    },
+    {
+      "name": "exclude",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "A list of glob patterns to exclude files that would be included by the include patterns.",
+      "default": "[]",
+      "required": false
+    },
+    {
+      "name": "fingerprint_size",
+      "type": "units.Base2Bytes",
+      "capsules": [],
+      "description": "The size of the fingerprint used to detect file changes.",
+      "default": "1KiB",
+      "required": false
+    },
+    {
+      "name": "force_flush_period",
+      "type": "duration",
+      "capsules": [],
+      "description": "The period after which logs are flushed even if the buffer isn't full.",
+      "default": "500ms",
+      "required": false
+    },
+    {
+      "name": "include_file_name_resolved",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to include the resolved filename in the log entry.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "include_file_name",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to include the filename in the log entry.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "include_file_owner_group_name",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to include the file owner's group name in the log entry.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "include_file_owner_name",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to include the file owner's name in the log entry.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "include_file_path_resolved",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to include the resolved file path in the log entry.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "include_file_path",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to include the file path in the log entry.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "include_file_permissions",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to include the file permissions in the log entry.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "include_file_record_number",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to include the file record number in the log entry.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "max_batches",
+      "type": "int",
+      "capsules": [],
+      "description": "The maximum number of batches to process concurrently.",
+      "default": "10",
+      "required": false
+    },
+    {
+      "name": "max_concurrent_files",
+      "type": "int",
+      "capsules": [],
+      "description": "The maximum number of files to read concurrently.",
+      "default": "10",
+      "required": false
+    },
+    {
+      "name": "max_log_size",
+      "type": "units.Base2Bytes",
+      "capsules": [],
+      "description": "The maximum size of a log entry.",
+      "default": "1MiB",
+      "required": false
+    },
+    {
+      "name": "operators",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "A list of operators used to parse the log entries.",
+      "default": "[]",
+      "required": false
+    },
+    {
+      "name": "poll_interval",
+      "type": "duration",
+      "capsules": [],
+      "description": "The interval at which the file is polled for new entries.",
+      "default": "200ms",
+      "required": false
+    },
+    {
+      "name": "preserve_leading_whitespaces",
+      "type": "bool",
+      "capsules": [],
+      "description": "Preserves leading whitespace in messages when set to true.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "preserve_trailing_whitespaces",
+      "type": "bool",
+      "capsules": [],
+      "description": "Preserves trailing whitespace in messages when set to true.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "resource",
+      "type": "map(string)",
+      "capsules": [],
+      "description": "A map of resource attributes to associate with each log entry.",
+      "default": "{}",
+      "required": false
+    },
+    {
+      "name": "start_at",
+      "type": "string",
+      "capsules": [],
+      "description": "The position to start reading the file from.",
+      "default": "end",
+      "required": false
+    },
+    {
+      "name": "storage",
+      "type": "capsule(otelcol.Handler)",
+      "capsules": [],
+      "description": "Handler from an otelcol.storage component to use for persisting state.",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "output"
+      ],
+      "description": "Configures where to send received telemetry data.",
+      "required": true
+    },
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    },
+    {
+      "path": [
+        "header"
+      ],
+      "description": "Configures rules for parsing a log header line",
+      "required": false
+    },
+    {
+      "path": [
+        "multiline"
+      ],
+      "description": "Configures rules for multiline parsing of log messages",
+      "required": false
+    },
+    {
+      "path": [
+        "ordering_criteria"
+      ],
+      "description": "Configures the order in which log files are processed.",
+      "required": false
+    },
+    {
+      "path": [
+        "ordering_criteria",
+        "sort_by"
+      ],
+      "description": "Configures the fields to sort by within the ordering criteria.",
+      "required": true
+    },
+    {
+      "path": [
+        "retry_on_failure"
+      ],
+      "description": "Configures the retry behavior when the receiver encounters an error downstream in the pipeline.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "operators": {
+      "name": "operators",
+      "description": "The operators list is a list of stanza operators that transform the log entries after they have been read.",
+      "attributes": []
+    },
+    "output": {
+      "name": "output",
+      "description": "The output block configures a set of components to forward resulting telemetry data to.",
+      "attributes": [
+        {
+          "name": "logs",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send logs to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "metrics",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send metrics to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "traces",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send traces to.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "header": {
+      "name": "header",
+      "description": "The header block configures logic for parsing a log header line into additional attributes added to each log entry.",
+      "attributes": [
+        {
+          "name": "metadata_operators",
+          "type": "lists(map(string)",
+          "capsules": [],
+          "description": "A list of operators used to parse metadata from the header.",
+          "required": true
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "capsules": [],
+          "description": "A regular expression that matches the header line.",
+          "required": true
+        }
+      ]
+    },
+    "multiline": {
+      "name": "multiline",
+      "description": "The multiline block configures logic for splitting incoming log entries.",
+      "attributes": [
+        {
+          "name": "line_end_pattern",
+          "type": "string",
+          "capsules": [],
+          "description": "A regular expression that matches the end of a log entry.",
+          "required": true
+        },
+        {
+          "name": "line_start_pattern",
+          "type": "string",
+          "capsules": [],
+          "description": "A regular expression that matches the beginning of a log entry.",
+          "required": true
+        },
+        {
+          "name": "omit_pattern",
+          "type": "bool",
+          "capsules": [],
+          "description": "Omit the start/end pattern from the split log entries.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "ordering_criteria": {
+      "name": "ordering_criteria",
+      "description": "The ordering_criteria block configures the order in which log files discovered will be processed.",
+      "attributes": [
+        {
+          "name": "group_by",
+          "type": "string",
+          "capsules": [],
+          "description": "A named capture group from the regex attribute used for grouping pre-sort.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "regex",
+          "type": "string",
+          "capsules": [],
+          "description": "A regular expression to capture elements of log files to use in ordering calculations.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "top_n",
+          "type": "int",
+          "capsules": [],
+          "description": "The number of top log files to track when using file ordering.",
+          "default": "1",
+          "required": false
+        }
+      ]
+    },
+    "sort_by": {
+      "name": "sort_by",
+      "description": "The sort_by repeatable block configures the way the fields parsed in the ordering_criteria block will be applied to sort the discovered log files.",
+      "attributes": [
+        {
+          "name": "sort_type",
+          "type": "string",
+          "capsules": [],
+          "description": "The type of sorting to apply.",
+          "required": true
+        },
+        {
+          "name": "ascending",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether to sort in ascending order.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "layout",
+          "type": "string",
+          "capsules": [],
+          "description": "The layout of the timestamp to be parsed from a named regex capture group.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "location",
+          "type": "string",
+          "capsules": [],
+          "description": "The location of the timestamp.",
+          "default": "UTC",
+          "required": false
+        },
+        {
+          "name": "regex_key",
+          "type": "string",
+          "capsules": [],
+          "description": "The named capture group from the regex attribute to use for sorting.",
+          "default": "",
+          "required": false
+        }
+      ]
+    },
+    "retry_on_failure": {
+      "name": "retry_on_failure",
+      "description": "The retry_on_failure block configures the retry behavior when the receiver encounters an error downstream in the pipeline.",
+      "attributes": [
+        {
+          "name": "enabled",
+          "type": "bool",
+          "capsules": [],
+          "description": "If set to true and an error occurs, the receiver will pause reading the log files and resend the current batch of logs.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "initial_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "The time to wait after first failure to retry.",
+          "default": "1s",
+          "required": false
+        },
+        {
+          "name": "max_elapsed_time",
+          "type": "duration",
+          "capsules": [],
+          "description": "The maximum age of a message before the data is discarded.",
+          "default": "5m",
+          "required": false
+        },
+        {
+          "name": "max_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "The maximum time to wait after applying backoff logic.",
+          "default": "30s",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.receiver.filelog/",
+  "wiring": {
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  }
+}

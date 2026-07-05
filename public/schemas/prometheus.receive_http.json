@@ -1,0 +1,168 @@
+{
+  "name": "prometheus.receive_http",
+  "stage": "general-availability",
+  "summary": "prometheus.receive_http listens for HTTP requests containing Prometheus metric samples and forwards them to other components capable of receiving metrics.",
+  "usage": "prometheus.receive_http \"<LABEL>\" {\n  http {\n    listen_address = \"<LISTEN_ADDRESS>\"\n    listen_port = <PORT>\n  }\n  forward_to = <RECEIVER_LIST>\n}",
+  "attributes": [
+    {
+      "name": "forward_to",
+      "type": "list(MetricsReceiver)",
+      "capsules": [
+        "MetricsReceiver"
+      ],
+      "description": "List of receivers to send metrics to.",
+      "required": true
+    },
+    {
+      "name": "accepted_remote_write_protobuf_messages",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "Accepted remote write protobuf message types.",
+      "default": "[\"prometheus.WriteRequest\"]",
+      "required": false
+    },
+    {
+      "name": "append_metadata",
+      "type": "bool",
+      "capsules": [],
+      "description": "Pass metric metadata to downstream components.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "enable_type_and_unit_labels",
+      "type": "bool",
+      "capsules": [],
+      "description": "Add the metric type and unit as labels to the metric.",
+      "default": "false",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {
+    "http": {
+      "name": "http",
+      "description": "The http block configures the HTTP server.",
+      "attributes": [
+        {
+          "name": "conn_limit",
+          "type": "int",
+          "capsules": [],
+          "description": "Maximum number of simultaneous HTTP connections. Defaults to no limit.",
+          "default": "0",
+          "required": false
+        },
+        {
+          "name": "listen_address",
+          "type": "string",
+          "capsules": [],
+          "description": "Network address on which the server listens for new connections. Defaults to accepting all incoming connections.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "listen_port",
+          "type": "int",
+          "capsules": [],
+          "description": "Port number on which the server listens for new connections.",
+          "default": "8080",
+          "required": false
+        },
+        {
+          "name": "server_idle_timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "Idle timeout for HTTP server.",
+          "default": "120s",
+          "required": false
+        },
+        {
+          "name": "server_read_timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "Read timeout for HTTP server.",
+          "default": "30s",
+          "required": false
+        },
+        {
+          "name": "server_write_timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "Write timeout for HTTP server.",
+          "default": "30s",
+          "required": false
+        }
+      ]
+    },
+    "tls": {
+      "name": "tls",
+      "description": "The tls block configures TLS for the HTTP server.",
+      "attributes": [
+        {
+          "name": "cert_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "PEM data of the server TLS certificate.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "cert_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the server TLS certificate on disk.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "client_auth_type",
+          "type": "string",
+          "capsules": [],
+          "description": "Client authentication to use.",
+          "default": "NoClientCert",
+          "required": false
+        },
+        {
+          "name": "client_ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the client CA file on disk to validate requests against.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "client_ca_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "PEM data of the client CA to validate requests against.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "key_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the server TLS key on disk.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "key_pem",
+          "type": "secret",
+          "capsules": [],
+          "description": "PEM data of the server TLS key.",
+          "default": "",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.receive_http/",
+  "wiring": {
+    "accepts": [
+      "MetricsReceiver"
+    ],
+    "provides": []
+  }
+}

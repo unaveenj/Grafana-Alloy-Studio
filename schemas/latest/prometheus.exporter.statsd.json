@@ -1,0 +1,161 @@
+{
+  "name": "prometheus.exporter.statsd",
+  "stage": "general-availability",
+  "summary": "The prometheus.exporter.statsd component embeds the statsd_exporter for collecting StatsD-style metrics and exporting them as Prometheus metrics.",
+  "usage": "prometheus.exporter.statsd \"<LABEL>\" {\n}",
+  "attributes": [
+    {
+      "name": "cache_size",
+      "type": "int",
+      "capsules": [],
+      "description": "Maximum size of your metric mapping cache. Relies on least recently used replacement policy if max size is reached.",
+      "default": "1000",
+      "required": false
+    },
+    {
+      "name": "cache_type",
+      "type": "string",
+      "capsules": [],
+      "description": "Metric mapping cache type. Valid options are \"lru\" and \"random\".",
+      "default": "lru",
+      "required": false
+    },
+    {
+      "name": "event_flush_interval",
+      "type": "string",
+      "capsules": [],
+      "description": "Maximum time between event queue flushes.",
+      "default": "200ms",
+      "required": false
+    },
+    {
+      "name": "event_flush_threshold",
+      "type": "int",
+      "capsules": [],
+      "description": "Number of events to hold in queue before flushing.",
+      "default": "1000",
+      "required": false
+    },
+    {
+      "name": "event_queue_size",
+      "type": "int",
+      "capsules": [],
+      "description": "Size of internal queue for processing events.",
+      "default": "10000",
+      "required": false
+    },
+    {
+      "name": "listen_tcp",
+      "type": "string",
+      "capsules": [],
+      "description": "The TCP address on which to receive statsd metric lines. Use \"\" to disable it.",
+      "default": ":9125",
+      "required": false
+    },
+    {
+      "name": "listen_udp",
+      "type": "string",
+      "capsules": [],
+      "description": "The UDP address on which to receive statsd metric lines. Use \"\" to disable it.",
+      "default": ":9125",
+      "required": false
+    },
+    {
+      "name": "listen_unixgram",
+      "type": "string",
+      "capsules": [],
+      "description": "The Unixgram socket path to receive statsd metric lines in datagram. Use \"\" to disable it.",
+      "required": false
+    },
+    {
+      "name": "mapping_config_path",
+      "type": "string",
+      "capsules": [],
+      "description": "The path to a YAML mapping file used to translate specific dot-separated StatsD metrics into labeled Prometheus metrics.",
+      "required": false
+    },
+    {
+      "name": "parse_dogstatsd_tags",
+      "type": "bool",
+      "capsules": [],
+      "description": "Parse DogStatsd style tags.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "parse_influxdb_tags",
+      "type": "bool",
+      "capsules": [],
+      "description": "Parse InfluxDB style tags.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "parse_librato_tags",
+      "type": "bool",
+      "capsules": [],
+      "description": "Parse Librato style tags.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "parse_signalfx_tags",
+      "type": "bool",
+      "capsules": [],
+      "description": "Parse SignalFX style tags.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "read_buffer",
+      "type": "int",
+      "capsules": [],
+      "description": "Size (in bytes) of the operating system's transmit read buffer associated with the UDP or Unixgram connection.",
+      "required": false
+    },
+    {
+      "name": "relay_addr",
+      "type": "string",
+      "capsules": [],
+      "description": "Relay address configuration (UDP endpoint in the format 'host:port').",
+      "required": false
+    },
+    {
+      "name": "relay_packet_length",
+      "type": "int",
+      "capsules": [],
+      "description": "Maximum relay output packet length to avoid fragmentation.",
+      "default": "1400",
+      "required": false
+    },
+    {
+      "name": "unix_socket_mode",
+      "type": "string",
+      "capsules": [],
+      "description": "The permission mode of the Unix socket.",
+      "default": "755",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {
+    "Blocks": {
+      "name": "Blocks",
+      "description": "The prometheus.exporter.statsd component doesn't support any blocks. You can configure this component with arguments.",
+      "attributes": []
+    }
+  },
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The targets that can be used to collect exporter metrics."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.statsd/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

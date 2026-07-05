@@ -1,0 +1,385 @@
+{
+  "name": "prometheus.exporter.cloudwatch",
+  "stage": "general-availability",
+  "summary": "The prometheus.exporter.cloudwatch component embeds yet-another-cloudwatch-exporter, letting you collect Amazon CloudWatch metrics in a Prometheus-compatible format.",
+  "usage": "prometheus.exporter.cloudwatch \"queues\" {\n    sts_region      = \"us-east-2\"\n    discovery {\n        type        = \"AWS/SQS\"\n        regions     = [\"us-east-2\"]\n        search_tags = {\n            \"scrape\" = \"true\",\n        }\n\n        metric {\n            name       = \"NumberOfMessagesSent\"\n            statistics = [\"Sum\", \"Average\"]\n            period     = \"1m\"\n        }\n\n        metric {\n            name       = \"NumberOfMessagesReceived\"\n            statistics = [\"Sum\", \"Average\"]\n            period     = \"1m\"\n        }\n    }\n}",
+  "attributes": [
+    {
+      "name": "sts_region",
+      "type": "string",
+      "capsules": [],
+      "description": "AWS region to use when calling STS for retrieving account information.",
+      "required": true
+    },
+    {
+      "name": "aws_sdk_version_v2",
+      "type": "bool",
+      "capsules": [],
+      "description": "(Deprecated, no-op) Has no effect. AWS SDK for Go v2 is always used.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "fips_disabled",
+      "type": "bool",
+      "capsules": [],
+      "description": "Disable use of FIPS endpoints. Set 'true' when running outside of USA regions.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "debug",
+      "type": "bool",
+      "capsules": [],
+      "description": "(Deprecated, no-op) Has no effect. Use the global log level instead.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "discovery_exported_tags",
+      "type": "map(list(string))",
+      "capsules": [],
+      "description": "List of tags (value) per service (key) to export in all metrics.",
+      "default": "{}",
+      "required": false
+    },
+    {
+      "name": "labels_snake_case",
+      "type": "bool",
+      "capsules": [],
+      "description": "Output labels on metrics in snake case instead of camel case.",
+      "default": "false",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {
+    "discovery": {
+      "name": "discovery",
+      "description": "The discovery block allows the component to scrape CloudWatch metrics with only the AWS service and a list of metrics under that service/namespace.",
+      "attributes": [
+        {
+          "name": "regions",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of AWS regions.",
+          "required": true
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "capsules": [],
+          "description": "CloudWatch service alias (\"alb\", \"ec2\", etc) or namespace name (\"AWS/EC2\", \"AWS/S3\", etc). Refer to supported-services for a complete list.",
+          "required": true
+        },
+        {
+          "name": "custom_tags",
+          "type": "map(string)",
+          "capsules": [],
+          "description": "Custom tags to be added as a list of key / value pairs. When exported to Prometheus format, the label name follows the following format: custom_tag_{key}.",
+          "default": "{}",
+          "required": false
+        },
+        {
+          "name": "dimension_name_requirements",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of metric dimensions to query. Before querying metric values, the total list of metrics are filtered to only those that contain exactly this list of dimensions. If the list is empty or undefined, all dimension combinations are included.",
+          "default": "{}",
+          "required": false
+        },
+        {
+          "name": "delay",
+          "type": "duration",
+          "capsules": [],
+          "description": "Delay the start time of the CloudWatch metrics query by this duration.",
+          "default": "0",
+          "required": false
+        },
+        {
+          "name": "period",
+          "type": "duration",
+          "capsules": [],
+          "description": "Default period for metrics in this job.",
+          "default": "5m",
+          "required": false
+        },
+        {
+          "name": "length",
+          "type": "duration",
+          "capsules": [],
+          "description": "Default length for metrics in this job.",
+          "default": "Calculated based on period. Refer to period for details.",
+          "required": false
+        },
+        {
+          "name": "nil_to_zero",
+          "type": "bool",
+          "capsules": [],
+          "description": "When true, NaN metric values are converted to 0. Individual metrics can override this value in the metric block.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "recently_active_only",
+          "type": "bool",
+          "capsules": [],
+          "description": "Only return metrics that have been active in the last 3 hours.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "search_tags",
+          "type": "map(string)",
+          "capsules": [],
+          "description": "List of key/value pairs to use for tag filtering. All must match. The value can be a regular expression.",
+          "default": "{}",
+          "required": false
+        },
+        {
+          "name": "add_cloudwatch_timestamp",
+          "type": "bool",
+          "capsules": [],
+          "description": "When true, use the timestamp from CloudWatch instead of the scrape time.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "static": {
+      "name": "static",
+      "description": "The static block configures the component to scrape a specific set of CloudWatch metrics.",
+      "attributes": [
+        {
+          "name": "dimensions",
+          "type": "map(string)",
+          "capsules": [],
+          "description": "CloudWatch metric dimensions as a list of name / value pairs. Must uniquely define all metrics in this job.",
+          "required": true
+        },
+        {
+          "name": "namespace",
+          "type": "string",
+          "capsules": [],
+          "description": "CloudWatch metric namespace.",
+          "required": true
+        },
+        {
+          "name": "regions",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of AWS regions.",
+          "required": true
+        },
+        {
+          "name": "custom_tags",
+          "type": "map(string)",
+          "capsules": [],
+          "description": "Custom tags to be added as a list of key / value pairs. When exported to Prometheus format, the label name follows the following format: custom_tag_{key}.",
+          "default": "{}",
+          "required": false
+        },
+        {
+          "name": "nil_to_zero",
+          "type": "bool",
+          "capsules": [],
+          "description": "When true, NaN metric values are converted to 0. Individual metrics can override this value in the metric block.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "custom_namespace": {
+      "name": "custom_namespace",
+      "description": "The custom_namespace block allows the component to scrape CloudWatch metrics from custom namespaces using only the namespace name and a list of metrics under that namespace.",
+      "attributes": [
+        {
+          "name": "namespace",
+          "type": "string",
+          "capsules": [],
+          "description": "CloudWatch metric namespace.",
+          "required": true
+        },
+        {
+          "name": "regions",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of AWS regions.",
+          "required": true
+        },
+        {
+          "name": "custom_tags",
+          "type": "map(string)",
+          "capsules": [],
+          "description": "Custom tags to be added as a list of key/value pairs. When exported to Prometheus format, the label name follows the following format: custom_tag_{key}.",
+          "default": "{}",
+          "required": false
+        },
+        {
+          "name": "delay",
+          "type": "duration",
+          "capsules": [],
+          "description": "Delay the start time of the CloudWatch metrics query by this duration.",
+          "default": "0",
+          "required": false
+        },
+        {
+          "name": "period",
+          "type": "duration",
+          "capsules": [],
+          "description": "Default period for metrics in this job.",
+          "default": "5m",
+          "required": false
+        },
+        {
+          "name": "length",
+          "type": "duration",
+          "capsules": [],
+          "description": "Default length for metrics in this job.",
+          "default": "Calculated based on period. Refer to period for details.",
+          "required": false
+        },
+        {
+          "name": "dimension_name_requirements",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of metric dimensions to query. Before querying metric values, the total list of metrics are filtered to only those that contain exactly this list of dimensions. If the list is empty or undefined, all dimension combinations are included.",
+          "default": "{}",
+          "required": false
+        },
+        {
+          "name": "nil_to_zero",
+          "type": "bool",
+          "capsules": [],
+          "description": "When true, NaN metric values are converted to 0. Individual metrics can override this value in the metric block.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "recently_active_only",
+          "type": "bool",
+          "capsules": [],
+          "description": "Only return metrics that have been active in the last 3 hours.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "add_cloudwatch_timestamp",
+          "type": "bool",
+          "capsules": [],
+          "description": "When true, use the timestamp from CloudWatch instead of the scrape time.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "metric": {
+      "name": "metric",
+      "description": "Represents an AWS Metric to scrape.",
+      "attributes": [
+        {
+          "name": "name",
+          "type": "string",
+          "capsules": [],
+          "description": "Metric name.",
+          "required": true
+        },
+        {
+          "name": "period",
+          "type": "duration",
+          "capsules": [],
+          "description": "Refer to the period section below.",
+          "default": "The value of period in the parent job.",
+          "required": false
+        },
+        {
+          "name": "statistics",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of statistics to scrape. For example, \"Minimum\", \"Maximum\", etc.",
+          "required": true
+        },
+        {
+          "name": "add_cloudwatch_timestamp",
+          "type": "bool",
+          "capsules": [],
+          "description": "When true, use the timestamp from CloudWatch instead of the scrape time.",
+          "default": "The value of add_cloudwatch_timestamp in the parent job.",
+          "required": false
+        },
+        {
+          "name": "length",
+          "type": "duration",
+          "capsules": [],
+          "description": "Refer to the period section below.",
+          "default": "The value of length in the parent job.",
+          "required": false
+        },
+        {
+          "name": "nil_to_zero",
+          "type": "bool",
+          "capsules": [],
+          "description": "When true, NaN metric values are converted to 0.",
+          "default": "The value of nil_to_zero in the parent static or discovery block. true if not set in the parent block.",
+          "required": false
+        }
+      ]
+    },
+    "role": {
+      "name": "role",
+      "description": "Represents an AWS IAM Role.",
+      "attributes": [
+        {
+          "name": "external_id",
+          "type": "string",
+          "capsules": [],
+          "description": "External ID used when calling STS AssumeRole API. Refer to the IAM User Guide for more information.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "role_arn",
+          "type": "string",
+          "capsules": [],
+          "description": "AWS IAM Role ARN the exporter should assume to perform AWS API calls.",
+          "required": true
+        }
+      ]
+    },
+    "decoupled_scraping": {
+      "name": "decoupled_scraping",
+      "description": "The decoupled_scraping block configures an optional feature that scrapes CloudWatch metrics in the background on a scheduled interval.",
+      "attributes": [
+        {
+          "name": "enabled",
+          "type": "bool",
+          "capsules": [],
+          "description": "Controls whether the decoupled scraping featured is enabled",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "scrape_interval",
+          "type": "string",
+          "capsules": [],
+          "description": "Controls how frequently to asynchronously gather new CloudWatch metrics",
+          "default": "5m",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The targets that can be used to collect exporter metrics."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.cloudwatch/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "name": "loki.source.cloudflare",
+  "stage": "general-availability",
+  "summary": "loki.source.cloudflare pulls logs from the Cloudflare Logpull API and forwards them to other loki.* components.",
+  "usage": "loki.source.cloudflare \"<LABEL>\" {\n  zone_id   = \"<ZONE_ID>\"\n  api_token = \"<API_TOKEN>\"\n\n  forward_to = <RECEIVER_LIST>\n}",
+  "attributes": [
+    {
+      "name": "api_token",
+      "type": "secret",
+      "capsules": [],
+      "description": "The API token to authenticate with.",
+      "required": true
+    },
+    {
+      "name": "forward_to",
+      "type": "list(LogsReceiver)",
+      "capsules": [
+        "LogsReceiver"
+      ],
+      "description": "List of receivers to send log entries to.",
+      "required": true
+    },
+    {
+      "name": "zone_id",
+      "type": "string",
+      "capsules": [],
+      "description": "The Cloudflare zone ID to use.",
+      "required": true
+    },
+    {
+      "name": "additional_fields",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "The additional list of fields to supplement those provided via fields_type.",
+      "required": false
+    },
+    {
+      "name": "fields_type",
+      "type": "string",
+      "capsules": [],
+      "description": "The set of fields to fetch for log entries.",
+      "default": "default",
+      "required": false
+    },
+    {
+      "name": "labels",
+      "type": "map(string)",
+      "capsules": [],
+      "description": "The labels to associate with incoming log entries.",
+      "default": "{}",
+      "required": false
+    },
+    {
+      "name": "pull_range",
+      "type": "duration",
+      "capsules": [],
+      "description": "The timeframe to fetch for each pull request.",
+      "default": "1m",
+      "required": false
+    },
+    {
+      "name": "workers",
+      "type": "int",
+      "capsules": [],
+      "description": "The number of workers to use for parsing logs.",
+      "default": "3",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {},
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/loki/loki.source.cloudflare/",
+  "wiring": {
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  }
+}

@@ -1,0 +1,541 @@
+{
+  "name": "otelcol.exporter.splunkhec",
+  "stage": "general-availability",
+  "summary": "> Community: This component is developed, maintained, and supported by the Alloy user community. > Grafana doesn't offer commercial support for this component. > To enable and use community components, you must set the --feature.community-components.enabled flag to true. > > Refer to Community components for more information.",
+  "usage": "otelcol.exporter.splunkhec \"<LABEL>\" {\n    splunk {\n        token = \"<YOUR_SPLUNK_TOKEN>\"\n    }\n    client {\n        endpoint = \"http://splunk.yourdomain.com:8088\"\n    }\n}",
+  "attributes": [],
+  "blockHierarchy": [
+    {
+      "path": [
+        "splunk"
+      ],
+      "description": "Configures the Splunk HEC exporter.",
+      "required": true
+    },
+    {
+      "path": [
+        "splunk",
+        "heartbeat"
+      ],
+      "description": "Configures the exporters heartbeat settings.",
+      "required": false
+    },
+    {
+      "path": [
+        "splunk",
+        "otel_to_hec_fields"
+      ],
+      "description": "Configures mapping of OpenTelemetry to HEC Fields.",
+      "required": false
+    },
+    {
+      "path": [
+        "splunk",
+        "telemetry"
+      ],
+      "description": "Configures the exporters telemetry.",
+      "required": false
+    },
+    {
+      "path": [
+        "client"
+      ],
+      "description": "Configures the HTTP client used to send data to Splunk HEC.",
+      "required": true
+    },
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    },
+    {
+      "path": [
+        "otel_attrs_to_hec_metadata"
+      ],
+      "description": "Configures mapping of resource attributes to HEC metadata fields.",
+      "required": false
+    },
+    {
+      "path": [
+        "sending_queue"
+      ],
+      "description": "Configures batching of data before sending.",
+      "required": false
+    },
+    {
+      "path": [
+        "sending_queue",
+        "batch"
+      ],
+      "description": "Configures batching requests based on a timeout and a minimum number of items.",
+      "required": false
+    },
+    {
+      "path": [
+        "retry_on_failure"
+      ],
+      "description": "Configures retry mechanism for failed requests.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "splunk": {
+      "name": "splunk",
+      "description": "The splunk block configures Splunk HEC specific settings.",
+      "attributes": [
+        {
+          "name": "token",
+          "type": "secret",
+          "capsules": [],
+          "description": "Splunk HEC Token.",
+          "required": true
+        },
+        {
+          "name": "disable_compression",
+          "type": "bool",
+          "capsules": [],
+          "description": "Disable Gzip compression.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "export_raw",
+          "type": "bool",
+          "capsules": [],
+          "description": "Send only the logs body when targeting HEC raw endpoint.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "health_check_enabled",
+          "type": "bool",
+          "capsules": [],
+          "description": "Used to verify Splunk HEC health on exporter startup.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "health_path",
+          "type": "string",
+          "capsules": [],
+          "description": "Path for the health API.",
+          "default": "/services/collector/health",
+          "required": false
+        },
+        {
+          "name": "index",
+          "type": "string",
+          "capsules": [],
+          "description": "Splunk index name.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "log_data_enabled",
+          "type": "bool",
+          "capsules": [],
+          "description": "Enable sending logs from the exporter. One of log_data_enabled or profiling_data_enabled must be true.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "max_content_length_logs",
+          "type": "uint",
+          "capsules": [],
+          "description": "Maximum log payload size in bytes. Must be less than 838860800 (~800MB).",
+          "default": "2097152",
+          "required": false
+        },
+        {
+          "name": "max_content_length_metrics",
+          "type": "uint",
+          "capsules": [],
+          "description": "Maximum metric payload size in bytes. Must be less than 838860800 (~800MB).",
+          "default": "2097152",
+          "required": false
+        },
+        {
+          "name": "max_content_length_traces",
+          "type": "uint",
+          "capsules": [],
+          "description": "Maximum trace payload size in bytes. Must be less than 838860800 (~800MB).",
+          "default": "2097152",
+          "required": false
+        },
+        {
+          "name": "max_event_size",
+          "type": "uint",
+          "capsules": [],
+          "description": "Maximum event payload size in bytes. Must be less than 838860800 (~800MB).",
+          "default": "5242880",
+          "required": false
+        },
+        {
+          "name": "profiling_data_enabled",
+          "type": "bool",
+          "capsules": [],
+          "description": "Enable sending profiling data from the exporter. One of log_data_enabled or profiling_data_enabled must be true.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "sourcetype",
+          "type": "string",
+          "capsules": [],
+          "description": "Splunk source type.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "capsules": [],
+          "description": "Splunk source.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "splunk_app_name",
+          "type": "string",
+          "capsules": [],
+          "description": "Used to track telemetry for Splunk Apps by name.",
+          "default": "Alloy",
+          "required": false
+        },
+        {
+          "name": "splunk_app_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Used to track telemetry by App version.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "use_multi_metrics_format",
+          "type": "bool",
+          "capsules": [],
+          "description": "Use multi-metrics format to save space during ingestion.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "client": {
+      "name": "client",
+      "description": "The client block configures the HTTP client used by the component.",
+      "attributes": [
+        {
+          "name": "endpoint",
+          "type": "string",
+          "capsules": [],
+          "description": "The Splunk HEC endpoint to use.",
+          "required": true
+        },
+        {
+          "name": "force_attempt_http2",
+          "type": "bool",
+          "capsules": [],
+          "description": "Force the HTTP client to try to use the HTTP/2 protocol.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "disable_keep_alives",
+          "type": "bool",
+          "capsules": [],
+          "description": "Disable HTTP keep-alive.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "idle_conn_timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "Time to wait before an idle connection closes itself.",
+          "default": "45s",
+          "required": false
+        },
+        {
+          "name": "insecure_skip_verify",
+          "type": "bool",
+          "capsules": [],
+          "description": "Ignores insecure server TLS certificates.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "max_conns_per_host",
+          "type": "int",
+          "capsules": [],
+          "description": "Limits the total (dialing,active, and idle) number of connections per host. Zero means no limit",
+          "default": "0",
+          "required": false
+        },
+        {
+          "name": "max_idle_conns_per_host",
+          "type": "int",
+          "capsules": [],
+          "description": "Limits the number of idle HTTP connections the host can keep open.",
+          "default": "0",
+          "required": false
+        },
+        {
+          "name": "max_idle_conns",
+          "type": "int",
+          "capsules": [],
+          "description": "Limits the number of idle HTTP connections the client can keep open.",
+          "default": "100",
+          "required": false
+        },
+        {
+          "name": "read_buffer_size",
+          "type": "int",
+          "capsules": [],
+          "description": "Size of the read buffer the HTTP client uses for reading server responses.",
+          "default": "0",
+          "required": false
+        },
+        {
+          "name": "timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "Time to wait before marking a request as failed.",
+          "default": "15s",
+          "required": false
+        },
+        {
+          "name": "write_buffer_size",
+          "type": "int",
+          "capsules": [],
+          "description": "Size of the write buffer the HTTP client uses for writing requests.",
+          "default": "0",
+          "required": false
+        }
+      ]
+    },
+    "otel_attrs_to_hec_metadata": {
+      "name": "otel_attrs_to_hec_metadata",
+      "description": "The otel_attrs_to_hec_metadata block configures the mapping of resource attributes to HEC metadata fields.",
+      "attributes": [
+        {
+          "name": "host",
+          "type": "string",
+          "capsules": [],
+          "description": "Specifies the mapping of a specific unified model attribute value to the standard host field of a HEC event.",
+          "default": "host.name",
+          "required": false
+        },
+        {
+          "name": "index",
+          "type": "string",
+          "capsules": [],
+          "description": "Specifies the mapping of a specific unified model attribute value to the standard index field of a HEC event.",
+          "default": "com.splunk.index",
+          "required": false
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "capsules": [],
+          "description": "Specifies the mapping of a specific unified model attribute value to the standard source field of a HEC event.",
+          "default": "com.splunk.source",
+          "required": false
+        },
+        {
+          "name": "sourcetype",
+          "type": "string",
+          "capsules": [],
+          "description": "Specifies the mapping of a specific unified model attribute value to the standard sourcetype field of a HEC event.",
+          "default": "com.splunk.sourcetype",
+          "required": false
+        }
+      ]
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "sending_queue": {
+      "name": "sending_queue",
+      "description": "The sending_queue block configures an in-memory buffer of batches before data is sent to the HTTP server.",
+      "attributes": [
+        {
+          "name": "block_on_overflow",
+          "type": "boolean",
+          "capsules": [],
+          "description": "The behavior when the component's TotalSize limit is reached.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Enables a buffer before sending data to the client.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "num_consumers",
+          "type": "number",
+          "capsules": [],
+          "description": "Number of readers to send batches written to the queue in parallel.",
+          "default": "10",
+          "required": false
+        },
+        {
+          "name": "queue_size",
+          "type": "number",
+          "capsules": [],
+          "description": "Maximum number of unwritten batches allowed in the queue at the same time.",
+          "default": "1000",
+          "required": false
+        },
+        {
+          "name": "sizer",
+          "type": "string",
+          "capsules": [],
+          "description": "How the queue and batching is measured.",
+          "default": "requests",
+          "required": false
+        },
+        {
+          "name": "wait_for_result",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Determines if incoming requests are blocked until the request is processed or not.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "storage",
+          "type": "capsule(otelcol.Handler)",
+          "capsules": [],
+          "description": "Handler from an otelcol.storage component to use to enable a persistent queue mechanism.",
+          "required": false
+        }
+      ]
+    },
+    "batch": {
+      "name": "batch",
+      "description": "The batch block configures batching requests based on a timeout and a minimum number of items.",
+      "attributes": [
+        {
+          "name": "flush_timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "Time after which a batch will be sent regardless of its size. Must be a non-zero value.",
+          "default": "200ms",
+          "required": false
+        },
+        {
+          "name": "min_size",
+          "type": "number",
+          "capsules": [],
+          "description": "The minimum size of a batch.",
+          "default": "2000",
+          "required": false
+        },
+        {
+          "name": "max_size",
+          "type": "number",
+          "capsules": [],
+          "description": "The maximum size of a batch, enables batch splitting.",
+          "default": "3000",
+          "required": false
+        },
+        {
+          "name": "sizer",
+          "type": "string",
+          "capsules": [],
+          "description": "How the queue and batching is measured. Overrides the sizer set at the sending_queue level for batching.",
+          "default": "items",
+          "required": false
+        }
+      ]
+    },
+    "retry_on_failure": {
+      "name": "retry_on_failure",
+      "description": "The retry_on_failure block configures how failed requests to Splunk HEC are retried.",
+      "attributes": [
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Enables retrying failed requests.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "initial_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "Initial time to wait before retrying a failed request.",
+          "default": "5s",
+          "required": false
+        },
+        {
+          "name": "max_elapsed_time",
+          "type": "duration",
+          "capsules": [],
+          "description": "Maximum time to wait before discarding a failed batch.",
+          "default": "5m",
+          "required": false
+        },
+        {
+          "name": "max_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "Maximum time to wait between retries.",
+          "default": "30s",
+          "required": false
+        },
+        {
+          "name": "multiplier",
+          "type": "number",
+          "capsules": [],
+          "description": "Factor to grow wait time before retrying.",
+          "default": "1.5",
+          "required": false
+        },
+        {
+          "name": "randomization_factor",
+          "type": "number",
+          "capsules": [],
+          "description": "Factor to randomize wait time before retrying.",
+          "default": "0.5",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "input",
+      "type": "otelcol.Consumer",
+      "capsules": [
+        "otelcol.Consumer"
+      ],
+      "description": "A value other components can use to send telemetry data to."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.exporter.splunkhec/",
+  "wiring": {
+    "accepts": [],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  }
+}

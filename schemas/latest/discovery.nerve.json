@@ -1,0 +1,45 @@
+{
+  "name": "discovery.nerve",
+  "stage": "general-availability",
+  "summary": "discovery.nerve discovers airbnb/nerve targets stored in Zookeeper.",
+  "usage": "discovery.nerve \"<LABEL>\" {\n    servers = [\"<SERVER_1>\", \"<SERVER_2>\"]\n    paths   = [\"<PATH_1>\", \"<PATH_2>\"]\n}",
+  "attributes": [
+    {
+      "name": "paths",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "The paths to look for targets at.",
+      "required": true
+    },
+    {
+      "name": "servers",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "The Zookeeper servers.",
+      "required": true
+    },
+    {
+      "name": "timeout",
+      "type": "duration",
+      "capsules": [],
+      "description": "The timeout to use.",
+      "default": "10s",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {},
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The set of targets discovered from Nerve's API."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/discovery/discovery.nerve/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

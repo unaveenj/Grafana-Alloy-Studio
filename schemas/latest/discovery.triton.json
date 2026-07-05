@@ -1,0 +1,161 @@
+{
+  "name": "discovery.triton",
+  "stage": "general-availability",
+  "summary": "discovery.triton discovers Triton Container Monitors and exposes them as targets.",
+  "usage": "discovery.triton \"<LABEL>\" {\n    account    = \"<ACCOUNT>\"\n    dns_suffix = \"<DNS_SUFFIX>\"\n    endpoint   = \"<ENDPOINT>\"\n}",
+  "attributes": [
+    {
+      "name": "account",
+      "type": "string",
+      "capsules": [],
+      "description": "The account to use for discovering new targets.",
+      "required": true
+    },
+    {
+      "name": "dns_suffix",
+      "type": "string",
+      "capsules": [],
+      "description": "The DNS suffix that's applied to the target.",
+      "required": true
+    },
+    {
+      "name": "endpoint",
+      "type": "string",
+      "capsules": [],
+      "description": "The Triton discovery endpoint.",
+      "required": true
+    },
+    {
+      "name": "groups",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "A list of groups to retrieve targets from.",
+      "required": false
+    },
+    {
+      "name": "port",
+      "type": "int",
+      "capsules": [],
+      "description": "The port to use for discovery and metrics scraping.",
+      "default": "9163",
+      "required": false
+    },
+    {
+      "name": "refresh_interval",
+      "type": "duration",
+      "capsules": [],
+      "description": "The refresh interval for the list of targets.",
+      "default": "60s",
+      "required": false
+    },
+    {
+      "name": "role",
+      "type": "string",
+      "capsules": [],
+      "description": "The type of targets to discover.",
+      "default": "container",
+      "required": false
+    },
+    {
+      "name": "version",
+      "type": "int",
+      "capsules": [],
+      "description": "The Triton discovery API version.",
+      "default": "1",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "tls_config"
+      ],
+      "description": "TLS configuration for requests to the Triton API.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "tls_config": {
+      "name": "tls_config",
+      "description": "The tls_config block configures TLS settings for requests to the Triton API.",
+      "attributes": [
+        {
+          "name": "ca_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "CA PEM-encoded text to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "CA certificate to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "cert_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "cert_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "insecure_skip_verify",
+          "type": "bool",
+          "capsules": [],
+          "description": "Disables validation of the server certificate.",
+          "required": false
+        },
+        {
+          "name": "key_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Key file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "key_pem",
+          "type": "secret",
+          "capsules": [],
+          "description": "Key PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "min_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Minimum acceptable TLS version.",
+          "required": false
+        },
+        {
+          "name": "server_name",
+          "type": "string",
+          "capsules": [],
+          "description": "ServerName extension to indicate the name of the server.",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The set of targets discovered from the Triton API."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/discovery/discovery.triton/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

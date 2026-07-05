@@ -1,0 +1,989 @@
+{
+  "name": "otelcol.receiver.vcenter",
+  "stage": "experimental",
+  "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+  "usage": "otelcol.receiver.vcenter \"<LABEL>\" {\n  endpoint = \"<VCENTER_ENDPOINT>\"\n  username = \"<VCENTER_USERNAME>\"\n  password = \"<VCENTER_PASSWORD>\"\n\n  output {\n    metrics = [...]\n  }\n}",
+  "attributes": [
+    {
+      "name": "endpoint",
+      "type": "string",
+      "capsules": [],
+      "description": "Endpoint to a vCenter Server or ESXi host which has the SDK path enabled.",
+      "required": true
+    },
+    {
+      "name": "username",
+      "type": "string",
+      "capsules": [],
+      "description": "Username to use for authentication.",
+      "required": true
+    },
+    {
+      "name": "password",
+      "type": "string",
+      "capsules": [],
+      "description": "Password to use for authentication.",
+      "required": true
+    },
+    {
+      "name": "collection_interval",
+      "type": "duration",
+      "capsules": [],
+      "description": "Defines how often to collect metrics.",
+      "default": "1m",
+      "required": false
+    },
+    {
+      "name": "initial_delay",
+      "type": "duration",
+      "capsules": [],
+      "description": "Defines how long this receiver waits before starting.",
+      "default": "1s",
+      "required": false
+    },
+    {
+      "name": "timeout",
+      "type": "duration",
+      "capsules": [],
+      "description": "Defines the timeout for the underlying HTTP client.",
+      "default": "0s",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "output"
+      ],
+      "description": "Configures where to send received telemetry data.",
+      "required": true
+    },
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    },
+    {
+      "path": [
+        "metrics"
+      ],
+      "description": "Configures which metrics will be sent to downstream components.",
+      "required": false
+    },
+    {
+      "path": [
+        "resource_attributes"
+      ],
+      "description": "Configures resource attributes for metrics sent to downstream components.",
+      "required": false
+    },
+    {
+      "path": [
+        "tls"
+      ],
+      "description": "Configures TLS for the HTTP client.",
+      "required": false
+    },
+    {
+      "path": [
+        "tls",
+        "tpm"
+      ],
+      "description": "Configures TPM settings for the TLS key_file.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "output": {
+      "name": "output",
+      "description": "The output block configures a set of components to forward resulting telemetry data to.",
+      "attributes": [
+        {
+          "name": "logs",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send logs to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "metrics",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send metrics to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "traces",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send traces to.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "metrics": {
+      "name": "metrics",
+      "description": "[metric]: #metric",
+      "attributes": [
+        {
+          "name": "vcenter.cluster.cpu.effective",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.cluster.cpu.effective metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.cluster.cpu.limit",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.cluster.cpu.limit metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.cluster.host.count",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.cluster.host.count metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.cluster.memory.effective",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.cluster.memory.effective metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.cluster.memory.limit",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.cluster.memory.limit metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.cluster.vm_template.count",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.cluster.vm_template.count metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.cluster.vm.count",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.cluster.vm.count metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.cluster.vsan.congestions",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.cluster.vsan.congestions metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.cluster.vsan.latency.avg",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.cluster.vsan.latency.avg metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.cluster.vsan.operations",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.cluster.vsan.operations metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.cluster.vsan.throughput",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.cluster.vsan.throughput metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.datacenter.cluster.count",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.datacenter.cluster.count metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.datacenter.cpu.limit",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.datacenter.cpu.limit metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.datacenter.datastore.count",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.datacenter.datastore.count metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.datacenter.disk.space",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.datacenter.disk.space metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.datacenter.host.count",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.datacenter.host.count metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.datacenter.memory.limit",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.datacenter.memory.limit metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.datacenter.vm.count",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.datacenter.vm.count metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.datastore.disk.usage",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.datastore.disk.usage metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.datastore.disk.utilization",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.datastore.disk.utilization metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.host.cpu.capacity",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.host.cpu.capacity metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.host.cpu.reserved",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.host.cpu.reserved metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.host.cpu.usage",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.host.cpu.usage metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.host.cpu.utilization",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.host.cpu.utilization metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.host.disk.latency.avg",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.host.disk.latency.avg metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.host.disk.latency.max",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.host.disk.latency.max metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.host.disk.throughput",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.host.disk.throughput metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.host.memory.capacity",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.host.memory.capacity metric.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "vcenter.host.memory.usage",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.host.memory.usage metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.host.memory.utilization",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.host.memory.utilization metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.host.network.packet.drop.rate",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.host.network.packet.drop.rate metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.host.network.packet.error.rate",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.host.network.packet.error.rate metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.host.network.packet.rate",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.host.network.packet.rate metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.host.network.throughput",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.host.network.throughput metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.host.network.usage",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.host.network.usage metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.host.vsan.cache.hit_rate",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.host.vsan.cache.hit_rate metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.host.vsan.congestions",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.host.vsan.congestions metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.host.vsan.latency.avg",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.host.vsan.latency.avg metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.host.vsan.operations",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.host.vsan.operations metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.host.vsan.throughput",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.host.vsan.throughput metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.resource_pool.cpu.shares",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.resource_pool.cpu.shares metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.resource_pool.cpu.usage",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.resource_pool.cpu.usage metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.resource_pool.memory.ballooned",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.resource_pool.memory.ballooned metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.resource_pool.memory.granted",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.resource_pool.memory.granted metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.resource_pool.memory.shares",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.resource_pool.memory.shares metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.resource_pool.memory.swapped",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.resource_pool.memory.swapped metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.resource_pool.memory.usage",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.resource_pool.memory.usage metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.vm.cpu.readiness",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.vm.cpu.readiness metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.vm.cpu.time",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.vm.cpu.time metric.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "vcenter.vm.cpu.usage",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.vm.cpu.usage metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.vm.cpu.utilization",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.vm.cpu.utilization metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.vm.disk.latency.avg",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.vm.disk.latency.avg metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.vm.disk.latency.max",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.vm.disk.latency.max metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.vm.disk.throughput",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.vm.disk.throughput metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.vm.disk.usage",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.vm.disk.usage metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.vm.disk.utilization",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.vm.disk.utilization metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.vm.memory.ballooned",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.vm.memory.ballooned metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.vm.memory.granted",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.vm.memory.granted metric.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "vcenter.vm.memory.swapped_ssd",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.vm.memory.swapped_ssd metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.vm.memory.swapped",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.vm.memory.swapped metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.vm.memory.usage",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.vm.memory.usage metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.vm.memory.utilization",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.vm.memory.utilization metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.vm.network.broadcast.packet.rate",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.vm.network.broadcast.packet.rate metric.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "vcenter.vm.network.multicast.packet.rate",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.vm.network.multicast.packet.rate metric.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "vcenter.vm.network.packet.drop.rate",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.vm.network.packet.drop.rate metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.vm.network.packet.rate",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.vm.network.packet.rate metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.vm.network.throughput",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.vm.network.throughput metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.vm.network.usage",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.vm.network.usage metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.vm.vsan.latency.avg",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.vm.vsan.latency.avg metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.vm.vsan.operations",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.vm.vsan.operations metric.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.vm.vsan.throughput",
+          "type": "metric",
+          "capsules": [],
+          "description": "Enables the vcenter.vm.vsan.throughput metric.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "resource_attributes": {
+      "name": "resource_attributes",
+      "description": "[resource_attribute]: #resource_attribute",
+      "attributes": [
+        {
+          "name": "vcenter.datacenter.name",
+          "type": "resource_attribute",
+          "capsules": [],
+          "description": "Enables the vcenter.datacenter.name resource attribute.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.cluster.name",
+          "type": "resource_attribute",
+          "capsules": [],
+          "description": "Enables the vcenter.cluster.name resource attribute.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.datastore.name",
+          "type": "resource_attribute",
+          "capsules": [],
+          "description": "Enables the vcenter.cluster.resource_pool resource attribute.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.host.name",
+          "type": "resource_attribute",
+          "capsules": [],
+          "description": "Enables the vcenter.host.name resource attribute.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.resource_pool.inventory_path",
+          "type": "resource_attribute",
+          "capsules": [],
+          "description": "Enables the vcenter.resource_pool.inventory_path resource attribute.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.resource_pool.name",
+          "type": "resource_attribute",
+          "capsules": [],
+          "description": "Enables the vcenter.resource_pool.name resource attribute.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.virtual_app.inventory_path",
+          "type": "resource_attribute",
+          "capsules": [],
+          "description": "Enables the vcenter.virtual_app.inventory_path resource attribute.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.virtual_app.name",
+          "type": "resource_attribute",
+          "capsules": [],
+          "description": "Enables the vcenter.virtual_app.name resource attribute.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.vm.id",
+          "type": "resource_attribute",
+          "capsules": [],
+          "description": "Enables the vcenter.vm.id resource attribute.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.vm.name",
+          "type": "resource_attribute",
+          "capsules": [],
+          "description": "Enables the vcenter.vm.name resource attribute.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.vm_template.id",
+          "type": "resource_attribute",
+          "capsules": [],
+          "description": "Enables the vcenter.vm_template.id resource attribute.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "vcenter.vm_template.name",
+          "type": "resource_attribute",
+          "capsules": [],
+          "description": "Enables the vcenter.vm_template.name resource attribute.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "tls": {
+      "name": "tls",
+      "description": "The tls block configures TLS settings used for a server. If the tls block",
+      "attributes": [
+        {
+          "name": "ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the CA file.",
+          "required": false
+        },
+        {
+          "name": "ca_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "CA PEM-encoded text to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "cert_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the TLS certificate.",
+          "required": false
+        },
+        {
+          "name": "cert_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "cipher_suites",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of TLS cipher suites that the TLS transport can use.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "curve_preferences",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Set of elliptic curves to use in a handshake.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "include_system_ca_certs_pool",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to load the system certificate authorities pool alongside the certificate authority.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "insecure_skip_verify",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Ignores insecure server TLS certificates.",
+          "required": false
+        },
+        {
+          "name": "insecure",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Disables TLS when connecting to the configured server.",
+          "required": false
+        },
+        {
+          "name": "key_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the TLS certificate key.",
+          "required": false
+        },
+        {
+          "name": "key_pem",
+          "type": "secret",
+          "capsules": [],
+          "description": "Key PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "max_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Maximum acceptable TLS version for connections.",
+          "default": "TLS 1.3",
+          "required": false
+        },
+        {
+          "name": "min_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Minimum acceptable TLS version for connections.",
+          "default": "TLS 1.2",
+          "required": false
+        },
+        {
+          "name": "reload_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "The duration after which the certificate is reloaded.",
+          "default": "0s",
+          "required": false
+        },
+        {
+          "name": "server_name",
+          "type": "string",
+          "capsules": [],
+          "description": "Verifies the hostname of server certificates when set.",
+          "required": false
+        }
+      ]
+    },
+    "tpm": {
+      "name": "tpm",
+      "description": "The tpm block configures retrieving the TLS key_file from a trusted device.",
+      "attributes": [
+        {
+          "name": "auth",
+          "type": "string",
+          "capsules": [],
+          "description": "The authorization value used to authenticate the TPM device.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "enabled",
+          "type": "bool",
+          "capsules": [],
+          "description": "Load the tls.key_file from TPM.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "owner_auth",
+          "type": "string",
+          "capsules": [],
+          "description": "The owner authorization value used to authenticate the TPM device.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the TPM device or Unix domain socket.",
+          "default": "",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.receiver.vcenter/",
+  "wiring": {
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  }
+}

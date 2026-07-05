@@ -1,0 +1,359 @@
+{
+  "name": "prometheus.write.queue",
+  "stage": "experimental",
+  "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+  "usage": "prometheus.write.queue \"<LABEL>\" {\n  endpoint \"default\" {\n    url = \"<REMOTE_WRITE_URL>\"\n\n    ...\n  }\n\n  ...\n}",
+  "attributes": [
+    {
+      "name": "ttl",
+      "type": "duration",
+      "capsules": [],
+      "description": "How long the samples can be queued for before they're discarded.",
+      "default": "2h",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "endpoint"
+      ],
+      "description": "Location to send metrics to.",
+      "required": false
+    },
+    {
+      "path": [
+        "endpoint",
+        "basic_auth"
+      ],
+      "description": "Configure basic_auth for authenticating to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "endpoint",
+        "tls_config"
+      ],
+      "description": "Configure TLS settings for connecting to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "endpoint",
+        "parallelism"
+      ],
+      "description": "Configure parallelism for the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "persistence"
+      ],
+      "description": "Configuration for persistence",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "endpoint": {
+      "name": "endpoint",
+      "description": "The endpoint block describes a single location to send metrics to.",
+      "attributes": [
+        {
+          "name": "url",
+          "type": "string",
+          "capsules": [],
+          "description": "Full URL to send metrics to.",
+          "required": true
+        },
+        {
+          "name": "batch_count",
+          "type": "uint",
+          "capsules": [],
+          "description": "How many series to queue in each queue.",
+          "default": "1000",
+          "required": false
+        },
+        {
+          "name": "bearer_token",
+          "type": "secret",
+          "capsules": [],
+          "description": "Bearer token to authenticate with.",
+          "required": false
+        },
+        {
+          "name": "enable_round_robin",
+          "type": "bool",
+          "capsules": [],
+          "description": "Use round robin load balancing when there are multiple IPs for a given endpoint.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "external_labels",
+          "type": "map(string)",
+          "capsules": [],
+          "description": "Labels to add to metrics sent over the network.",
+          "required": false
+        },
+        {
+          "name": "flush_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "How long to wait until sending if batch_count isn't triggered.",
+          "default": "1s",
+          "required": false
+        },
+        {
+          "name": "headers",
+          "type": "map(secret)",
+          "capsules": [],
+          "description": "Custom HTTP headers to add to all requests sent to the server.",
+          "required": false
+        },
+        {
+          "name": "max_retry_attempts",
+          "type": "uint",
+          "capsules": [],
+          "description": "Maximum number of retries before dropping the batch.",
+          "default": "0",
+          "required": false
+        },
+        {
+          "name": "metadata_cache_enabled",
+          "type": "bool",
+          "capsules": [],
+          "description": "Enables an LRU cache for tracking Metadata to support sparse metadata sending.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "metadata_cache_size",
+          "type": "uint",
+          "capsules": [],
+          "description": "Maximum number of metadata entries to keep in cache to track what has been sent.",
+          "default": "1000",
+          "required": false
+        },
+        {
+          "name": "protobuf_message",
+          "type": "string",
+          "capsules": [],
+          "description": "Protobuf message format to use for remote write.",
+          "default": "prometheus.WriteRequest",
+          "required": false
+        },
+        {
+          "name": "proxy_url",
+          "type": "string",
+          "capsules": [],
+          "description": "URL of the HTTP proxy to use for requests.",
+          "required": false
+        },
+        {
+          "name": "proxy_from_environment",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether to read proxy configuration from environment variables.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "proxy_connect_headers",
+          "type": "map(secret)",
+          "capsules": [],
+          "description": "HTTP headers to send to proxies during CONNECT requests.",
+          "required": false
+        },
+        {
+          "name": "retry_backoff",
+          "type": "duration",
+          "capsules": [],
+          "description": "How long to wait between retries.",
+          "default": "1s",
+          "required": false
+        },
+        {
+          "name": "write_timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "Timeout for requests made to the URL.",
+          "default": "30s",
+          "required": false
+        }
+      ]
+    },
+    "basic_auth": {
+      "name": "basic_auth",
+      "description": "",
+      "attributes": [
+        {
+          "name": "password",
+          "type": "secret",
+          "capsules": [],
+          "description": "Basic auth password.",
+          "required": false
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "capsules": [],
+          "description": "Basic auth username.",
+          "required": false
+        }
+      ]
+    },
+    "tls_config": {
+      "name": "tls_config",
+      "description": "",
+      "attributes": [
+        {
+          "name": "ca_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "CA PEM-encoded text to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "cert_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "insecure_skip_verify",
+          "type": "bool",
+          "capsules": [],
+          "description": "Disables validation of the server certificate.",
+          "required": false
+        },
+        {
+          "name": "key_pem",
+          "type": "secret",
+          "capsules": [],
+          "description": "Key PEM-encoded text for client authentication.",
+          "required": false
+        }
+      ]
+    },
+    "parallelism": {
+      "name": "parallelism",
+      "description": "Parallelism determines when to scale up or down the number of desired connections.",
+      "attributes": [
+        {
+          "name": "allowed_network_error_fraction",
+          "type": "float",
+          "capsules": [],
+          "description": "The allowed error rate before scaling down. For example 0.50 allows 50% error rate.",
+          "default": "0.50",
+          "required": false
+        },
+        {
+          "name": "desired_check_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "The length of time between checking for desired connections.",
+          "default": "5s",
+          "required": false
+        },
+        {
+          "name": "desired_connections_lookback",
+          "type": "duration",
+          "capsules": [],
+          "description": "The length of time that previous desired connections are kept for determining desired connections.",
+          "default": "5m",
+          "required": false
+        },
+        {
+          "name": "drift_scale_down",
+          "type": "duration",
+          "capsules": [],
+          "description": "The minimum amount of time between the timestamps of incoming signals and outgoing signals before decreasing desired connections.",
+          "default": "30s",
+          "required": false
+        },
+        {
+          "name": "drift_scale_up",
+          "type": "duration",
+          "capsules": [],
+          "description": "The maximum amount of time between the timestamps of incoming signals and outgoing signals before increasing desired connections.",
+          "default": "60s",
+          "required": false
+        },
+        {
+          "name": "max_connections",
+          "type": "uint",
+          "capsules": [],
+          "description": "The maximum number of desired connections.",
+          "default": "50",
+          "required": false
+        },
+        {
+          "name": "min_connections",
+          "type": "uint",
+          "capsules": [],
+          "description": "The minimum number of desired connections.",
+          "default": "2",
+          "required": false
+        },
+        {
+          "name": "network_flush_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "The length of time that network successes and failures are kept for determining desired connections.",
+          "default": "1m",
+          "required": false
+        }
+      ]
+    },
+    "persistence": {
+      "name": "persistence",
+      "description": "The persistence block describes how often and at what limits to write to disk.",
+      "attributes": [
+        {
+          "name": "batch_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "How often to batch signals to disk if max_signals_to_batch isn't reached.",
+          "default": "5s",
+          "required": false
+        },
+        {
+          "name": "max_signals_to_batch",
+          "type": "uint",
+          "capsules": [],
+          "description": "The maximum number of signals before they're batched to disk.",
+          "default": "10000",
+          "required": false
+        }
+      ]
+    },
+    "Retries": {
+      "name": "Retries",
+      "description": "prometheus.write.queue  retries sending data if the following errors or HTTP status codes are returned:",
+      "attributes": []
+    },
+    "Memory": {
+      "name": "Memory",
+      "description": "prometheus.write.queue is meant to be memory efficient.",
+      "attributes": []
+    }
+  },
+  "exports": [
+    {
+      "name": "receiver",
+      "type": "MetricsReceiver",
+      "capsules": [
+        "MetricsReceiver"
+      ],
+      "description": "A value that other components can use to send metrics to."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.write.queue/",
+  "wiring": {
+    "accepts": [],
+    "provides": [
+      "MetricsReceiver"
+    ]
+  }
+}

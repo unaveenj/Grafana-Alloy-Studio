@@ -1,0 +1,392 @@
+{
+  "name": "otelcol.receiver.solace",
+  "stage": "general-availability",
+  "summary": "otelcol.receiver.solace accepts traces from a Solace PubSub+ Event Broker and forwards it to other otelcol.* components.",
+  "usage": "otelcol.receiver.solace \"<LABEL>\" {\n  queue = \"<QUEUE>\"\n  auth {\n    // sasl_plain or sasl_xauth2 or sasl_external block\n  }\n  output {\n    traces  = [...]\n  }\n}",
+  "attributes": [
+    {
+      "name": "queue",
+      "type": "string",
+      "capsules": [],
+      "description": "Name of the Solace telemetry queue to get span trace messages from.",
+      "required": true
+    },
+    {
+      "name": "broker",
+      "type": "string",
+      "capsules": [],
+      "description": "Name of the Solace broker using AMQP over TLS.",
+      "default": "localhost:5671",
+      "required": false
+    },
+    {
+      "name": "max_unacknowledged",
+      "type": "int",
+      "capsules": [],
+      "description": "Maximum number of unacknowledged messages the Solace broker can transmit.",
+      "default": "10",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "output"
+      ],
+      "description": "Configures where to send received telemetry data.",
+      "required": true
+    },
+    {
+      "path": [
+        "authentication"
+      ],
+      "description": "Configures authentication for connecting to the Solace broker.",
+      "required": true
+    },
+    {
+      "path": [
+        "authentication",
+        "sasl_external"
+      ],
+      "description": "Authenticates against the Solace broker with SASL External.",
+      "required": false
+    },
+    {
+      "path": [
+        "authentication",
+        "sasl_plain"
+      ],
+      "description": "Authenticates against the Solace broker with SASL PLAIN.",
+      "required": false
+    },
+    {
+      "path": [
+        "authentication",
+        "sasl_xauth2"
+      ],
+      "description": "Authenticates against the Solace broker with SASL XOauth2.",
+      "required": false
+    },
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics which this component generates to monitor its state.",
+      "required": false
+    },
+    {
+      "path": [
+        "flow"
+      ],
+      "description": "Configures the behaviour to use when temporary errors are encountered from the next component.",
+      "required": false
+    },
+    {
+      "path": [
+        "flow",
+        "delayed_retry"
+      ],
+      "description": "Sets the flow control strategy to delayed retry which will wait before trying to push the message to the next component again.",
+      "required": false
+    },
+    {
+      "path": [
+        "tls"
+      ],
+      "description": "Configures TLS for connecting to the Solace broker.",
+      "required": false
+    },
+    {
+      "path": [
+        "tls",
+        "tpm"
+      ],
+      "description": "Configures TPM settings for the TLS key_file.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "output": {
+      "name": "output",
+      "description": "The output block configures a set of components to forward resulting telemetry data to.",
+      "attributes": [
+        {
+          "name": "logs",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send logs to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "metrics",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send metrics to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "traces",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send traces to.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "authentication": {
+      "name": "authentication",
+      "description": "The authentication block configures how to authenticate for connecting to the Solace broker.",
+      "attributes": []
+    },
+    "sasl_external": {
+      "name": "sasl_external",
+      "description": "The sasl_external block configures how to authenticate to the Solace broker with SASL External.",
+      "attributes": []
+    },
+    "sasl_plain": {
+      "name": "sasl_plain",
+      "description": "The sasl_plain block configures how to authenticate to the Solace broker with SASL PLAIN.",
+      "attributes": [
+        {
+          "name": "password",
+          "type": "string",
+          "capsules": [],
+          "description": "The password to use.",
+          "required": true
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "capsules": [],
+          "description": "The username to use.",
+          "required": true
+        }
+      ]
+    },
+    "sasl_xauth2": {
+      "name": "sasl_xauth2",
+      "description": "The sasl_xauth2 block configures how to authenticate to the Solace broker with SASL XOauth2.",
+      "attributes": [
+        {
+          "name": "bearer",
+          "type": "string",
+          "capsules": [],
+          "description": "The bearer in plain text.",
+          "required": true
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "capsules": [],
+          "description": "The username to use.",
+          "required": true
+        }
+      ]
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "flow": {
+      "name": "flow",
+      "description": "The flow block configures the behaviour to use when temporary errors are encountered from the next component.",
+      "attributes": []
+    },
+    "delayed_retry": {
+      "name": "delayed_retry",
+      "description": "The delayed_retry block sets the flow control strategy to delayed retry which will wait before trying to push the message to the next component again.",
+      "attributes": [
+        {
+          "name": "delay",
+          "type": "string",
+          "capsules": [],
+          "description": "The time to wait before retrying.",
+          "default": "10ms",
+          "required": false
+        }
+      ]
+    },
+    "tls": {
+      "name": "tls",
+      "description": "The following arguments are supported:",
+      "attributes": [
+        {
+          "name": "ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the CA file.",
+          "required": false
+        },
+        {
+          "name": "ca_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "CA PEM-encoded text to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "cert_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the TLS certificate.",
+          "required": false
+        },
+        {
+          "name": "cert_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "cipher_suites",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of TLS cipher suites that the TLS transport can use.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "curve_preferences",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Set of elliptic curves to use in a handshake.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "include_system_ca_certs_pool",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to load the system certificate authorities pool alongside the certificate authority.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "insecure_skip_verify",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Ignores insecure server TLS certificates.",
+          "required": false
+        },
+        {
+          "name": "insecure",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Disables TLS when connecting to the configured server.",
+          "required": false
+        },
+        {
+          "name": "key_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the TLS certificate key.",
+          "required": false
+        },
+        {
+          "name": "key_pem",
+          "type": "secret",
+          "capsules": [],
+          "description": "Key PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "max_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Maximum acceptable TLS version for connections.",
+          "default": "TLS 1.3",
+          "required": false
+        },
+        {
+          "name": "min_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Minimum acceptable TLS version for connections.",
+          "default": "TLS 1.2",
+          "required": false
+        },
+        {
+          "name": "reload_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "The duration after which the certificate is reloaded.",
+          "default": "0s",
+          "required": false
+        },
+        {
+          "name": "server_name",
+          "type": "string",
+          "capsules": [],
+          "description": "Verifies the hostname of server certificates when set.",
+          "required": false
+        }
+      ]
+    },
+    "tpm": {
+      "name": "tpm",
+      "description": "The tpm block configures retrieving the TLS key_file from a trusted device.",
+      "attributes": [
+        {
+          "name": "auth",
+          "type": "string",
+          "capsules": [],
+          "description": "The authorization value used to authenticate the TPM device.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "enabled",
+          "type": "bool",
+          "capsules": [],
+          "description": "Load the tls.key_file from TPM.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "owner_auth",
+          "type": "string",
+          "capsules": [],
+          "description": "The owner authorization value used to authenticate the TPM device.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the TPM device or Unix domain socket.",
+          "default": "",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.receiver.solace/",
+  "wiring": {
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  }
+}

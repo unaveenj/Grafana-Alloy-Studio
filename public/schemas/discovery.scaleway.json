@@ -1,0 +1,234 @@
+{
+  "name": "discovery.scaleway",
+  "stage": "general-availability",
+  "summary": "discovery.scaleway discovers targets from Scaleway instances and bare metal services.",
+  "usage": "discovery.scaleway \"<LABEL>\" {\n    project_id = \"<SCALEWAY_PROJECT_ID>\"\n    role       = \"<SCALEWAY_PROJECT_ROLE>\"\n    access_key = \"<SCALEWAY_ACCESS_KEY>\"\n    secret_key = \"<SCALEWAY_SECRET_KEY>\"\n}",
+  "attributes": [
+    {
+      "name": "access_key",
+      "type": "string",
+      "capsules": [],
+      "description": "Access key for the Scaleway API.",
+      "required": true
+    },
+    {
+      "name": "project_id",
+      "type": "string",
+      "capsules": [],
+      "description": "Scaleway project ID of targets.",
+      "required": true
+    },
+    {
+      "name": "role",
+      "type": "string",
+      "capsules": [],
+      "description": "Role of targets to retrieve.",
+      "required": true
+    },
+    {
+      "name": "secret_key_file",
+      "type": "string",
+      "capsules": [],
+      "description": "Path to file containing secret key for the Scaleway API.",
+      "required": false
+    },
+    {
+      "name": "secret_key",
+      "type": "secret",
+      "capsules": [],
+      "description": "Secret key for the Scaleway API.",
+      "required": false
+    },
+    {
+      "name": "api_url",
+      "type": "string",
+      "capsules": [],
+      "description": "Scaleway API URL.",
+      "default": "https://api.scaleway.com",
+      "required": false
+    },
+    {
+      "name": "enable_http2",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether HTTP2 is supported for requests.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "follow_redirects",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether redirects returned by the server should be followed.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "http_headers",
+      "type": "map(list(secret))",
+      "capsules": [],
+      "description": "Custom HTTP headers to be sent along with each request. The map key is the header name.",
+      "required": false
+    },
+    {
+      "name": "name_filter",
+      "type": "string",
+      "capsules": [],
+      "description": "Name filter to apply against the listing request.",
+      "required": false
+    },
+    {
+      "name": "no_proxy",
+      "type": "string",
+      "capsules": [],
+      "description": "Comma-separated list of IP addresses, CIDR notations, and domain names to exclude from proxying.",
+      "required": false
+    },
+    {
+      "name": "port",
+      "type": "number",
+      "capsules": [],
+      "description": "Default port on servers to associate with generated targets.",
+      "default": "80",
+      "required": false
+    },
+    {
+      "name": "proxy_connect_header",
+      "type": "map(list(secret))",
+      "capsules": [],
+      "description": "Specifies headers to send to proxies during CONNECT requests.",
+      "required": false
+    },
+    {
+      "name": "proxy_from_environment",
+      "type": "bool",
+      "capsules": [],
+      "description": "Use the proxy URL indicated by environment variables.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "proxy_url",
+      "type": "string",
+      "capsules": [],
+      "description": "HTTP proxy to send requests through.",
+      "required": false
+    },
+    {
+      "name": "refresh_interval",
+      "type": "duration",
+      "capsules": [],
+      "description": "Frequency to rediscover targets.",
+      "default": "60s",
+      "required": false
+    },
+    {
+      "name": "tags_filter",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "List of tags to search for.",
+      "required": false
+    },
+    {
+      "name": "zone",
+      "type": "string",
+      "capsules": [],
+      "description": "Availability zone of targets.",
+      "default": "fr-par-1",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "tls_config"
+      ],
+      "description": "Configure TLS settings for connecting to the endpoint.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "tls_config": {
+      "name": "tls_config",
+      "description": "The tls_config block configures TLS settings for connecting to the endpoint.",
+      "attributes": [
+        {
+          "name": "ca_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "CA PEM-encoded text to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "CA certificate to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "cert_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "cert_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "insecure_skip_verify",
+          "type": "bool",
+          "capsules": [],
+          "description": "Disables validation of the server certificate.",
+          "required": false
+        },
+        {
+          "name": "key_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Key file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "key_pem",
+          "type": "secret",
+          "capsules": [],
+          "description": "Key PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "min_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Minimum acceptable TLS version.",
+          "required": false
+        },
+        {
+          "name": "server_name",
+          "type": "string",
+          "capsules": [],
+          "description": "ServerName extension to indicate the name of the server.",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The set of targets discovered from the Consul catalog API."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/discovery/discovery.scaleway/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "name": "loki.source.awsfirehose",
+  "stage": "general-availability",
+  "summary": "loki.source.awsfirehose receives log entries over HTTP from Amazon Data Firehose and forwards them to other loki.* components.",
+  "usage": "loki.source.awsfirehose \"<LABEL>\" {\n    http {\n        listen_address = \"<LISTEN_ADDRESS>\"\n        listen_port = \"<PORT>\"\n    }\n    forward_to = RECEIVER_LIST\n}",
+  "attributes": [
+    {
+      "name": "forward_to",
+      "type": "list(LogsReceiver)",
+      "capsules": [
+        "LogsReceiver"
+      ],
+      "description": "List of receivers to send log entries to.",
+      "required": true
+    },
+    {
+      "name": "access_key",
+      "type": "secret",
+      "capsules": [],
+      "description": "If set, require Data Firehose to provide a matching key.",
+      "default": "",
+      "required": false
+    },
+    {
+      "name": "relabel_rules",
+      "type": "RelabelRules",
+      "capsules": [],
+      "description": "Relabeling rules to apply on log entries.",
+      "default": "{}",
+      "required": false
+    },
+    {
+      "name": "use_incoming_timestamp",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to use the timestamp received from the request.",
+      "default": "false",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {
+    "http": {
+      "name": "http",
+      "description": "The http block configures the HTTP server.",
+      "attributes": [
+        {
+          "name": "conn_limit",
+          "type": "int",
+          "capsules": [],
+          "description": "Maximum number of simultaneous HTTP connections. Defaults to no limit.",
+          "default": "0",
+          "required": false
+        },
+        {
+          "name": "listen_address",
+          "type": "string",
+          "capsules": [],
+          "description": "Network address on which the server listens for new connections. Defaults to accepting all incoming connections.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "listen_port",
+          "type": "int",
+          "capsules": [],
+          "description": "Port number on which the server listens for new connections.",
+          "default": "8080",
+          "required": false
+        },
+        {
+          "name": "server_idle_timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "Idle timeout for HTTP server.",
+          "default": "120s",
+          "required": false
+        },
+        {
+          "name": "server_read_timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "Read timeout for HTTP server.",
+          "default": "30s",
+          "required": false
+        },
+        {
+          "name": "server_write_timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "Write timeout for HTTP server.",
+          "default": "30s",
+          "required": false
+        }
+      ]
+    },
+    "tls": {
+      "name": "tls",
+      "description": "The tls block configures TLS for the HTTP and gRPC servers.",
+      "attributes": [
+        {
+          "name": "cert_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "PEM data of the server TLS certificate.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "cert_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the server TLS certificate on disk.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "client_auth_type",
+          "type": "string",
+          "capsules": [],
+          "description": "Client authentication to use.",
+          "default": "NoClientCert",
+          "required": false
+        },
+        {
+          "name": "client_ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the client CA file on disk to validate requests against.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "client_ca_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "PEM data of the client CA to validate requests against.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "key_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the server TLS key on disk.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "key_pem",
+          "type": "secret",
+          "capsules": [],
+          "description": "PEM data of the server TLS key.",
+          "default": "",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/loki/loki.source.awsfirehose/",
+  "wiring": {
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  }
+}

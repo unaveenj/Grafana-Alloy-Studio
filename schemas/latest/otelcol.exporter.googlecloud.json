@@ -1,0 +1,554 @@
+{
+  "name": "otelcol.exporter.googlecloud",
+  "stage": "general-availability",
+  "summary": "> Community: This component is developed, maintained, and supported by the Alloy user community. > Grafana doesn't offer commercial support for this component. > To enable and use community components, you must set the --feature.community-components.enabled flag to true. > > Refer to Community components for more information.",
+  "usage": "otelcol.exporter.googlecloud \"<LABEL>\" {\n}",
+  "attributes": [
+    {
+      "name": "project",
+      "type": "string",
+      "capsules": [],
+      "description": "GCP project identifier.",
+      "default": "Fetch from credentials",
+      "required": false
+    },
+    {
+      "name": "destination_project_quota",
+      "type": "bool",
+      "capsules": [],
+      "description": "Counts quota for traces and metrics against the project to which the data is sent as opposed to the project associated with the Collector's service account. For example, when setting project_id or using multi-project export.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "user_agent",
+      "type": "string",
+      "capsules": [],
+      "description": "Override the user agent string sent on requests to Cloud Monitoring (currently only applies to metrics). Specify {{version}} to include the application version number.",
+      "default": "opentelemetry-collector-contrib {{version}}",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    },
+    {
+      "path": [
+        "impersonate"
+      ],
+      "description": "Configuration for service account impersonation",
+      "required": false
+    },
+    {
+      "path": [
+        "log"
+      ],
+      "description": "Configuration for sending logs to Cloud Logging.",
+      "required": false
+    },
+    {
+      "path": [
+        "metric"
+      ],
+      "description": "Configuration for sending metrics to Cloud Monitoring.",
+      "required": false
+    },
+    {
+      "path": [
+        "metric",
+        "experimental_wal"
+      ],
+      "description": "Configuration for write ahead log for time series requests.",
+      "required": false
+    },
+    {
+      "path": [
+        "sending_queue"
+      ],
+      "description": "Configures batching of data before sending.",
+      "required": false
+    },
+    {
+      "path": [
+        "sending_queue",
+        "batch"
+      ],
+      "description": "Configures batching requests based on a timeout and a minimum number of items.",
+      "required": false
+    },
+    {
+      "path": [
+        "trace"
+      ],
+      "description": "Configuration for sending traces to Cloud Trace.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "Authenticating": {
+      "name": "Authenticating",
+      "description": "Refer to the original Google Cloud Exporter document.",
+      "attributes": []
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "impersonate": {
+      "name": "impersonate",
+      "description": "The following arguments are supported:",
+      "attributes": [
+        {
+          "name": "target_principal",
+          "type": "string",
+          "capsules": [],
+          "description": "TargetPrincipal is the email address of the service account to impersonate.",
+          "required": true
+        },
+        {
+          "name": "delegates",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Delegates are the service account email addresses in a delegation chain. Each service account must be granted roles/iam.serviceAccountTokenCreator on the next service account in the chain.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "subject",
+          "type": "string",
+          "capsules": [],
+          "description": "Subject is the sub field of a JWT. This field should only be set if you need to impersonate as a user. This feature is useful when using domain wide delegation.",
+          "default": "",
+          "required": false
+        }
+      ]
+    },
+    "log": {
+      "name": "log",
+      "description": "The following arguments are supported:",
+      "attributes": [
+        {
+          "name": "compression",
+          "type": "string",
+          "capsules": [],
+          "description": "Compression format for Log gRPC requests. Supported values: [gzip].",
+          "default": "\" (no compression)",
+          "required": false
+        },
+        {
+          "name": "default_log_name",
+          "type": "string",
+          "capsules": [],
+          "description": "Defines a default name for log entries. If left unset, and a log entry doesn't have the gcp.log_name attribute set, the exporter returns an error processing that entry.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "endpoint",
+          "type": "string",
+          "capsules": [],
+          "description": "Endpoint where log data is sent.",
+          "default": "logging.googleapis.com:443",
+          "required": false
+        },
+        {
+          "name": "error_reporting_type",
+          "type": "bool",
+          "capsules": [],
+          "description": "Enables automatically parsing error logs to a JSON payload containing the type value for GCP Error Reporting.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "grpc_pool_size",
+          "type": "number",
+          "capsules": [],
+          "description": "Sets the size of the connection pool in the GCP client.",
+          "default": "1",
+          "required": false
+        },
+        {
+          "name": "resource_filters",
+          "type": "list(object)",
+          "capsules": [],
+          "description": "If provided, resource attributes matching any filter is included in log labels. Can be defined by prefix, regex, or prefix AND regex. Each object must contain one of prefix or regex or both.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "resource_filters > prefix",
+          "type": "string",
+          "capsules": [],
+          "description": "Match resource keys by prefix.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "resource_filters > regex",
+          "type": "string",
+          "capsules": [],
+          "description": "Match resource keys by regular expression.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "service_resource_labels",
+          "type": "bool",
+          "capsules": [],
+          "description": "If true, the exporter copies the OTel service.name, service.namespace, and service.instance.id resource attributes into the GCM timeseries metric labels.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "use_insecure",
+          "type": "bool",
+          "capsules": [],
+          "description": "If true, disables gRPC client transport security. Only has effect if Endpoint isn't \"\".",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "metric": {
+      "name": "metric",
+      "description": "The following arguments are supported:",
+      "attributes": [
+        {
+          "name": "compression",
+          "type": "string",
+          "capsules": [],
+          "description": "Compression format for Metrics gRPC requests. Supported values: [gzip].",
+          "default": "\" (no compression)",
+          "required": false
+        },
+        {
+          "name": "create_metric_descriptor_buffer_size",
+          "type": "number",
+          "capsules": [],
+          "description": "Buffer size for the  channel which asynchronously calls CreateMetricDescriptor.",
+          "default": "10",
+          "required": false
+        },
+        {
+          "name": "create_service_timeseries",
+          "type": "bool",
+          "capsules": [],
+          "description": "If true, this sends all timeseries using CreateServiceTimeSeries. Implicitly, this sets skip_create_descriptor to true.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "cumulative_normalization",
+          "type": "bool",
+          "capsules": [],
+          "description": "If true, normalizes cumulative metrics without start times or with explicit reset points by subtracting subsequent points from the initial point. Since it caches starting points, it may result in increased memory usage.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "endpoint",
+          "type": "string",
+          "capsules": [],
+          "description": "Endpoint where metric data is sent to.",
+          "default": "monitoring.googleapis.com:443",
+          "required": false
+        },
+        {
+          "name": "grpc_pool_size",
+          "type": "number",
+          "capsules": [],
+          "description": "Sets the size of the connection pool in the GCP client.",
+          "default": "1",
+          "required": false
+        },
+        {
+          "name": "instrumentation_library_labels",
+          "type": "bool",
+          "capsules": [],
+          "description": "If true, set the instrumentation_source and instrumentation_version labels.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "known_domains",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "If a metric belongs to one of these domains it doesn't get a prefix.",
+          "default": "[\"googleapis.com\", \"kubernetes.io\", \"istio.io\", \"knative.dev\"]",
+          "required": false
+        },
+        {
+          "name": "prefix",
+          "type": "string",
+          "capsules": [],
+          "description": "The prefix to add to metrics.",
+          "default": "workload.googleapis.com",
+          "required": false
+        },
+        {
+          "name": "resource_filters.prefix",
+          "type": "string",
+          "capsules": [],
+          "description": "Match resource keys by prefix.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "resource_filters.regex",
+          "type": "string",
+          "capsules": [],
+          "description": "Match resource keys by regular expression.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "resource_filters",
+          "type": "list(object)",
+          "capsules": [],
+          "description": "If provided, resource attributes matching any filter is included in metric labels. Can be defined by prefix, regex, or prefix AND regex. Each object must contain one of prefix or regex or both.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "service_resource_labels",
+          "type": "bool",
+          "capsules": [],
+          "description": "If true, the exporter copies the OTel service.name, service.namespace, and service.instance.id resource attributes into the GCM timeseries metric labels.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "skip_create_descriptor",
+          "type": "bool",
+          "capsules": [],
+          "description": "If set to true, don't send metric descriptors to GCM.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "sum_of_squared_deviation",
+          "type": "bool",
+          "capsules": [],
+          "description": "If true, enables calculation of an estimated sum of squared deviation. It's an estimate, and isn't exact.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "use_insecure",
+          "type": "bool",
+          "capsules": [],
+          "description": "If true, disables gRPC client transport security. Only has effect if Endpoint isn't \"\".",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "experimental_wal": {
+      "name": "experimental_wal",
+      "description": "The following arguments are supported:",
+      "attributes": [
+        {
+          "name": "directory",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to local directory for the WAL file.",
+          "default": "./",
+          "required": true
+        },
+        {
+          "name": "max_backoff",
+          "type": "string",
+          "capsules": [],
+          "description": "Max duration to retry requests on network errors (UNAVAILABLE or DEADLINE_EXCEEDED).",
+          "default": "1h",
+          "required": false
+        }
+      ]
+    },
+    "sending_queue": {
+      "name": "sending_queue",
+      "description": "The sending_queue block configures queueing and batching for the exporter.",
+      "attributes": [
+        {
+          "name": "block_on_overflow",
+          "type": "boolean",
+          "capsules": [],
+          "description": "The behavior when the component's TotalSize limit is reached.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Enables a buffer before sending data to the client.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "num_consumers",
+          "type": "number",
+          "capsules": [],
+          "description": "Number of readers to send batches written to the queue in parallel.",
+          "default": "10",
+          "required": false
+        },
+        {
+          "name": "queue_size",
+          "type": "number",
+          "capsules": [],
+          "description": "Maximum number of unwritten batches allowed in the queue at the same time.",
+          "default": "1000",
+          "required": false
+        },
+        {
+          "name": "sizer",
+          "type": "string",
+          "capsules": [],
+          "description": "How the queue and batching is measured.",
+          "default": "requests",
+          "required": false
+        },
+        {
+          "name": "wait_for_result",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Determines if incoming requests are blocked until the request is processed or not.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "storage",
+          "type": "capsule(otelcol.Handler)",
+          "capsules": [],
+          "description": "Handler from an otelcol.storage component to use to enable a persistent queue mechanism.",
+          "required": false
+        }
+      ]
+    },
+    "batch": {
+      "name": "batch",
+      "description": "The batch block configures batching requests based on a timeout and a minimum number of items.",
+      "attributes": [
+        {
+          "name": "flush_timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "Time after which a batch will be sent regardless of its size. Must be a non-zero value.",
+          "default": "200ms",
+          "required": false
+        },
+        {
+          "name": "min_size",
+          "type": "number",
+          "capsules": [],
+          "description": "The minimum size of a batch.",
+          "default": "2000",
+          "required": false
+        },
+        {
+          "name": "max_size",
+          "type": "number",
+          "capsules": [],
+          "description": "The maximum size of a batch, enables batch splitting.",
+          "default": "3000",
+          "required": false
+        },
+        {
+          "name": "sizer",
+          "type": "string",
+          "capsules": [],
+          "description": "How the queue and batching is measured. Overrides the sizer set at the sending_queue level for batching.",
+          "default": "items",
+          "required": false
+        }
+      ]
+    },
+    "trace": {
+      "name": "trace",
+      "description": "",
+      "attributes": [
+        {
+          "name": "attribute_mappings",
+          "type": "list(object)",
+          "capsules": [],
+          "description": "Determines how to map from OpenTelemetry attribute keys to Google Cloud Trace keys. By default, it changes HTTP and service keys so that they appear more prominently in the UI.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "attribute_mappings > key",
+          "type": "string",
+          "capsules": [],
+          "description": "The OpenTelemetry attribute key.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "attribute_mappings > replacement",
+          "type": "string",
+          "capsules": [],
+          "description": "The attribute sent to Google Cloud Trace.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "endpoint",
+          "type": "string",
+          "capsules": [],
+          "description": "Endpoint where trace data is sent.",
+          "default": "cloudtrace.googleapis.com:443",
+          "required": false
+        },
+        {
+          "name": "grpc_pool_size",
+          "type": "int",
+          "capsules": [],
+          "description": "Sets the size of the connection pool in the GCP client. Defaults to a single connection.",
+          "default": "1",
+          "required": false
+        },
+        {
+          "name": "use_insecure",
+          "type": "bool",
+          "capsules": [],
+          "description": "If true, disables gRPC client transport security. Only has effect if Endpoint isn't \"\".",
+          "default": "false",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "input",
+      "type": "otelcol.Consumer",
+      "capsules": [
+        "otelcol.Consumer"
+      ],
+      "description": "A value other components can use to send telemetry data to."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.exporter.googlecloud/",
+  "wiring": {
+    "accepts": [],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  }
+}

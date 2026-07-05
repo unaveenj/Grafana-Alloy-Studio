@@ -1,0 +1,403 @@
+{
+  "name": "otelcol.processor.span",
+  "stage": "general-availability",
+  "summary": "otelcol.processor.span accepts traces telemetry data from other otelcol components and modifies the names and attributes of the spans. It also supports the ability to filter input data to determine if it should be included or excluded from this processor.",
+  "usage": "otelcol.processor.span \"<LABEL>\" {\n  output {\n    traces  = [...]\n  }\n}",
+  "attributes": [],
+  "blockHierarchy": [
+    {
+      "path": [
+        "output"
+      ],
+      "description": "Configures where to send received telemetry data.",
+      "required": true
+    },
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    },
+    {
+      "path": [
+        "exclude"
+      ],
+      "description": "Filter for data excluded from this processor's actions",
+      "required": false
+    },
+    {
+      "path": [
+        "exclude",
+        "attribute"
+      ],
+      "description": "A list of attributes to match against.",
+      "required": false
+    },
+    {
+      "path": [
+        "exclude",
+        "library"
+      ],
+      "description": "A list of items to match the implementation library against.",
+      "required": false
+    },
+    {
+      "path": [
+        "exclude",
+        "regexp"
+      ],
+      "description": "Regex cache settings.",
+      "required": false
+    },
+    {
+      "path": [
+        "exclude",
+        "resource"
+      ],
+      "description": "A list of items to match the resources against.",
+      "required": false
+    },
+    {
+      "path": [
+        "include"
+      ],
+      "description": "Filter for data included in this processor's actions.",
+      "required": false
+    },
+    {
+      "path": [
+        "include",
+        "attribute"
+      ],
+      "description": "A list of attributes to match against.",
+      "required": false
+    },
+    {
+      "path": [
+        "include",
+        "library"
+      ],
+      "description": "A list of items to match the implementation library against.",
+      "required": false
+    },
+    {
+      "path": [
+        "include",
+        "regexp"
+      ],
+      "description": "Regex cache settings.",
+      "required": false
+    },
+    {
+      "path": [
+        "include",
+        "resource"
+      ],
+      "description": "A list of items to match the resources against.",
+      "required": false
+    },
+    {
+      "path": [
+        "name"
+      ],
+      "description": "Configures how to rename a span and add attributes.",
+      "required": false
+    },
+    {
+      "path": [
+        "name",
+        "to-attributes"
+      ],
+      "description": "Configuration to create attributes from a span name.",
+      "required": false
+    },
+    {
+      "path": [
+        "status"
+      ],
+      "description": "Specifies a status which should be set for this span.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "output": {
+      "name": "output",
+      "description": "The output block configures a set of components to forward resulting telemetry data to.",
+      "attributes": [
+        {
+          "name": "traces",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send traces to.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "exclude": {
+      "name": "exclude",
+      "description": "The exclude block provides an option to exclude data from being fed into the name and status blocks based on the properties of a span.",
+      "attributes": [
+        {
+          "name": "match_type",
+          "type": "string",
+          "capsules": [],
+          "description": "Controls how items to match against are interpreted.",
+          "required": true
+        },
+        {
+          "name": "services",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of items to match the service name against.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "span_kinds",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of items to match the span kind against.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "span_names",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of items to match the span name against.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "attribute": {
+      "name": "attribute",
+      "description": "This block specifies an attribute to match against:",
+      "attributes": [
+        {
+          "name": "key",
+          "type": "string",
+          "capsules": [],
+          "description": "The attribute key.",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "any",
+          "capsules": [],
+          "description": "The attribute value to match against.",
+          "required": false
+        }
+      ]
+    },
+    "library": {
+      "name": "library",
+      "description": "This block specifies properties to match the implementation library against:",
+      "attributes": [
+        {
+          "name": "name",
+          "type": "string",
+          "capsules": [],
+          "description": "The attribute key.",
+          "required": true
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "capsules": [],
+          "description": "The version to match against.",
+          "default": "null",
+          "required": false
+        }
+      ]
+    },
+    "regexp": {
+      "name": "regexp",
+      "description": "This block is an optional configuration for the match_type of \"regexp\".",
+      "attributes": [
+        {
+          "name": "cache_enabled",
+          "type": "bool",
+          "capsules": [],
+          "description": "Determines whether match results are LRU cached.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "cache_max_num_entries",
+          "type": "int",
+          "capsules": [],
+          "description": "The max number of entries of the LRU cache that stores match results.",
+          "default": "0",
+          "required": false
+        }
+      ]
+    },
+    "resource": {
+      "name": "resource",
+      "description": "This block specifies items to match the resources against:",
+      "attributes": [
+        {
+          "name": "key",
+          "type": "string",
+          "capsules": [],
+          "description": "The resource key.",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "any",
+          "capsules": [],
+          "description": "The resource value to match against.",
+          "required": false
+        }
+      ]
+    },
+    "include": {
+      "name": "include",
+      "description": "The include block provides an option to include data being fed into the name and status blocks based on the properties of a span.",
+      "attributes": [
+        {
+          "name": "match_type",
+          "type": "string",
+          "capsules": [],
+          "description": "Controls how items to match against are interpreted.",
+          "required": true
+        },
+        {
+          "name": "services",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of items to match the service name against.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "span_kinds",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of items to match the span kind against.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "span_names",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of items to match the span name against.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "name": {
+      "name": "name",
+      "description": "The name block configures how to rename a span and add attributes.",
+      "attributes": [
+        {
+          "name": "from_attributes",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Attribute keys to pull values from, to generate a new span name.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "separator",
+          "type": "string",
+          "capsules": [],
+          "description": "Separates attributes values in the new span name.",
+          "default": "",
+          "required": false
+        }
+      ]
+    },
+    "to_attributes": {
+      "name": "to_attributes",
+      "description": "The to_attributes block configures how to create attributes from a span name.",
+      "attributes": [
+        {
+          "name": "rules",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of regular expression rules to extract attribute values from span name.",
+          "required": true
+        },
+        {
+          "name": "break_after_match",
+          "type": "bool",
+          "capsules": [],
+          "description": "Configures if processing of rules should stop after the first match.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "keep_original_name",
+          "type": "bool",
+          "capsules": [],
+          "description": "Configures if the original span name should be kept after processing the rules.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "status": {
+      "name": "status",
+      "description": "The status block specifies a status which should be set for this span.",
+      "attributes": [
+        {
+          "name": "code",
+          "type": "string",
+          "capsules": [],
+          "description": "A status code.",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "capsules": [],
+          "description": "An optional field documenting Error status codes.",
+          "default": "",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "input",
+      "type": "otelcol.Consumer",
+      "capsules": [
+        "otelcol.Consumer"
+      ],
+      "description": "A value that other components can use to send telemetry data to."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.processor.span/",
+  "wiring": {
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  }
+}

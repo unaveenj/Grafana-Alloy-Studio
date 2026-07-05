@@ -1,0 +1,788 @@
+{
+  "name": "prometheus.remote_write",
+  "stage": "general-availability",
+  "summary": "prometheus.remote_write collects metrics sent from other components into a Write-Ahead Log (WAL) and forwards them over the network to a series of user-supplied endpoints. Metrics are sent over the network using the Prometheus Remote Write protocol.",
+  "usage": "prometheus.remote_write \"<LABEL>\" {\n  endpoint {\n    url = \"<REMOTE_WRITE_URL>\"\n\n    ...\n  }\n\n  ...\n}",
+  "attributes": [
+    {
+      "name": "external_labels",
+      "type": "map(string)",
+      "capsules": [],
+      "description": "Labels to add to metrics sent over the network.",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "endpoint"
+      ],
+      "description": "Location to send metrics to.",
+      "required": false
+    },
+    {
+      "path": [
+        "endpoint",
+        "authorization"
+      ],
+      "description": "Configure generic authorization to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "endpoint",
+        "azuread"
+      ],
+      "description": "Configure AzureAD for authenticating to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "endpoint",
+        "azuread",
+        "managed_identity"
+      ],
+      "description": "Configure Azure user-assigned managed identity.",
+      "required": true
+    },
+    {
+      "path": [
+        "endpoint",
+        "azuread",
+        "oauth"
+      ],
+      "description": "Configure Azure OAuth.",
+      "required": true
+    },
+    {
+      "path": [
+        "endpoint",
+        "azuread",
+        "sdk"
+      ],
+      "description": "Configure Azure SDK authentication.",
+      "required": true
+    },
+    {
+      "path": [
+        "endpoint",
+        "basic_auth"
+      ],
+      "description": "Configure basic_auth for authenticating to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "endpoint",
+        "metadata_config"
+      ],
+      "description": "Configuration for how metric metadata is sent.",
+      "required": false
+    },
+    {
+      "path": [
+        "endpoint",
+        "oauth2"
+      ],
+      "description": "Configure OAuth 2.0 for authenticating to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "endpoint",
+        "oauth2",
+        "tls_config"
+      ],
+      "description": "Configure TLS settings for connecting to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "endpoint",
+        "queue_config"
+      ],
+      "description": "Configuration for how metrics are batched before sending.",
+      "required": false
+    },
+    {
+      "path": [
+        "endpoint",
+        "sigv4"
+      ],
+      "description": "Configure AWS Signature Verification 4 for authenticating to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "endpoint",
+        "tls_config"
+      ],
+      "description": "Configure TLS settings for connecting to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "endpoint",
+        "write_relabel_config"
+      ],
+      "description": "Configuration for write_relabel_config.",
+      "required": false
+    },
+    {
+      "path": [
+        "wal"
+      ],
+      "description": "Configuration for the component's WAL.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "endpoint": {
+      "name": "endpoint",
+      "description": "The endpoint block describes a single location to send metrics to.",
+      "attributes": [
+        {
+          "name": "url",
+          "type": "string",
+          "capsules": [],
+          "description": "Full URL to send metrics to.",
+          "required": true
+        },
+        {
+          "name": "bearer_token_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing a bearer token to authenticate with.",
+          "required": false
+        },
+        {
+          "name": "bearer_token",
+          "type": "secret",
+          "capsules": [],
+          "description": "Bearer token to authenticate with.",
+          "required": false
+        },
+        {
+          "name": "enable_http2",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether HTTP2 is supported for requests.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "follow_redirects",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether redirects returned by the server should be followed.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "http_headers",
+          "type": "map(list(secret))",
+          "capsules": [],
+          "description": "Custom HTTP headers to be sent along with each request. The map key is the header name.",
+          "required": false
+        },
+        {
+          "name": "headers",
+          "type": "map(string)",
+          "capsules": [],
+          "description": "Extra headers to deliver with the request.",
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "capsules": [],
+          "description": "Optional name to identify the endpoint in metrics.",
+          "required": false
+        },
+        {
+          "name": "no_proxy",
+          "type": "string",
+          "capsules": [],
+          "description": "Comma-separated list of IP addresses, CIDR notations, and domain names to exclude from proxying.",
+          "required": false
+        },
+        {
+          "name": "protobuf_message",
+          "type": "string",
+          "capsules": [],
+          "description": "Protobuf message format to use for remote write. Must be prometheus.WriteRequest or experimental io.prometheus.write.v2.Request.",
+          "default": "prometheus.WriteRequest",
+          "required": false
+        },
+        {
+          "name": "proxy_connect_header",
+          "type": "map(list(secret))",
+          "capsules": [],
+          "description": "Specifies headers to send to proxies during CONNECT requests.",
+          "required": false
+        },
+        {
+          "name": "proxy_from_environment",
+          "type": "bool",
+          "capsules": [],
+          "description": "Use the proxy URL indicated by environment variables.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "proxy_url",
+          "type": "string",
+          "capsules": [],
+          "description": "HTTP proxy to send requests through.",
+          "required": false
+        },
+        {
+          "name": "remote_timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "Timeout for requests made to the URL.",
+          "default": "30s",
+          "required": false
+        },
+        {
+          "name": "send_exemplars",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether exemplars should be sent.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "send_native_histograms",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether native histograms should be sent.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "authorization": {
+      "name": "authorization",
+      "description": "credential and credentials_file are mutually exclusive, and only one can be provided inside an authorization block.",
+      "attributes": [
+        {
+          "name": "credentials_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing the secret value.",
+          "required": false
+        },
+        {
+          "name": "credentials",
+          "type": "secret",
+          "capsules": [],
+          "description": "Secret value.",
+          "required": false
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "capsules": [],
+          "description": "Authorization type, for example, \"Bearer\".",
+          "required": false
+        }
+      ]
+    },
+    "azuread": {
+      "name": "azuread",
+      "description": "The supported values for cloud are:",
+      "attributes": [
+        {
+          "name": "cloud",
+          "type": "string",
+          "capsules": [],
+          "description": "The Azure Cloud.",
+          "default": "AzurePublic",
+          "required": false
+        }
+      ]
+    },
+    "managed_identity": {
+      "name": "managed_identity",
+      "description": "client_id should be a valid UUID in one of the supported formats:",
+      "attributes": [
+        {
+          "name": "client_id",
+          "type": "string",
+          "capsules": [],
+          "description": "Client ID of the managed identity used to authenticate.",
+          "required": true
+        }
+      ]
+    },
+    "oauth": {
+      "name": "oauth",
+      "description": "",
+      "attributes": [
+        {
+          "name": "client_id",
+          "type": "string",
+          "capsules": [],
+          "description": "The client ID of the Azure Active Directory application that's being used to authenticate.",
+          "required": true
+        },
+        {
+          "name": "client_secret",
+          "type": "secret",
+          "capsules": [],
+          "description": "The client secret of the Azure Active Directory application that's being used to authenticate.",
+          "required": true
+        },
+        {
+          "name": "tenant_id",
+          "type": "string",
+          "capsules": [],
+          "description": "The tenant ID of the Azure Active Directory application that's being used to authenticate.",
+          "required": true
+        }
+      ]
+    },
+    "sdk": {
+      "name": "sdk",
+      "description": "This block configures Azure SDK authentication.",
+      "attributes": [
+        {
+          "name": "tenant_id",
+          "type": "string",
+          "capsules": [],
+          "description": "The tenant ID of the Azure Active Directory application that's being used to authenticate.",
+          "required": true
+        }
+      ]
+    },
+    "basic_auth": {
+      "name": "basic_auth",
+      "description": "password and password_file are mutually exclusive, and only one can be provided inside a basic_auth block.",
+      "attributes": [
+        {
+          "name": "password_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing the basic auth password.",
+          "required": false
+        },
+        {
+          "name": "password",
+          "type": "secret",
+          "capsules": [],
+          "description": "Basic auth password.",
+          "required": false
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "capsules": [],
+          "description": "Basic auth username.",
+          "required": false
+        }
+      ]
+    },
+    "metadata_config": {
+      "name": "metadata_config",
+      "description": "",
+      "attributes": [
+        {
+          "name": "max_samples_per_send",
+          "type": "number",
+          "capsules": [],
+          "description": "Maximum number of metadata samples to send to the endpoint at once.",
+          "default": "2000",
+          "required": false
+        },
+        {
+          "name": "send_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "How frequently metric metadata is sent to the endpoint.",
+          "default": "1m",
+          "required": false
+        },
+        {
+          "name": "send",
+          "type": "bool",
+          "capsules": [],
+          "description": "Controls whether metric metadata is sent to the endpoint.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "oauth2": {
+      "name": "oauth2",
+      "description": "client_secret and client_secret_file are mutually exclusive, and only one can be provided inside an oauth2 block.",
+      "attributes": [
+        {
+          "name": "client_id",
+          "type": "string",
+          "capsules": [],
+          "description": "OAuth2 client ID.",
+          "required": false
+        },
+        {
+          "name": "client_secret_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing the OAuth2 client secret.",
+          "required": false
+        },
+        {
+          "name": "client_secret",
+          "type": "secret",
+          "capsules": [],
+          "description": "OAuth2 client secret.",
+          "required": false
+        },
+        {
+          "name": "endpoint_params",
+          "type": "map(string)",
+          "capsules": [],
+          "description": "Optional parameters to append to the token URL.",
+          "required": false
+        },
+        {
+          "name": "no_proxy",
+          "type": "string",
+          "capsules": [],
+          "description": "Comma-separated list of IP addresses, CIDR notations, and domain names to exclude from proxying.",
+          "required": false
+        },
+        {
+          "name": "proxy_connect_header",
+          "type": "map(list(secret))",
+          "capsules": [],
+          "description": "Specifies headers to send to proxies during CONNECT requests.",
+          "required": false
+        },
+        {
+          "name": "proxy_from_environment",
+          "type": "bool",
+          "capsules": [],
+          "description": "Use the proxy URL indicated by environment variables.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "proxy_url",
+          "type": "string",
+          "capsules": [],
+          "description": "HTTP proxy to send requests through.",
+          "required": false
+        },
+        {
+          "name": "scopes",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of scopes to authenticate with.",
+          "required": false
+        },
+        {
+          "name": "token_url",
+          "type": "string",
+          "capsules": [],
+          "description": "URL to fetch the token from.",
+          "required": false
+        }
+      ]
+    },
+    "tls_config": {
+      "name": "tls_config",
+      "description": "The following pairs of arguments are mutually exclusive and can't both be set simultaneously:",
+      "attributes": [
+        {
+          "name": "ca_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "CA PEM-encoded text to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "CA certificate to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "cert_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "cert_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "insecure_skip_verify",
+          "type": "bool",
+          "capsules": [],
+          "description": "Disables validation of the server certificate.",
+          "required": false
+        },
+        {
+          "name": "key_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Key file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "key_pem",
+          "type": "secret",
+          "capsules": [],
+          "description": "Key PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "min_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Minimum acceptable TLS version.",
+          "required": false
+        },
+        {
+          "name": "server_name",
+          "type": "string",
+          "capsules": [],
+          "description": "ServerName extension to indicate the name of the server.",
+          "required": false
+        }
+      ]
+    },
+    "queue_config": {
+      "name": "queue_config",
+      "description": "Each queue then manages a number of concurrent _shards_ which is responsible for sending a fraction of data to their respective endpoints.",
+      "attributes": [
+        {
+          "name": "batch_send_deadline",
+          "type": "duration",
+          "capsules": [],
+          "description": "Maximum time samples wait in the buffer before sending.",
+          "default": "5s",
+          "required": false
+        },
+        {
+          "name": "capacity",
+          "type": "number",
+          "capsules": [],
+          "description": "Number of samples to buffer per shard.",
+          "default": "10000",
+          "required": false
+        },
+        {
+          "name": "max_backoff",
+          "type": "duration",
+          "capsules": [],
+          "description": "Maximum retry delay.",
+          "default": "5s",
+          "required": false
+        },
+        {
+          "name": "max_samples_per_send",
+          "type": "number",
+          "capsules": [],
+          "description": "Maximum number of samples per send.",
+          "default": "2000",
+          "required": false
+        },
+        {
+          "name": "max_shards",
+          "type": "number",
+          "capsules": [],
+          "description": "Maximum number of concurrent shards sending samples to the endpoint.",
+          "default": "50",
+          "required": false
+        },
+        {
+          "name": "min_backoff",
+          "type": "duration",
+          "capsules": [],
+          "description": "Initial retry delay. The backoff time gets doubled for each retry.",
+          "default": "30ms",
+          "required": false
+        },
+        {
+          "name": "min_shards",
+          "type": "number",
+          "capsules": [],
+          "description": "Minimum amount of concurrent shards sending samples to the endpoint.",
+          "default": "1",
+          "required": false
+        },
+        {
+          "name": "retry_on_http_429",
+          "type": "bool",
+          "capsules": [],
+          "description": "Retry when an HTTP 429 status code is received.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "sample_age_limit",
+          "type": "duration",
+          "capsules": [],
+          "description": "Maximum age of samples to send.",
+          "default": "0s",
+          "required": false
+        }
+      ]
+    },
+    "sigv4": {
+      "name": "sigv4",
+      "description": "If region is left blank, the region from the default credentials chain is used.",
+      "attributes": [
+        {
+          "name": "access_key",
+          "type": "string",
+          "capsules": [],
+          "description": "AWS API access key.",
+          "required": false
+        },
+        {
+          "name": "profile",
+          "type": "string",
+          "capsules": [],
+          "description": "Named AWS profile used to authenticate.",
+          "required": false
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "capsules": [],
+          "description": "AWS region.",
+          "required": false
+        },
+        {
+          "name": "role_arn",
+          "type": "string",
+          "capsules": [],
+          "description": "AWS Role ARN, an alternative to using AWS API keys.",
+          "required": false
+        },
+        {
+          "name": "secret_key",
+          "type": "secret",
+          "capsules": [],
+          "description": "AWS API secret key.",
+          "required": false
+        }
+      ]
+    },
+    "write_relabel_config": {
+      "name": "write_relabel_config",
+      "description": "<!-- NOTE(@tpaschalis) This needs to be kept in sync with rule.md on the same",
+      "attributes": [
+        {
+          "name": "action",
+          "type": "string",
+          "capsules": [],
+          "description": "The relabeling action to perform.",
+          "default": "replace",
+          "required": false
+        },
+        {
+          "name": "modulus",
+          "type": "uint",
+          "capsules": [],
+          "description": "A positive integer used to calculate the modulus of the hashed source label values.",
+          "required": false
+        },
+        {
+          "name": "regex",
+          "type": "string",
+          "capsules": [],
+          "description": "A valid RE2 expression with support for parenthesized capture groups. Used to match the extracted value from the combination of the source_label and separator fields or filter labels during the labelkeep/labeldrop/labelmap actions.",
+          "default": "(.*)",
+          "required": false
+        },
+        {
+          "name": "replacement",
+          "type": "string",
+          "capsules": [],
+          "description": "The value against which a regular expression replace is performed, if the regular expression matches the extracted value. Supports previously captured groups.",
+          "default": "$1",
+          "required": false
+        },
+        {
+          "name": "separator",
+          "type": "string",
+          "capsules": [],
+          "description": "The separator used to concatenate the values present in source_labels.",
+          "default": ";",
+          "required": false
+        },
+        {
+          "name": "source_labels",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "The list of labels whose values are to be selected. Their content is concatenated using the separator and matched against regex.",
+          "required": false
+        },
+        {
+          "name": "target_label",
+          "type": "string",
+          "capsules": [],
+          "description": "Label to which the resulting value will be written to.",
+          "required": false
+        }
+      ]
+    },
+    "wal": {
+      "name": "wal",
+      "description": "The wal block customizes the Write-Ahead Log (WAL) used to temporarily store metrics before they're sent to the configured set of endpoints.",
+      "attributes": [
+        {
+          "name": "truncate_frequency",
+          "type": "duration",
+          "capsules": [],
+          "description": "How frequently to clean up the WAL.",
+          "default": "2h",
+          "required": false
+        },
+        {
+          "name": "min_keepalive_time",
+          "type": "duration",
+          "capsules": [],
+          "description": "Minimum time to keep data in the WAL before it can be removed.",
+          "default": "5m",
+          "required": false
+        },
+        {
+          "name": "max_keepalive_time",
+          "type": "duration",
+          "capsules": [],
+          "description": "Maximum time to keep data in the WAL before removing it.",
+          "default": "8h",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "receiver",
+      "type": "MetricsReceiver",
+      "capsules": [
+        "MetricsReceiver"
+      ],
+      "description": "A value which other components can use to send metrics to."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.remote_write/",
+  "wiring": {
+    "accepts": [],
+    "provides": [
+      "MetricsReceiver"
+    ]
+  }
+}

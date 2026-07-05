@@ -1,0 +1,432 @@
+{
+  "name": "otelcol.connector.signaltometrics",
+  "stage": "experimental",
+  "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+  "usage": "otelcol.connector.signaltometrics \"<LABEL>\" {\n  // One or more of spans, datapoints, or logs blocks.\n  spans {\n    name = \"<METRIC_NAME>\"\n    // One of histogram, exponential_histogram, sum, or gauge.\n    sum {\n      value = \"<OTTL_VALUE_EXPRESSION>\"\n    }\n  }\n\n  output {\n    metrics = [...]\n  }\n}",
+  "attributes": [
+    {
+      "name": "error_mode",
+      "type": "string",
+      "capsules": [],
+      "description": "How the connector reacts to errors when it evaluates OTTL expressions.",
+      "default": "propagate",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "output"
+      ],
+      "description": "Configures where to send received telemetry data.",
+      "required": true
+    },
+    {
+      "path": [
+        "datapoints"
+      ],
+      "description": "Configures a metric generated from metric data points.",
+      "required": false
+    },
+    {
+      "path": [
+        "datapoints",
+        "attributes"
+      ],
+      "description": "Configures the attributes to group the generated metric by.",
+      "required": false
+    },
+    {
+      "path": [
+        "datapoints",
+        "exponential_histogram"
+      ],
+      "description": "Generates an exponential histogram metric.",
+      "required": false
+    },
+    {
+      "path": [
+        "datapoints",
+        "gauge"
+      ],
+      "description": "Generates a gauge metric.",
+      "required": false
+    },
+    {
+      "path": [
+        "datapoints",
+        "histogram"
+      ],
+      "description": "Generates an explicit bucket histogram metric.",
+      "required": false
+    },
+    {
+      "path": [
+        "datapoints",
+        "include_resource_attributes"
+      ],
+      "description": "Configures the resource attributes to include in the generated metric.",
+      "required": false
+    },
+    {
+      "path": [
+        "datapoints",
+        "sum"
+      ],
+      "description": "Generates a sum metric.",
+      "required": false
+    },
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    },
+    {
+      "path": [
+        "logs"
+      ],
+      "description": "Configures a metric generated from log records.",
+      "required": false
+    },
+    {
+      "path": [
+        "logs",
+        "attributes"
+      ],
+      "description": "Configures the attributes to group the generated metric by.",
+      "required": false
+    },
+    {
+      "path": [
+        "logs",
+        "exponential_histogram"
+      ],
+      "description": "Generates an exponential histogram metric.",
+      "required": false
+    },
+    {
+      "path": [
+        "logs",
+        "gauge"
+      ],
+      "description": "Generates a gauge metric.",
+      "required": false
+    },
+    {
+      "path": [
+        "logs",
+        "histogram"
+      ],
+      "description": "Generates an explicit bucket histogram metric.",
+      "required": false
+    },
+    {
+      "path": [
+        "logs",
+        "include_resource_attributes"
+      ],
+      "description": "Configures the resource attributes to include in the generated metric.",
+      "required": false
+    },
+    {
+      "path": [
+        "logs",
+        "sum"
+      ],
+      "description": "Generates a sum metric.",
+      "required": false
+    },
+    {
+      "path": [
+        "spans"
+      ],
+      "description": "Configures a metric generated from spans.",
+      "required": false
+    },
+    {
+      "path": [
+        "spans",
+        "attributes"
+      ],
+      "description": "Configures the attributes to group the generated metric by.",
+      "required": false
+    },
+    {
+      "path": [
+        "spans",
+        "exponential_histogram"
+      ],
+      "description": "Generates an exponential histogram metric.",
+      "required": false
+    },
+    {
+      "path": [
+        "spans",
+        "gauge"
+      ],
+      "description": "Generates a gauge metric.",
+      "required": false
+    },
+    {
+      "path": [
+        "spans",
+        "histogram"
+      ],
+      "description": "Generates an explicit bucket histogram metric.",
+      "required": false
+    },
+    {
+      "path": [
+        "spans",
+        "include_resource_attributes"
+      ],
+      "description": "Configures the resource attributes to include in the generated metric.",
+      "required": false
+    },
+    {
+      "path": [
+        "spans",
+        "sum"
+      ],
+      "description": "Generates a sum metric.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "spans": {
+      "name": "spans",
+      "description": "The spans block configures a metric generated from spans.",
+      "attributes": [
+        {
+          "name": "name",
+          "type": "string",
+          "capsules": [],
+          "description": "Name of the generated metric.",
+          "required": true
+        },
+        {
+          "name": "conditions",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "OTTL conditions that filter incoming spans.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "capsules": [],
+          "description": "Description of the generated metric.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "capsules": [],
+          "description": "Unit associated with the generated metric.",
+          "default": "",
+          "required": false
+        }
+      ]
+    },
+    "datapoints": {
+      "name": "datapoints",
+      "description": "The datapoints block configures a metric generated from metric data points.",
+      "attributes": []
+    },
+    "logs": {
+      "name": "logs",
+      "description": "The logs block configures a metric generated from log records.",
+      "attributes": []
+    },
+    "attributes": {
+      "name": "attributes",
+      "description": "The attributes block specifies a data point attribute to group the generated metric by.",
+      "attributes": [
+        {
+          "name": "key",
+          "type": "string",
+          "capsules": [],
+          "description": "Attribute key name.",
+          "required": true
+        },
+        {
+          "name": "default_value",
+          "type": "any",
+          "capsules": [],
+          "description": "Value used when the attribute is missing from the data.",
+          "required": false
+        },
+        {
+          "name": "optional",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Generate the metric even when the attribute is missing.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "include_resource_attributes": {
+      "name": "include_resource_attributes",
+      "description": "The include_resource_attributes block specifies a resource attribute to include in the generated metric.",
+      "attributes": []
+    },
+    "histogram": {
+      "name": "histogram",
+      "description": "The histogram block generates an explicit bucket histogram metric.",
+      "attributes": [
+        {
+          "name": "value",
+          "type": "string",
+          "capsules": [],
+          "description": "OTTL expression that produces the recorded value.",
+          "required": true
+        },
+        {
+          "name": "buckets",
+          "type": "list(number)",
+          "capsules": [],
+          "description": "Explicit bucket boundaries for the histogram.",
+          "default": "See below",
+          "required": false
+        },
+        {
+          "name": "count",
+          "type": "string",
+          "capsules": [],
+          "description": "OTTL expression that produces the recorded count.",
+          "default": "",
+          "required": false
+        }
+      ]
+    },
+    "exponential_histogram": {
+      "name": "exponential_histogram",
+      "description": "The exponential_histogram block generates a base-2 exponential native histogram metric.",
+      "attributes": [
+        {
+          "name": "value",
+          "type": "string",
+          "capsules": [],
+          "description": "OTTL expression that produces the recorded value.",
+          "required": true
+        },
+        {
+          "name": "count",
+          "type": "string",
+          "capsules": [],
+          "description": "OTTL expression that produces the recorded count.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "max_size",
+          "type": "number",
+          "capsules": [],
+          "description": "Maximum number of buckets per positive or negative range.",
+          "default": "160",
+          "required": false
+        }
+      ]
+    },
+    "sum": {
+      "name": "sum",
+      "description": "The sum block generates a sum metric.",
+      "attributes": [
+        {
+          "name": "value",
+          "type": "string",
+          "capsules": [],
+          "description": "OTTL expression that produces the summed value.",
+          "required": true
+        }
+      ]
+    },
+    "gauge": {
+      "name": "gauge",
+      "description": "The gauge block generates a gauge metric.",
+      "attributes": [
+        {
+          "name": "value",
+          "type": "string",
+          "capsules": [],
+          "description": "OTTL expression that produces the gauge value.",
+          "required": true
+        }
+      ]
+    },
+    "output": {
+      "name": "output",
+      "description": "The output block configures a set of components to forward resulting telemetry data to.",
+      "attributes": [
+        {
+          "name": "logs",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send logs to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "metrics",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send metrics to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "traces",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send traces to.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "input",
+      "type": "otelcol.Consumer",
+      "capsules": [
+        "otelcol.Consumer"
+      ],
+      "description": "A value that other components can use to send telemetry data to."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.connector.signaltometrics/",
+  "wiring": {
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  }
+}

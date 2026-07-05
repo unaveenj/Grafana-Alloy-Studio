@@ -1,0 +1,455 @@
+{
+  "name": "loki.rules.kubernetes",
+  "stage": "general-availability",
+  "summary": "loki.rules.kubernetes discovers PrometheusRule Kubernetes resources and loads them into a Loki instance.",
+  "usage": "loki.rules.kubernetes \"<LABEL>\" {\n  address = \"<LOKI_RULER_URL>\"\n}",
+  "attributes": [
+    {
+      "name": "address",
+      "type": "string",
+      "capsules": [],
+      "description": "URL of the Loki ruler.",
+      "required": true
+    },
+    {
+      "name": "bearer_token_file",
+      "type": "string",
+      "capsules": [],
+      "description": "File containing a bearer token to authenticate with.",
+      "required": false
+    },
+    {
+      "name": "bearer_token",
+      "type": "secret",
+      "capsules": [],
+      "description": "Bearer token to authenticate with.",
+      "required": false
+    },
+    {
+      "name": "enable_http2",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether HTTP2 is supported for requests.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "follow_redirects",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether redirects returned by the server should be followed.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "http_headers",
+      "type": "map(list(secret))",
+      "capsules": [],
+      "description": "Custom HTTP headers to be sent along with each request. The map key is the header name.",
+      "required": false
+    },
+    {
+      "name": "external_labels",
+      "type": "map(string)",
+      "capsules": [],
+      "description": "Labels to add to all alert rules synced to Loki.",
+      "required": false
+    },
+    {
+      "name": "loki_namespace_prefix",
+      "type": "string",
+      "capsules": [],
+      "description": "Prefix used to differentiate multiple Alloy deployments.",
+      "default": "alloy",
+      "required": false
+    },
+    {
+      "name": "loki_namespace_separator",
+      "type": "string",
+      "capsules": [],
+      "description": "Separator between components of the Loki namespace string.",
+      "default": "-",
+      "required": false
+    },
+    {
+      "name": "proxy_url",
+      "type": "string",
+      "capsules": [],
+      "description": "HTTP proxy to proxy requests through.",
+      "required": false
+    },
+    {
+      "name": "sync_interval",
+      "type": "duration",
+      "capsules": [],
+      "description": "Amount of time between reconciliations with Loki.",
+      "default": "30s",
+      "required": false
+    },
+    {
+      "name": "tenant_id",
+      "type": "string",
+      "capsules": [],
+      "description": "Loki tenant ID.",
+      "required": false
+    },
+    {
+      "name": "use_legacy_routes",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to use deprecated ruler API endpoints.",
+      "default": "false",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "authorization"
+      ],
+      "description": "Configure generic authorization to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "basic_auth"
+      ],
+      "description": "Configure basic_auth for authenticating to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "extra_query_matchers"
+      ],
+      "description": "Additional label matchers to add to each query.",
+      "required": false
+    },
+    {
+      "path": [
+        "extra_query_matchers",
+        "matcher"
+      ],
+      "description": "A label matcher to add to each query.",
+      "required": false
+    },
+    {
+      "path": [
+        "rule_namespace_selector"
+      ],
+      "description": "Label selector for Namespace resources.",
+      "required": false
+    },
+    {
+      "path": [
+        "rule_namespace_selector",
+        "match_expression"
+      ],
+      "description": "Label match expression for Namespace resources.",
+      "required": false
+    },
+    {
+      "path": [
+        "rule_selector"
+      ],
+      "description": "Label selector for PrometheusRule resources.",
+      "required": false
+    },
+    {
+      "path": [
+        "rule_selector",
+        "match_expression"
+      ],
+      "description": "Label match expression for PrometheusRule resources.",
+      "required": false
+    },
+    {
+      "path": [
+        "oauth2"
+      ],
+      "description": "Configure OAuth 2.0 for authenticating to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "oauth2",
+        "tls_config"
+      ],
+      "description": "Configure TLS settings for connecting to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "tls_config"
+      ],
+      "description": "Configure TLS settings for connecting to the endpoint.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "authorization": {
+      "name": "authorization",
+      "description": "credential and credentials_file are mutually exclusive, and only one can be provided inside an authorization block.",
+      "attributes": [
+        {
+          "name": "credentials_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing the secret value.",
+          "required": false
+        },
+        {
+          "name": "credentials",
+          "type": "secret",
+          "capsules": [],
+          "description": "Secret value.",
+          "required": false
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "capsules": [],
+          "description": "Authorization type, for example, \"Bearer\".",
+          "required": false
+        }
+      ]
+    },
+    "basic_auth": {
+      "name": "basic_auth",
+      "description": "password and password_file are mutually exclusive, and only one can be provided inside a basic_auth block.",
+      "attributes": [
+        {
+          "name": "password_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing the basic auth password.",
+          "required": false
+        },
+        {
+          "name": "password",
+          "type": "secret",
+          "capsules": [],
+          "description": "Basic auth password.",
+          "required": false
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "capsules": [],
+          "description": "Basic auth username.",
+          "required": false
+        }
+      ]
+    },
+    "extra_query_matchers": {
+      "name": "extra_query_matchers",
+      "description": "The extra_query_matchers block has no attributes.",
+      "attributes": []
+    },
+    "matcher": {
+      "name": "matcher",
+      "description": "The matcher block describes a label matcher that's added to each query found in PrometheusRule CRDs.",
+      "attributes": [
+        {
+          "name": "match_type",
+          "type": "string",
+          "capsules": [],
+          "description": "The type of match. One of =, !=, =~ or !~.",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "capsules": [],
+          "description": "Name of the label to match.",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "capsules": [],
+          "description": "Value of the label to match.",
+          "required": true
+        }
+      ]
+    },
+    "match_expression": {
+      "name": "match_expression",
+      "description": "The match_expression block describes a Kubernetes label match expression for rule or namespace discovery.",
+      "attributes": [
+        {
+          "name": "key",
+          "type": "string",
+          "capsules": [],
+          "description": "The label name to match against.",
+          "required": true
+        },
+        {
+          "name": "operator",
+          "type": "string",
+          "capsules": [],
+          "description": "The operator to use when matching.",
+          "required": true
+        },
+        {
+          "name": "values",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "The values used when matching.",
+          "required": false
+        }
+      ]
+    },
+    "oauth2": {
+      "name": "oauth2",
+      "description": "client_secret and client_secret_file are mutually exclusive, and only one can be provided inside an oauth2 block.",
+      "attributes": [
+        {
+          "name": "client_id",
+          "type": "string",
+          "capsules": [],
+          "description": "OAuth2 client ID.",
+          "required": false
+        },
+        {
+          "name": "client_secret_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing the OAuth2 client secret.",
+          "required": false
+        },
+        {
+          "name": "client_secret",
+          "type": "secret",
+          "capsules": [],
+          "description": "OAuth2 client secret.",
+          "required": false
+        },
+        {
+          "name": "endpoint_params",
+          "type": "map(string)",
+          "capsules": [],
+          "description": "Optional parameters to append to the token URL.",
+          "required": false
+        },
+        {
+          "name": "no_proxy",
+          "type": "string",
+          "capsules": [],
+          "description": "Comma-separated list of IP addresses, CIDR notations, and domain names to exclude from proxying.",
+          "required": false
+        },
+        {
+          "name": "proxy_connect_header",
+          "type": "map(list(secret))",
+          "capsules": [],
+          "description": "Specifies headers to send to proxies during CONNECT requests.",
+          "required": false
+        },
+        {
+          "name": "proxy_from_environment",
+          "type": "bool",
+          "capsules": [],
+          "description": "Use the proxy URL indicated by environment variables.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "proxy_url",
+          "type": "string",
+          "capsules": [],
+          "description": "HTTP proxy to send requests through.",
+          "required": false
+        },
+        {
+          "name": "scopes",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of scopes to authenticate with.",
+          "required": false
+        },
+        {
+          "name": "token_url",
+          "type": "string",
+          "capsules": [],
+          "description": "URL to fetch the token from.",
+          "required": false
+        }
+      ]
+    },
+    "tls_config": {
+      "name": "tls_config",
+      "description": "The following pairs of arguments are mutually exclusive and can't both be set simultaneously:",
+      "attributes": [
+        {
+          "name": "ca_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "CA PEM-encoded text to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "CA certificate to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "cert_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "cert_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "insecure_skip_verify",
+          "type": "bool",
+          "capsules": [],
+          "description": "Disables validation of the server certificate.",
+          "required": false
+        },
+        {
+          "name": "key_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Key file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "key_pem",
+          "type": "secret",
+          "capsules": [],
+          "description": "Key PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "min_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Minimum acceptable TLS version.",
+          "required": false
+        },
+        {
+          "name": "server_name",
+          "type": "string",
+          "capsules": [],
+          "description": "ServerName extension to indicate the name of the server.",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/loki/loki.rules.kubernetes/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

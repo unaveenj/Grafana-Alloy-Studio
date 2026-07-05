@@ -1,0 +1,411 @@
+{
+  "name": "otelcol.receiver.datadog",
+  "stage": "experimental",
+  "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+  "usage": "otelcol.receiver.datadog \"<LABEL>\" {\n  output {\n    metrics = [...]\n    traces  = [...]\n  }\n}",
+  "attributes": [
+    {
+      "name": "auth",
+      "type": "capsule(otelcol.Handler)",
+      "capsules": [],
+      "description": "Handler from an otelcol.auth component to use for authenticating requests.",
+      "required": false
+    },
+    {
+      "name": "compression_algorithms",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "A list of compression algorithms the server can accept.",
+      "default": "[\"\", \"gzip\", \"zstd\", \"zlib\", \"snappy\", \"deflate\", \"lz4\"]",
+      "required": false
+    },
+    {
+      "name": "endpoint",
+      "type": "string",
+      "capsules": [],
+      "description": "host:port to listen for traffic on.",
+      "default": "localhost:8126",
+      "required": false
+    },
+    {
+      "name": "include_metadata",
+      "type": "bool",
+      "capsules": [],
+      "description": "Propagate incoming connection metadata to downstream consumers.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "keep_alives_enabled",
+      "type": "boolean",
+      "capsules": [],
+      "description": "Whether or not HTTP keep-alives are enabled",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "max_request_body_size",
+      "type": "string",
+      "capsules": [],
+      "description": "Maximum request body size the server will allow.",
+      "default": "20MiB",
+      "required": false
+    },
+    {
+      "name": "read_timeout",
+      "type": "duration",
+      "capsules": [],
+      "description": "Read timeout for requests of the HTTP server.",
+      "default": "60s",
+      "required": false
+    },
+    {
+      "name": "trace_id_cache_size",
+      "type": "int",
+      "capsules": [],
+      "description": "Cache size for mapping 64-bit to 128-bit trace IDs.",
+      "default": "0",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "output"
+      ],
+      "description": "Configures where to send received telemetry data.",
+      "required": true
+    },
+    {
+      "path": [
+        "cors"
+      ],
+      "description": "Configures CORS for the HTTP server.",
+      "required": false
+    },
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    },
+    {
+      "path": [
+        "intake"
+      ],
+      "description": "Configures the /intake endpoint behavior.",
+      "required": false
+    },
+    {
+      "path": [
+        "intake",
+        "proxy"
+      ],
+      "description": "Configures the proxy for the /intake endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "intake",
+        "proxy",
+        "api"
+      ],
+      "description": "Configures the Datadog API connection for the intake proxy.",
+      "required": false
+    },
+    {
+      "path": [
+        "tls"
+      ],
+      "description": "Configures TLS for the HTTP server.",
+      "required": false
+    },
+    {
+      "path": [
+        "tls",
+        "tpm"
+      ],
+      "description": "Configures TPM settings for the TLS key_file.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "output": {
+      "name": "output",
+      "description": "The output block configures a set of components to forward resulting telemetry data to.",
+      "attributes": [
+        {
+          "name": "logs",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send logs to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "metrics",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send metrics to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "traces",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send traces to.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "cors": {
+      "name": "cors",
+      "description": "The cors block configures CORS settings for an HTTP server.",
+      "attributes": [
+        {
+          "name": "allowed_origins",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Allowed values for the Origin header.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "allowed_headers",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Accepted headers from CORS requests.",
+          "default": "[\"X-Requested-With\"]",
+          "required": false
+        },
+        {
+          "name": "max_age",
+          "type": "number",
+          "capsules": [],
+          "description": "Configures the Access-Control-Max-Age response header.",
+          "default": "0",
+          "required": false
+        }
+      ]
+    },
+    "intake": {
+      "name": "intake",
+      "description": "The intake block configures how the /intake endpoint behaves.",
+      "attributes": [
+        {
+          "name": "behavior",
+          "type": "string",
+          "capsules": [],
+          "description": "How the /intake endpoint behaves: \"disable\" or \"proxy\".",
+          "required": true
+        }
+      ]
+    },
+    "proxy": {
+      "name": "proxy",
+      "description": "The proxy block configures how the /intake proxy operates.",
+      "attributes": []
+    },
+    "api": {
+      "name": "api",
+      "description": "The api block configures the Datadog API connection used by the intake proxy.",
+      "attributes": [
+        {
+          "name": "key",
+          "type": "secret",
+          "capsules": [],
+          "description": "Datadog API key.",
+          "required": true
+        },
+        {
+          "name": "site",
+          "type": "string",
+          "capsules": [],
+          "description": "Datadog site to send data to.",
+          "default": "datadoghq.com",
+          "required": false
+        },
+        {
+          "name": "fail_on_invalid_key",
+          "type": "bool",
+          "capsules": [],
+          "description": "Exit on startup if the API key is invalid.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "tls": {
+      "name": "tls",
+      "description": "The tls block configures TLS settings used for a server.",
+      "attributes": [
+        {
+          "name": "ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the CA file.",
+          "required": false
+        },
+        {
+          "name": "ca_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "CA PEM-encoded text to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "cert_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the TLS certificate.",
+          "required": false
+        },
+        {
+          "name": "cert_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "cipher_suites",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of TLS cipher suites that the TLS transport can use.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "client_ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the TLS cert to use by the server to verify a client certificate.",
+          "required": false
+        },
+        {
+          "name": "curve_preferences",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Set of elliptic curves to use in a handshake.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "include_system_ca_certs_pool",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to load the system certificate authorities pool alongside the certificate authority.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "key_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the TLS certificate key.",
+          "required": false
+        },
+        {
+          "name": "key_pem",
+          "type": "secret",
+          "capsules": [],
+          "description": "Key PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "max_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Maximum acceptable TLS version for connections.",
+          "default": "TLS 1.3",
+          "required": false
+        },
+        {
+          "name": "min_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Minimum acceptable TLS version for connections.",
+          "default": "TLS 1.2",
+          "required": false
+        },
+        {
+          "name": "reload_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "The duration after which the certificate is reloaded.",
+          "default": "0s",
+          "required": false
+        }
+      ]
+    },
+    "tpm": {
+      "name": "tpm",
+      "description": "The tpm block configures retrieving the TLS key_file from a trusted device.",
+      "attributes": [
+        {
+          "name": "auth",
+          "type": "string",
+          "capsules": [],
+          "description": "The authorization value used to authenticate the TPM device.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "enabled",
+          "type": "bool",
+          "capsules": [],
+          "description": "Load the tls.key_file from TPM.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "owner_auth",
+          "type": "string",
+          "capsules": [],
+          "description": "The owner authorization value used to authenticate the TPM device.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the TPM device or Unix domain socket.",
+          "default": "",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.receiver.datadog/",
+  "wiring": {
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  }
+}

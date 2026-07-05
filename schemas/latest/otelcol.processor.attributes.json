@@ -1,0 +1,479 @@
+{
+  "name": "otelcol.processor.attributes",
+  "stage": "general-availability",
+  "summary": "otelcol.processor.attributes accepts telemetry data from other otelcol components and modifies attributes of a span, log, or metric. It also supports the ability to filter and match input data to determine if it should be included or excluded for attribute modifications.",
+  "usage": "otelcol.processor.attributes \"<LABEL>\" {\n  output {\n    metrics = [...]\n    logs    = [...]\n    traces  = [...]\n  }\n}",
+  "attributes": [],
+  "blockHierarchy": [
+    {
+      "path": [
+        "output"
+      ],
+      "description": "Configures where to send received telemetry data.",
+      "required": true
+    },
+    {
+      "path": [
+        "action"
+      ],
+      "description": "Actions to take on the attributes of incoming metrics/logs/traces.",
+      "required": false
+    },
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    },
+    {
+      "path": [
+        "exclude"
+      ],
+      "description": "Filter for data excluded from this processor's actions",
+      "required": false
+    },
+    {
+      "path": [
+        "exclude",
+        "attribute"
+      ],
+      "description": "A list of attributes to match against.",
+      "required": false
+    },
+    {
+      "path": [
+        "exclude",
+        "library"
+      ],
+      "description": "A list of items to match the implementation library against.",
+      "required": false
+    },
+    {
+      "path": [
+        "exclude",
+        "log_severity"
+      ],
+      "description": "How to match against a log record's SeverityNumber, if defined.",
+      "required": false
+    },
+    {
+      "path": [
+        "exclude",
+        "regexp"
+      ],
+      "description": "Regex cache settings.",
+      "required": false
+    },
+    {
+      "path": [
+        "exclude",
+        "resource"
+      ],
+      "description": "A list of items to match the resources against.",
+      "required": false
+    },
+    {
+      "path": [
+        "include"
+      ],
+      "description": "Filter for data included in this processor's actions.",
+      "required": false
+    },
+    {
+      "path": [
+        "include",
+        "attribute"
+      ],
+      "description": "A list of attributes to match against.",
+      "required": false
+    },
+    {
+      "path": [
+        "include",
+        "log_severity"
+      ],
+      "description": "How to match against a log record's SeverityNumber, if defined.",
+      "required": false
+    },
+    {
+      "path": [
+        "include",
+        "library"
+      ],
+      "description": "A list of items to match the implementation library against.",
+      "required": false
+    },
+    {
+      "path": [
+        "include",
+        "regexp"
+      ],
+      "description": "Regex cache settings.",
+      "required": false
+    },
+    {
+      "path": [
+        "include",
+        "resource"
+      ],
+      "description": "A list of items to match the resources against.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "output": {
+      "name": "output",
+      "description": "The output block configures a set of components to forward resulting telemetry data to.",
+      "attributes": [
+        {
+          "name": "logs",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send logs to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "metrics",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send metrics to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "traces",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send traces to.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "action": {
+      "name": "action",
+      "description": "The action block configures how to modify the span, log, or metric.",
+      "attributes": [
+        {
+          "name": "key",
+          "type": "string",
+          "capsules": [],
+          "description": "The attribute that the action relates to.",
+          "required": true
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "capsules": [],
+          "description": "The type of action performed.",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "any",
+          "capsules": [],
+          "description": "The value to populate for the key.",
+          "required": false
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "capsules": [],
+          "description": "A regular expression pattern.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "from_attribute",
+          "type": "string",
+          "capsules": [],
+          "description": "The attribute from the input data used to populate the attribute value.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "from_context",
+          "type": "string",
+          "capsules": [],
+          "description": "The context value used to populate the attribute value.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "converted_type",
+          "type": "string",
+          "capsules": [],
+          "description": "The type to convert the attribute value to.",
+          "default": "",
+          "required": false
+        }
+      ]
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "exclude": {
+      "name": "exclude",
+      "description": "The exclude block provides an option to exclude data from being fed into the [action] blocks based on the properties of a span, log, or metric records.",
+      "attributes": [
+        {
+          "name": "match_type",
+          "type": "string",
+          "capsules": [],
+          "description": "Controls how items to match against are interpreted.",
+          "required": true
+        },
+        {
+          "name": "log_bodies",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of strings that the LogRecord's body field must match against.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "log_severity_texts",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of strings that the LogRecord's severity text field must match against.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "metric_names",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of strings to match the metric name against.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "services",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of items to match the service name against.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "span_kinds",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of items to match the span kind against.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "span_names",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of items to match the span name against.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "attribute": {
+      "name": "attribute",
+      "description": "This block specifies an attribute to match against:",
+      "attributes": [
+        {
+          "name": "key",
+          "type": "string",
+          "capsules": [],
+          "description": "The attribute key.",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "any",
+          "capsules": [],
+          "description": "The attribute value to match against.",
+          "required": false
+        }
+      ]
+    },
+    "library": {
+      "name": "library",
+      "description": "This block specifies properties to match the implementation library against:",
+      "attributes": [
+        {
+          "name": "name",
+          "type": "string",
+          "capsules": [],
+          "description": "The attribute key.",
+          "required": true
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "capsules": [],
+          "description": "The version to match against.",
+          "default": "null",
+          "required": false
+        }
+      ]
+    },
+    "log_severity": {
+      "name": "log_severity",
+      "description": "This block defines how to match based on a log record's SeverityNumber field.",
+      "attributes": [
+        {
+          "name": "match_undefined",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether logs with \"undefined\" severity match.",
+          "required": true
+        },
+        {
+          "name": "min",
+          "type": "string",
+          "capsules": [],
+          "description": "The lowest severity that may be matched.",
+          "required": true
+        }
+      ]
+    },
+    "regexp": {
+      "name": "regexp",
+      "description": "This block is an optional configuration for the match_type of \"regexp\".",
+      "attributes": [
+        {
+          "name": "cache_enabled",
+          "type": "bool",
+          "capsules": [],
+          "description": "Determines whether match results are LRU cached.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "cache_max_num_entries",
+          "type": "int",
+          "capsules": [],
+          "description": "The max number of entries of the LRU cache that stores match results.",
+          "default": "0",
+          "required": false
+        }
+      ]
+    },
+    "resource": {
+      "name": "resource",
+      "description": "This block specifies items to match the resources against:",
+      "attributes": [
+        {
+          "name": "key",
+          "type": "string",
+          "capsules": [],
+          "description": "The resource key.",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "any",
+          "capsules": [],
+          "description": "The resource value to match against.",
+          "required": false
+        }
+      ]
+    },
+    "include": {
+      "name": "include",
+      "description": "The include block provides an option to include data being fed into the [action] blocks based on the properties of a span, log, or metric records.",
+      "attributes": [
+        {
+          "name": "match_type",
+          "type": "string",
+          "capsules": [],
+          "description": "Controls how items to match against are interpreted.",
+          "required": true
+        },
+        {
+          "name": "log_bodies",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of strings that the LogRecord's body field must match against.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "log_severity_texts",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of strings that the LogRecord's severity text field must match against.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "metric_names",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of strings to match the metric name against.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "services",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of items to match the service name against.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "span_kinds",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of items to match the span kind against.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "span_names",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of items to match the span name against.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "input",
+      "type": "otelcol.Consumer",
+      "capsules": [
+        "otelcol.Consumer"
+      ],
+      "description": "A value that other components can use to send telemetry data to."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.processor.attributes/",
+  "wiring": {
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  }
+}

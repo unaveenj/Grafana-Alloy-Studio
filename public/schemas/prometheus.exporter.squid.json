@@ -1,0 +1,44 @@
+{
+  "name": "prometheus.exporter.squid",
+  "stage": "general-availability",
+  "summary": "The prometheus.exporter.squid component embeds the squid_exporter for collecting metrics from a squid instance.",
+  "usage": "prometheus.exporter.squid \"<LABEL>\" {\n    address = \"<SQUID_ADDRESS>\"\n}",
+  "attributes": [
+    {
+      "name": "address",
+      "type": "string",
+      "capsules": [],
+      "description": "The squid address to collect metrics from.",
+      "required": true
+    },
+    {
+      "name": "password",
+      "type": "secret",
+      "capsules": [],
+      "description": "The password for the user used when querying metrics.",
+      "required": false
+    },
+    {
+      "name": "username",
+      "type": "string",
+      "capsules": [],
+      "description": "The username for the user used when querying metrics.",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {},
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The targets that can be used to collect exporter metrics."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.squid/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

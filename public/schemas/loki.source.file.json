@@ -1,0 +1,152 @@
+{
+  "name": "loki.source.file",
+  "stage": "general-availability",
+  "summary": "loki.source.file reads log entries from files and forwards them to other loki.* components. New log entries are forwarded whenever a log entry line ends with the \\n character.",
+  "usage": "loki.source.file \"<LABEL>\" {\n  targets    = <TARGET_LIST>\n  forward_to = <RECEIVER_LIST>\n}",
+  "attributes": [
+    {
+      "name": "forward_to",
+      "type": "list(LogsReceiver)",
+      "capsules": [
+        "LogsReceiver"
+      ],
+      "description": "List of receivers to send log entries to.",
+      "required": true
+    },
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "List of files to read from.",
+      "required": true
+    },
+    {
+      "name": "encoding",
+      "type": "string",
+      "capsules": [],
+      "description": "The encoding to convert from when reading files.",
+      "default": "",
+      "required": false
+    },
+    {
+      "name": "legacy_positions_file",
+      "type": "string",
+      "capsules": [],
+      "description": "Allows conversion from legacy positions file.",
+      "default": "",
+      "required": false
+    },
+    {
+      "name": "on_positions_file_error",
+      "type": "string",
+      "capsules": [],
+      "description": "How to handle a corrupt positions file entry for a given file.",
+      "default": "restart_from_beginning",
+      "required": false
+    },
+    {
+      "name": "tail_from_end",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to tail from end if a stored position isn't found.",
+      "default": "false",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {
+    "decompression": {
+      "name": "decompression",
+      "description": "The decompression block contains configuration for reading logs from compressed files.",
+      "attributes": [
+        {
+          "name": "enabled",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether decompression is enabled.",
+          "required": true
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "capsules": [],
+          "description": "Compression format.",
+          "required": true
+        },
+        {
+          "name": "initial_delay",
+          "type": "duration",
+          "capsules": [],
+          "description": "Time to wait before starting to read from new compressed files.",
+          "default": "0",
+          "required": false
+        }
+      ]
+    },
+    "file_watch": {
+      "name": "file_watch",
+      "description": "The file_watch block configures how often log files are polled from disk for changes.",
+      "attributes": [
+        {
+          "name": "max_poll_frequency",
+          "type": "duration",
+          "capsules": [],
+          "description": "Maximum frequency to poll for files.",
+          "default": "250ms",
+          "required": false
+        },
+        {
+          "name": "min_poll_frequency",
+          "type": "duration",
+          "capsules": [],
+          "description": "Minimum frequency to poll for files.",
+          "default": "250ms",
+          "required": false
+        }
+      ]
+    },
+    "file_match": {
+      "name": "file_match",
+      "description": "The file_match block enables built-in file discovery directly within loki.source.file.",
+      "attributes": [
+        {
+          "name": "enabled",
+          "type": "bool",
+          "capsules": [],
+          "description": "Enable file discovery using glob patterns.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "ignore_older_than",
+          "type": "duration",
+          "capsules": [],
+          "description": "Ignores files with modification times before this duration.",
+          "default": "0s",
+          "required": false
+        },
+        {
+          "name": "sync_period",
+          "type": "duration",
+          "capsules": [],
+          "description": "How often to sync filesystem and targets.",
+          "default": "10s",
+          "required": false
+        }
+      ]
+    },
+    "Decompression": {
+      "name": "Decompression",
+      "description": "This example collects log entries from compressed files matching the *.gz pattern using the built-in file_match block with decompression enabled.",
+      "attributes": []
+    }
+  },
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/loki/loki.source.file/",
+  "wiring": {
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  }
+}

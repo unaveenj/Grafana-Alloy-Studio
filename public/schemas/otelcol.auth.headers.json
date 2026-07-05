@@ -1,0 +1,94 @@
+{
+  "name": "otelcol.auth.headers",
+  "stage": "general-availability",
+  "summary": "otelcol.auth.headers exposes a handler that other otelcol components can use to authenticate requests using custom headers.",
+  "usage": "otelcol.auth.headers \"<LABEL>\" {\n  header {\n    key   = \"<HEADER_NAME>\"\n    value = \"<HEADER_VALUE>\"\n  }\n}",
+  "attributes": [],
+  "blockHierarchy": [
+    {
+      "path": [
+        "header"
+      ],
+      "description": "Custom header to attach to requests.",
+      "required": true
+    },
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "header": {
+      "name": "header",
+      "description": "The header block defines a custom header to attach to requests.",
+      "attributes": [
+        {
+          "name": "key",
+          "type": "string",
+          "capsules": [],
+          "description": "Name of the header to set.",
+          "required": true
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "capsules": [],
+          "description": "An action to perform on the header.",
+          "default": "upsert",
+          "required": false
+        },
+        {
+          "name": "from_attribute",
+          "type": "string",
+          "capsules": [],
+          "description": "Authentication attribute name used to retrieve header value.",
+          "required": false
+        },
+        {
+          "name": "from_context",
+          "type": "string",
+          "capsules": [],
+          "description": "Metadata name used to retrieve header value.",
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string or secret",
+          "capsules": [],
+          "description": "Value of the header.",
+          "required": false
+        }
+      ]
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "handler",
+      "type": "capsule(otelcol.Handler)",
+      "capsules": [],
+      "description": "A value that other components can use to authenticate requests."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.auth.headers/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

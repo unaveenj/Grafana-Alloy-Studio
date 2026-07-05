@@ -1,0 +1,860 @@
+{
+  "name": "beyla.ebpf",
+  "stage": "general-availability",
+  "summary": "The beyla.ebpf component uses Grafana Beyla version .",
+  "usage": "beyla.ebpf \"<LABEL>\" {\n\n}",
+  "attributes": [
+    {
+      "name": "debug",
+      "type": "bool",
+      "capsules": [],
+      "description": "Enable debug mode for Beyla.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "enforce_sys_caps",
+      "type": "bool",
+      "capsules": [],
+      "description": "Enforce system capabilities required for eBPF instrumentation.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "trace_printer",
+      "type": "string",
+      "capsules": [],
+      "description": "Format for printing trace information.",
+      "default": "disabled",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "output"
+      ],
+      "description": "Configures where to send received telemetry data.",
+      "required": true
+    },
+    {
+      "path": [
+        "attributes"
+      ],
+      "description": "Configures the Beyla attributes for the component.",
+      "required": false
+    },
+    {
+      "path": [
+        "attributes",
+        "kubernetes"
+      ],
+      "description": "Configures decorating of the metrics and traces with Kubernetes metadata of the instrumented Pods.",
+      "required": false
+    },
+    {
+      "path": [
+        "attributes",
+        "instance_id"
+      ],
+      "description": "Configures instance ID settings.",
+      "required": false
+    },
+    {
+      "path": [
+        "attributes",
+        "select"
+      ],
+      "description": "Configures which attributes to include or exclude for specific sections.",
+      "required": false
+    },
+    {
+      "path": [
+        "discovery"
+      ],
+      "description": "Configures the discovery for processes to instrument matching given criteria.",
+      "required": false
+    },
+    {
+      "path": [
+        "discovery",
+        "instrument"
+      ],
+      "description": "Configures the services to discover and instrument for the component.",
+      "required": false
+    },
+    {
+      "path": [
+        "discovery",
+        "instrument",
+        "kubernetes"
+      ],
+      "description": "Configures the Kubernetes services to discover and instrument for the component.",
+      "required": false
+    },
+    {
+      "path": [
+        "discovery",
+        "instrument",
+        "sampler"
+      ],
+      "description": "Configures trace sampling for the service.",
+      "required": false
+    },
+    {
+      "path": [
+        "discovery",
+        "exclude_instrument"
+      ],
+      "description": "Configures the services to exclude from instrumentation for the component.",
+      "required": false
+    },
+    {
+      "path": [
+        "discovery",
+        "exclude_instrument",
+        "kubernetes"
+      ],
+      "description": "Configures the Kubernetes services to exclude from instrumentation for the component.",
+      "required": false
+    },
+    {
+      "path": [
+        "discovery",
+        "default_exclude_instrument"
+      ],
+      "description": "Configures the default services to exclude from instrumentation for the component.",
+      "required": false
+    },
+    {
+      "path": [
+        "discovery",
+        "default_exclude_instrument",
+        "kubernetes"
+      ],
+      "description": "Configures the default Kubernetes services to exclude from instrumentation for the component.",
+      "required": false
+    },
+    {
+      "path": [
+        "discovery",
+        "survey"
+      ],
+      "description": "Configures the surveying mechanism for the component.",
+      "required": false
+    },
+    {
+      "path": [
+        "discovery",
+        "survey",
+        "kubernetes"
+      ],
+      "description": "Configures the Kubernetes surveying mechanism for the component.",
+      "required": false
+    },
+    {
+      "path": [
+        "ebpf"
+      ],
+      "description": "Configures eBPF-specific settings.",
+      "required": false
+    },
+    {
+      "path": [
+        "ebpf",
+        "payload_extraction"
+      ],
+      "description": "Configures HTTP payload extraction for protocol-aware parsing.",
+      "required": false
+    },
+    {
+      "path": [
+        "ebpf",
+        "payload_extraction",
+        "http",
+        "genai",
+        "openai"
+      ],
+      "description": "Configures OpenAI payload extraction.",
+      "required": false
+    },
+    {
+      "path": [
+        "ebpf",
+        "payload_extraction",
+        "http",
+        "genai",
+        "anthropic"
+      ],
+      "description": "Configures Anthropic payload extraction.",
+      "required": false
+    },
+    {
+      "path": [
+        "ebpf",
+        "payload_extraction",
+        "http",
+        "genai",
+        "gemini"
+      ],
+      "description": "Configures Gemini payload extraction.",
+      "required": false
+    },
+    {
+      "path": [
+        "ebpf",
+        "payload_extraction",
+        "http",
+        "genai",
+        "qwen"
+      ],
+      "description": "Configures Qwen payload extraction.",
+      "required": false
+    },
+    {
+      "path": [
+        "ebpf",
+        "payload_extraction",
+        "http",
+        "genai",
+        "bedrock"
+      ],
+      "description": "Configures AWS Bedrock payload extraction.",
+      "required": false
+    },
+    {
+      "path": [
+        "ebpf",
+        "payload_extraction",
+        "http",
+        "genai",
+        "mcp"
+      ],
+      "description": "Configures Model Context Protocol (MCP) payload extraction and parsing.",
+      "required": false
+    },
+    {
+      "path": [
+        "ebpf",
+        "payload_extraction",
+        "http",
+        "genai",
+        "embedding"
+      ],
+      "description": "Configures generic embedding provider (Voyage AI, Cohere, Jina AI) payload extraction and parsing.",
+      "required": false
+    },
+    {
+      "path": [
+        "ebpf",
+        "payload_extraction",
+        "http",
+        "genai",
+        "rerank"
+      ],
+      "description": "Configures Rerank (Cohere, Jina AI, Voyage AI, etc.) payload extraction and parsing.",
+      "required": false
+    },
+    {
+      "path": [
+        "ebpf",
+        "payload_extraction",
+        "http",
+        "genai",
+        "retrieval"
+      ],
+      "description": "Configures vector retrieval (Pinecone, Qdrant, Milvus, Chroma, Weaviate, etc.) payload extraction and parsing.",
+      "required": false
+    },
+    {
+      "path": [
+        "ebpf",
+        "maps_config"
+      ],
+      "description": "Configures eBPF map sizing.",
+      "required": false
+    },
+    {
+      "path": [
+        "filters"
+      ],
+      "description": "Configures filtering of attributes.",
+      "required": false
+    },
+    {
+      "path": [
+        "filters",
+        "application"
+      ],
+      "description": "Configures filtering of application attributes.",
+      "required": false
+    },
+    {
+      "path": [
+        "filters",
+        "network"
+      ],
+      "description": "Configures filtering of network attributes.",
+      "required": false
+    },
+    {
+      "path": [
+        "metrics"
+      ],
+      "description": "Configures which metrics Beyla exposes.",
+      "required": false
+    },
+    {
+      "path": [
+        "metrics",
+        "network"
+      ],
+      "description": "Configures network metrics options for Beyla.",
+      "required": false
+    },
+    {
+      "path": [
+        "traces"
+      ],
+      "description": "Configures trace collection and sampling options for all services instrumented by the component.",
+      "required": false
+    },
+    {
+      "path": [
+        "traces",
+        "sampler"
+      ],
+      "description": "Configures global trace sampling settings",
+      "required": false
+    },
+    {
+      "path": [
+        "routes"
+      ],
+      "description": "Configures the routes to match HTTP paths into user-provided HTTP routes.",
+      "required": false
+    },
+    {
+      "path": [
+        "injector"
+      ],
+      "description": "Configures the SDK injection feature for automatic instrumentation without eBPF.",
+      "required": false
+    },
+    {
+      "path": [
+        "injector",
+        "instrument"
+      ],
+      "description": "Configures the services to instrument with SDK injection.",
+      "required": false
+    },
+    {
+      "path": [
+        "injector",
+        "exclude_instrument"
+      ],
+      "description": "Configures the services to exclude from SDK injection.",
+      "required": false
+    },
+    {
+      "path": [
+        "injector",
+        "webhook"
+      ],
+      "description": "Configures the webhook for SDK injection.",
+      "required": false
+    },
+    {
+      "path": [
+        "injector",
+        "otel_exported_signals"
+      ],
+      "description": "Configures which telemetry signals the injected SDK exports.",
+      "required": false
+    },
+    {
+      "path": [
+        "injector",
+        "resources"
+      ],
+      "description": "Configures resource attributes for the injected SDK.",
+      "required": false
+    },
+    {
+      "path": [
+        "injector",
+        "sampler"
+      ],
+      "description": "Configures default trace sampling for injected SDKs.",
+      "required": false
+    },
+    {
+      "path": [
+        "stats"
+      ],
+      "description": "Configures stats observability options for Beyla.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "output": {
+      "name": "output",
+      "description": "The output block configures a set of components to forward the resulting telemetry data to.",
+      "attributes": [
+        {
+          "name": "traces",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send traces to.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "attributes": {
+      "name": "attributes",
+      "description": "The attributes block configures how some attributes for metrics and traces are decorated.",
+      "attributes": [
+        {
+          "name": "cluster_name",
+          "type": "string",
+          "capsules": [],
+          "description": "The name of the Kubernetes cluster.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "disable_informers",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of Kubernetes informers to disable.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "enable",
+          "type": "string",
+          "capsules": [],
+          "description": "Enable the Kubernetes metadata decoration.",
+          "default": "autodetect",
+          "required": false
+        },
+        {
+          "name": "informers_resync_period",
+          "type": "duration",
+          "capsules": [],
+          "description": "Period for Kubernetes informers resynchronization.",
+          "default": "30m",
+          "required": false
+        },
+        {
+          "name": "informers_sync_timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "Timeout for Kubernetes informers synchronization.",
+          "default": "30s",
+          "required": false
+        },
+        {
+          "name": "meta_cache_address",
+          "type": "string",
+          "capsules": [],
+          "description": "Address of the Kubernetes metadata cache service.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "meta_restrict_local_node",
+          "type": "bool",
+          "capsules": [],
+          "description": "Restrict Kubernetes metadata collection to local node.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "reconnect_initial_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "Initial interval for reconnecting to the Kubernetes API after a connection loss.",
+          "default": "0s",
+          "required": false
+        }
+      ]
+    },
+    "discovery": {
+      "name": "discovery",
+      "description": "The discovery block configures the discovery for processes to instrument matching given criteria.",
+      "attributes": [
+        {
+          "name": "exclude_otel_instrumented_services",
+          "type": "bool",
+          "capsules": [],
+          "description": "Exclude services that are already instrumented with OpenTelemetry.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "skip_go_specific_tracers",
+          "type": "bool",
+          "capsules": [],
+          "description": "Skip Go-specific tracers during discovery.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "traces": {
+      "name": "traces",
+      "description": "The traces block configures trace collection and sampling options for the beyla.ebpf component.",
+      "attributes": [
+        {
+          "name": "instrumentations",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of instrumentations to enable for trace collection.",
+          "default": "[\"*\"]",
+          "required": false
+        }
+      ]
+    },
+    "sampler": {
+      "name": "sampler",
+      "description": "The sampler block configures trace sampling settings. This block can be used in two contexts:",
+      "attributes": [
+        {
+          "name": "arg",
+          "type": "string",
+          "capsules": [],
+          "description": "The argument for the sampling strategy.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "capsules": [],
+          "description": "The name of the sampling strategy to use.",
+          "default": "",
+          "required": false
+        }
+      ]
+    },
+    "ebpf": {
+      "name": "ebpf",
+      "description": "The ebpf block configures eBPF-specific settings.",
+      "attributes": [
+        {
+          "name": "wakeup_len",
+          "type": "int",
+          "capsules": [],
+          "description": "Number of messages to accumulate before wakeup request.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "track_request_headers",
+          "type": "bool",
+          "capsules": [],
+          "description": "Enable tracking of request headers for Traceparent fields.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "http_request_timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "Timeout for HTTP requests.",
+          "default": "30s",
+          "required": false
+        },
+        {
+          "name": "context_propagation",
+          "type": "string",
+          "capsules": [],
+          "description": "Enables injecting of the Traceparent header value for outgoing HTTP requests.",
+          "default": "disabled",
+          "required": false
+        },
+        {
+          "name": "high_request_volume",
+          "type": "bool",
+          "capsules": [],
+          "description": "Optimize for immediate request information when response is seen.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "heuristic_sql_detect",
+          "type": "bool",
+          "capsules": [],
+          "description": "Enable heuristic-based detection of SQL requests.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "filters": {
+      "name": "filters",
+      "description": "The filters block allows you to filter both application and network metrics by attribute values.",
+      "attributes": [
+        {
+          "name": "attr",
+          "type": "string",
+          "capsules": [],
+          "description": "The name of the attribute to match.",
+          "required": true
+        },
+        {
+          "name": "match",
+          "type": "string",
+          "capsules": [],
+          "description": "String to match attribute values.",
+          "required": false
+        },
+        {
+          "name": "not_match",
+          "type": "string",
+          "capsules": [],
+          "description": "String to exclude matching values.",
+          "required": false
+        }
+      ]
+    },
+    "metrics": {
+      "name": "metrics",
+      "description": "The metrics block configures which metrics Beyla collects.",
+      "attributes": [
+        {
+          "name": "allow_service_graph_self_references",
+          "type": "bool",
+          "capsules": [],
+          "description": "Allow service graph metrics to reference the same service.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "exemplar_filter",
+          "type": "string",
+          "capsules": [],
+          "description": "Controls when exemplars are attached to metrics.",
+          "default": "always_off",
+          "required": false
+        },
+        {
+          "name": "extra_resource_labels",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of OTEL resource labels to include on target_info.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "extra_span_resource_labels",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of OTEL resource labels to include on span metrics.",
+          "default": "[\"k8s.cluster.name\", \"k8s.namespace.name\", \"service.version\", \"deployment.environment\"]",
+          "required": false
+        },
+        {
+          "name": "features",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of features to enable for the metrics.",
+          "default": "[\"application\"]",
+          "required": false
+        },
+        {
+          "name": "instrumentations",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of instrumentations to enable for the metrics.",
+          "default": "[\"*\"]",
+          "required": false
+        },
+        {
+          "name": "native_histograms",
+          "type": "bool",
+          "capsules": [],
+          "description": "Use Prometheus native histograms.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "routes": {
+      "name": "routes",
+      "description": "The routes block configures the routes to match HTTP paths into user-provided HTTP routes.",
+      "attributes": [
+        {
+          "name": "ignore_mode",
+          "type": "string",
+          "capsules": [],
+          "description": "The mode to use when ignoring patterns.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "ignored_patterns",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of provided URL path patterns to ignore from http.route trace/metric property.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "patterns",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of provided URL path patterns to set the http.route trace/metric property.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "unmatched",
+          "type": "string",
+          "capsules": [],
+          "description": "Specifies what to do when a trace HTTP path doesn't match any of the patterns entries.",
+          "default": "heuristic",
+          "required": false
+        },
+        {
+          "name": "wildcard_char",
+          "type": "string",
+          "capsules": [],
+          "description": "Character to use as wildcard in patterns.",
+          "default": "*",
+          "required": false
+        },
+        {
+          "name": "max_path_segment_cardinality",
+          "type": "number",
+          "capsules": [],
+          "description": "Maximum allowed path segment cardinality (per service) for the heuristic matcher.",
+          "default": "10",
+          "required": false
+        }
+      ]
+    },
+    "injector": {
+      "name": "injector",
+      "description": "The injector block configures Beyla SDK injection feature used with the Beyla k8s-injection-controller.",
+      "attributes": [
+        {
+          "name": "enabled_sdks",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of SDK languages to enable for injection (for example, [\"java\", \"dotnet\"]).",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "image_version",
+          "type": "string",
+          "capsules": [],
+          "description": "OCI image version for the composite SDK distribution.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "exporter_otlp_endpoint",
+          "type": "string",
+          "capsules": [],
+          "description": "OTLP endpoint URL used by injected SDKs to export telemetry.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "exporter_otlp_protocol",
+          "type": "string",
+          "capsules": [],
+          "description": "OTLP endpoint protocol used by injected SDKs to export telemetry.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "propagators",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of context propagation formats (for example, [\"tracecontext\", \"baggage\"]).",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "stats": {
+      "name": "stats",
+      "description": "The stats block configures stats observability options for Beyla. You must append stats to the features list in the metrics block to enable stats collection.",
+      "attributes": [
+        {
+          "name": "agent_ip",
+          "type": "string",
+          "capsules": [],
+          "description": "Overrides the reported agent IP address in stats records.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "agent_ip_iface",
+          "type": "string",
+          "capsules": [],
+          "description": "Network interface to obtain the agent IP from.",
+          "default": "external",
+          "required": false
+        },
+        {
+          "name": "agent_ip_type",
+          "type": "string",
+          "capsules": [],
+          "description": "Type of IP address to use.",
+          "default": "any",
+          "required": false
+        },
+        {
+          "name": "cidrs",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of CIDR ranges used to decorate src.cidr and dst.cidr attributes.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "print_stats",
+          "type": "bool",
+          "capsules": [],
+          "description": "Print stats records to stdout for debugging.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "Metrics": {
+      "name": "Metrics",
+      "description": "This example uses a prometheus.scrape component to collect metrics from beyla.ebpf of the specified port:",
+      "attributes": []
+    },
+    "Traces": {
+      "name": "Traces",
+      "description": "This example gets traces from beyla.ebpf and forwards them to otlp:",
+      "attributes": []
+    }
+  },
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The targets that can be used to collect metrics of instrumented services with eBPF."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/beyla/beyla.ebpf/",
+  "wiring": {
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  }
+}

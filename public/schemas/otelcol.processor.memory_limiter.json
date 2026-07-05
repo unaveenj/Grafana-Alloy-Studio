@@ -1,0 +1,134 @@
+{
+  "name": "otelcol.processor.memory_limiter",
+  "stage": "general-availability",
+  "summary": "otelcol.processor.memory_limiter is used to prevent out of memory situations on a telemetry pipeline by performing periodic checks of memory usage. If usage exceeds the defined limits, data is dropped and garbage collections are triggered to reduce it.",
+  "usage": "otelcol.processor.memory_limiter \"<LABEL>\" {\n  check_interval = \"1s\"\n\n  limit = \"50MiB\" // alternatively, set `limit_percentage` and `spike_limit_percentage`\n\n  output {\n    metrics = [...]\n    logs    = [...]\n    traces  = [...]\n  }\n}",
+  "attributes": [
+    {
+      "name": "check_interval",
+      "type": "duration",
+      "capsules": [],
+      "description": "How often to check memory usage.",
+      "required": true
+    },
+    {
+      "name": "limit_percentage",
+      "type": "int",
+      "capsules": [],
+      "description": "Maximum amount of total available memory targeted to be allocated by the process heap.",
+      "default": "0",
+      "required": false
+    },
+    {
+      "name": "limit",
+      "type": "string",
+      "capsules": [],
+      "description": "Maximum amount of memory targeted to be allocated by the process heap.",
+      "default": "0MiB",
+      "required": false
+    },
+    {
+      "name": "spike_limit_percentage",
+      "type": "int",
+      "capsules": [],
+      "description": "Maximum spike expected between the measurements of memory usage.",
+      "default": "0",
+      "required": false
+    },
+    {
+      "name": "spike_limit",
+      "type": "string",
+      "capsules": [],
+      "description": "Maximum spike expected between the measurements of memory usage.",
+      "default": "20% of limit",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "output"
+      ],
+      "description": "Configures where to send received telemetry data.",
+      "required": true
+    },
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "output": {
+      "name": "output",
+      "description": "The output block configures a set of components to forward resulting telemetry data to.",
+      "attributes": [
+        {
+          "name": "logs",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send logs to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "metrics",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send metrics to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "traces",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send traces to.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "input",
+      "type": "otelcol.Consumer",
+      "capsules": [
+        "otelcol.Consumer"
+      ],
+      "description": "A value that other components can use to send telemetry data to."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.processor.memory_limiter/",
+  "wiring": {
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  }
+}

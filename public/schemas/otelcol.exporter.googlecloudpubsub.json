@@ -1,0 +1,306 @@
+{
+  "name": "otelcol.exporter.googlecloudpubsub",
+  "stage": "general-availability",
+  "summary": "> Community: This component is developed, maintained, and supported by the Alloy user community. > Grafana doesn't offer commercial support for this component. > To enable and use community components, you must set the --feature.community-components.enabled flag to true. > > Refer to Community components for more information.",
+  "usage": "otelcol.exporter.googlecloudpubsub \"<LABEL>\" {\n    project = \"<PROJECT-ID>\"\n    topic   = \"projects/<PROJECT-ID>/topics/<TOPIC-NAME>\"\n}",
+  "attributes": [
+    {
+      "name": "topic",
+      "type": "string",
+      "capsules": [],
+      "description": "The topic name to send OTLP data over. The topic name should be a fully qualified resource name, for example, projects/otel-project/topics/otlp.",
+      "default": "",
+      "required": true
+    },
+    {
+      "name": "compression",
+      "type": "string",
+      "capsules": [],
+      "description": "The compression used on the data sent to the topic. Only gzip is supported. Default is no compression.",
+      "default": "",
+      "required": false
+    },
+    {
+      "name": "endpoint",
+      "type": "string",
+      "capsules": [],
+      "description": "Override the default Pub/Sub endpoint. This is useful when connecting to the Pub/Sub emulator instance or switching between global and regional service endpoints.",
+      "default": "",
+      "required": false
+    },
+    {
+      "name": "insecure",
+      "type": "bool",
+      "capsules": [],
+      "description": "Allows performing insecure SSL connections and transfers. This is useful when connecting to a local emulator instance. Only has effect if you set endpoint.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "project",
+      "type": "string",
+      "capsules": [],
+      "description": "Google Cloud Platform project identifier.",
+      "default": "Fetch from credentials",
+      "required": false
+    },
+    {
+      "name": "timeout",
+      "type": "Duration",
+      "capsules": [],
+      "description": "Timeout for calls to the Pub/Sub API.",
+      "default": "12s",
+      "required": false
+    },
+    {
+      "name": "user_agent",
+      "type": "string",
+      "capsules": [],
+      "description": "Override the user agent string on requests to Cloud Monitoring. This only applies to metrics. Specify {{version}} to include the application version number.",
+      "default": "opentelemetry-collector-contrib {{version}}",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    },
+    {
+      "path": [
+        "ordering"
+      ],
+      "description": "Configures the Pub/Sub ordering feature.",
+      "required": false
+    },
+    {
+      "path": [
+        "retry_on_failure"
+      ],
+      "description": "Configures the retry behavior when the receiver encounters an error downstream in the pipeline.",
+      "required": false
+    },
+    {
+      "path": [
+        "sending_queue"
+      ],
+      "description": "Configures batching of data before sending.",
+      "required": false
+    },
+    {
+      "path": [
+        "watermark"
+      ],
+      "description": "Behaviour of how the ce-time attribute is set.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "Authenticating": {
+      "name": "Authenticating",
+      "description": "Refer to the Google Cloud Pub/Sub Exporter and Google Cloud Exporter documentation for more detailed information about authentication.",
+      "attributes": []
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "ordering": {
+      "name": "ordering",
+      "description": "The following arguments are supported:",
+      "attributes": [
+        {
+          "name": "enabled",
+          "type": "bool",
+          "capsules": [],
+          "description": "Enables ordering.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "from_resource_attribute",
+          "type": "string",
+          "capsules": [],
+          "description": "Resource attribute used as the ordering key. Required when enabled is true. If the resource attribute is missing or has an empty value, messages aren't ordered for this resource.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "remove_resource_attribute",
+          "type": "string",
+          "capsules": [],
+          "description": "Whether the ordering key resource attribute specified from_resource_attribute should be removed from the resource attributes.",
+          "default": "",
+          "required": false
+        }
+      ]
+    },
+    "retry_on_failure": {
+      "name": "retry_on_failure",
+      "description": "The retry_on_failure block configures how failed requests to Datadog are retried.",
+      "attributes": [
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Enables retrying failed requests.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "initial_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "Initial time to wait before retrying a failed request.",
+          "default": "5s",
+          "required": false
+        },
+        {
+          "name": "max_elapsed_time",
+          "type": "duration",
+          "capsules": [],
+          "description": "Maximum time to wait before discarding a failed batch.",
+          "default": "5m",
+          "required": false
+        },
+        {
+          "name": "max_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "Maximum time to wait between retries.",
+          "default": "30s",
+          "required": false
+        },
+        {
+          "name": "multiplier",
+          "type": "number",
+          "capsules": [],
+          "description": "Factor to grow wait time before retrying.",
+          "default": "1.5",
+          "required": false
+        },
+        {
+          "name": "randomization_factor",
+          "type": "number",
+          "capsules": [],
+          "description": "Factor to randomize wait time before retrying.",
+          "default": "0.5",
+          "required": false
+        }
+      ]
+    },
+    "sending_queue": {
+      "name": "sending_queue",
+      "description": "The sending_queue block configures an in-memory buffer of batches before data is sent to the HTTP server.",
+      "attributes": [
+        {
+          "name": "block_on_overflow",
+          "type": "boolean",
+          "capsules": [],
+          "description": "The behavior when the component's TotalSize limit is reached.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Enables a buffer before sending data to the client.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "num_consumers",
+          "type": "number",
+          "capsules": [],
+          "description": "Number of readers to send batches written to the queue in parallel.",
+          "default": "10",
+          "required": false
+        },
+        {
+          "name": "queue_size",
+          "type": "number",
+          "capsules": [],
+          "description": "Maximum number of unwritten batches allowed in the queue at the same time.",
+          "default": "1000",
+          "required": false
+        },
+        {
+          "name": "sizer",
+          "type": "string",
+          "capsules": [],
+          "description": "How the queue and batching is measured.",
+          "default": "requests",
+          "required": false
+        },
+        {
+          "name": "wait_for_result",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Determines if incoming requests are blocked until the request is processed or not.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "storage",
+          "type": "capsule(otelcol.Handler)",
+          "capsules": [],
+          "description": "Handler from an otelcol.storage component to use to enable a persistent queue mechanism.",
+          "required": false
+        }
+      ]
+    },
+    "watermark": {
+      "name": "watermark",
+      "description": "The following arguments are supported:",
+      "attributes": [
+        {
+          "name": "behavior",
+          "type": "string",
+          "capsules": [],
+          "description": "current sets the ce-time attribute to the system clock, earliest sets the attribute to the smallest timestamp of all the messages.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "allow_drift",
+          "type": "Duration",
+          "capsules": [],
+          "description": "The maximum difference the ce-time attribute can have from the system clock. If you set allow_drift to 0s and behavior to earliest, the maximum drift from the clock is allowed.",
+          "default": "0s",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "input",
+      "type": "otelcol.Consumer",
+      "capsules": [
+        "otelcol.Consumer"
+      ],
+      "description": "A value other components can use to send telemetry data to."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.exporter.googlecloudpubsub/",
+  "wiring": {
+    "accepts": [],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  }
+}

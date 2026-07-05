@@ -1,0 +1,435 @@
+{
+  "name": "mimir.alerts.kubernetes",
+  "stage": "experimental",
+  "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+  "usage": "mimir.alerts.kubernetes \"<LABEL>\" {\n  address       = \"<MIMIR_URL>\"\n  global_config = \"...\"\n}",
+  "attributes": [
+    {
+      "name": "address",
+      "type": "string",
+      "capsules": [],
+      "description": "URL of the Mimir Alertmanager.",
+      "required": true
+    },
+    {
+      "name": "global_config",
+      "type": "secret",
+      "capsules": [],
+      "description": "Alertmanager configuration to be merged with AlertmanagerConfig CRDs.",
+      "required": true
+    },
+    {
+      "name": "bearer_token_file",
+      "type": "string",
+      "capsules": [],
+      "description": "File containing a bearer token to authenticate with.",
+      "required": false
+    },
+    {
+      "name": "bearer_token",
+      "type": "secret",
+      "capsules": [],
+      "description": "Bearer token to authenticate with.",
+      "required": false
+    },
+    {
+      "name": "enable_http2",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether HTTP2 is supported for requests.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "follow_redirects",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether redirects returned by the server should be followed.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "http_headers",
+      "type": "map(list(secret))",
+      "capsules": [],
+      "description": "Custom HTTP headers to be sent along with each request. The map key is the header name.",
+      "required": false
+    },
+    {
+      "name": "no_proxy",
+      "type": "string",
+      "capsules": [],
+      "description": "Comma-separated list of IP addresses, CIDR notations, and domain names to exclude from proxying.",
+      "required": false
+    },
+    {
+      "name": "proxy_connect_header",
+      "type": "map(list(secret))",
+      "capsules": [],
+      "description": "Specifies headers to send to proxies during CONNECT requests.",
+      "required": false
+    },
+    {
+      "name": "proxy_from_environment",
+      "type": "bool",
+      "capsules": [],
+      "description": "Use the proxy URL indicated by environment variables.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "proxy_url",
+      "type": "string",
+      "capsules": [],
+      "description": "HTTP proxy to send requests through.",
+      "required": false
+    },
+    {
+      "name": "sync_interval",
+      "type": "duration",
+      "capsules": [],
+      "description": "Amount of time between reconciliations with Mimir.",
+      "default": "5m",
+      "required": false
+    },
+    {
+      "name": "template_files",
+      "type": "map(string)",
+      "capsules": [],
+      "description": "A map of Alertmanager template files.",
+      "default": "{}",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "authorization"
+      ],
+      "description": "Configure generic authorization to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "basic_auth"
+      ],
+      "description": "Configure basic_auth for authenticating to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "oauth2"
+      ],
+      "description": "Configure OAuth 2.0 for authenticating to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "oauth2",
+        "tls_config"
+      ],
+      "description": "Configure TLS settings for connecting to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "alertmanagerconfig_namespace_selector"
+      ],
+      "description": "Label selector for Namespace resources.",
+      "required": false
+    },
+    {
+      "path": [
+        "alertmanagerconfig_namespace_selector",
+        "match_expression"
+      ],
+      "description": "Label match expression for Namespace resources.",
+      "required": false
+    },
+    {
+      "path": [
+        "alertmanagerconfig_selector"
+      ],
+      "description": "Label selector for AlertmanagerConfig resources.",
+      "required": false
+    },
+    {
+      "path": [
+        "alertmanagerconfig_selector",
+        "match_expression"
+      ],
+      "description": "Label match expression for AlertmanagerConfig resources.",
+      "required": false
+    },
+    {
+      "path": [
+        "alertmanagerconfig_matcher"
+      ],
+      "description": "Strategy to match alerts to AlertmanagerConfig resources.",
+      "required": false
+    },
+    {
+      "path": [
+        "tls_config"
+      ],
+      "description": "Configure TLS settings for connecting to the endpoint.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "authorization": {
+      "name": "authorization",
+      "description": "credential and credentials_file are mutually exclusive, and only one can be provided inside an authorization block.",
+      "attributes": [
+        {
+          "name": "credentials_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing the secret value.",
+          "required": false
+        },
+        {
+          "name": "credentials",
+          "type": "secret",
+          "capsules": [],
+          "description": "Secret value.",
+          "required": false
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "capsules": [],
+          "description": "Authorization type, for example, \"Bearer\".",
+          "required": false
+        }
+      ]
+    },
+    "basic_auth": {
+      "name": "basic_auth",
+      "description": "password and password_file are mutually exclusive, and only one can be provided inside a basic_auth block.",
+      "attributes": [
+        {
+          "name": "password_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing the basic auth password.",
+          "required": false
+        },
+        {
+          "name": "password",
+          "type": "secret",
+          "capsules": [],
+          "description": "Basic auth password.",
+          "required": false
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "capsules": [],
+          "description": "Basic auth username.",
+          "required": false
+        }
+      ]
+    },
+    "match_expression": {
+      "name": "match_expression",
+      "description": "The match_expression block describes a Kubernetes label match expression for AlertmanagerConfig CRDs or namespace discovery.",
+      "attributes": [
+        {
+          "name": "key",
+          "type": "string",
+          "capsules": [],
+          "description": "The label name to match against.",
+          "required": true
+        },
+        {
+          "name": "operator",
+          "type": "string",
+          "capsules": [],
+          "description": "The operator to use when matching.",
+          "required": true
+        },
+        {
+          "name": "values",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "The values used when matching.",
+          "required": false
+        }
+      ]
+    },
+    "alertmanagerconfig_matcher": {
+      "name": "alertmanagerconfig_matcher",
+      "description": "The alertmanagerconfig_matcher block describes the strategy used by AlertmanagerConfig objects to match alerts in the routes and inhibition rules.",
+      "attributes": [
+        {
+          "name": "strategy",
+          "type": "string",
+          "capsules": [],
+          "description": "Strategy for adding matchers to AlertmanagerConfig CRDs.",
+          "default": "OnNamespace",
+          "required": false
+        },
+        {
+          "name": "alertmanager_namespace",
+          "type": "string",
+          "capsules": [],
+          "description": "Namespace to use when alertmanagerconfig_matcher_strategy is set to \"OnNamespaceExceptForAlertmanagerNamespace\".",
+          "required": false
+        }
+      ]
+    },
+    "oauth2": {
+      "name": "oauth2",
+      "description": "client_secret and client_secret_file are mutually exclusive, and only one can be provided inside an oauth2 block.",
+      "attributes": [
+        {
+          "name": "client_id",
+          "type": "string",
+          "capsules": [],
+          "description": "OAuth2 client ID.",
+          "required": false
+        },
+        {
+          "name": "client_secret_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing the OAuth2 client secret.",
+          "required": false
+        },
+        {
+          "name": "client_secret",
+          "type": "secret",
+          "capsules": [],
+          "description": "OAuth2 client secret.",
+          "required": false
+        },
+        {
+          "name": "endpoint_params",
+          "type": "map(string)",
+          "capsules": [],
+          "description": "Optional parameters to append to the token URL.",
+          "required": false
+        },
+        {
+          "name": "no_proxy",
+          "type": "string",
+          "capsules": [],
+          "description": "Comma-separated list of IP addresses, CIDR notations, and domain names to exclude from proxying.",
+          "required": false
+        },
+        {
+          "name": "proxy_connect_header",
+          "type": "map(list(secret))",
+          "capsules": [],
+          "description": "Specifies headers to send to proxies during CONNECT requests.",
+          "required": false
+        },
+        {
+          "name": "proxy_from_environment",
+          "type": "bool",
+          "capsules": [],
+          "description": "Use the proxy URL indicated by environment variables.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "proxy_url",
+          "type": "string",
+          "capsules": [],
+          "description": "HTTP proxy to send requests through.",
+          "required": false
+        },
+        {
+          "name": "scopes",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of scopes to authenticate with.",
+          "required": false
+        },
+        {
+          "name": "token_url",
+          "type": "string",
+          "capsules": [],
+          "description": "URL to fetch the token from.",
+          "required": false
+        }
+      ]
+    },
+    "tls_config": {
+      "name": "tls_config",
+      "description": "The following pairs of arguments are mutually exclusive and can't both be set simultaneously:",
+      "attributes": [
+        {
+          "name": "ca_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "CA PEM-encoded text to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "CA certificate to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "cert_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "cert_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "insecure_skip_verify",
+          "type": "bool",
+          "capsules": [],
+          "description": "Disables validation of the server certificate.",
+          "required": false
+        },
+        {
+          "name": "key_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Key file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "key_pem",
+          "type": "secret",
+          "capsules": [],
+          "description": "Key PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "min_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Minimum acceptable TLS version.",
+          "required": false
+        },
+        {
+          "name": "server_name",
+          "type": "string",
+          "capsules": [],
+          "description": "ServerName extension to indicate the name of the server.",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/mimir/mimir.alerts.kubernetes/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

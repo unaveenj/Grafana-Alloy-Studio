@@ -1,0 +1,135 @@
+{
+  "name": "prometheus.exporter.azure",
+  "stage": "general-availability",
+  "summary": "The prometheus.exporter.azure component embeds azure-metrics-exporter to collect metrics from Azure Monitor.",
+  "usage": "prometheus.exporter.azure \"<LABEL>\" {\n        subscriptions = [\n                <SUB_ID_1>,\n                <SUB_ID_2>,\n                ...\n        ]\n\n        resource_type = \"<RESOURCE_TYPE>\"\n\n        metrics = [\n                \"<METRIC_1>\",\n                \"<METRIC_2>\",\n                ...\n        ]\n}",
+  "attributes": [
+    {
+      "name": "metrics",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "The metrics to scrape from resources.",
+      "required": true
+    },
+    {
+      "name": "resource_type",
+      "type": "string",
+      "capsules": [],
+      "description": "The Azure Resource Type to scrape metrics for.",
+      "required": true
+    },
+    {
+      "name": "subscriptions",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "List of subscriptions to scrape metrics from.",
+      "required": true
+    },
+    {
+      "name": "azure_cloud_environment",
+      "type": "string",
+      "capsules": [],
+      "description": "Name of the cloud environment to connect to.",
+      "default": "azurecloud",
+      "required": false
+    },
+    {
+      "name": "included_dimensions",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "List of dimensions to include on the final metrics.",
+      "required": false
+    },
+    {
+      "name": "included_resource_tags",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "List of resource tags to include on the final metrics.",
+      "default": "[\"owner\"]",
+      "required": false
+    },
+    {
+      "name": "metric_aggregations",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "Aggregations to apply for the metrics produced.",
+      "required": false
+    },
+    {
+      "name": "metric_help_template",
+      "type": "string",
+      "capsules": [],
+      "description": "Description of the metric.",
+      "default": "Azure metric {metric} for {type} with aggregation {aggregation} as {unit}",
+      "required": false
+    },
+    {
+      "name": "metric_name_template",
+      "type": "string",
+      "capsules": [],
+      "description": "Metric template used to expose the metrics.",
+      "default": "azure_{type}_{metric}_{aggregation}_{unit}",
+      "required": false
+    },
+    {
+      "name": "metric_namespace",
+      "type": "string",
+      "capsules": [],
+      "description": "Namespace for resource_type which have multiple levels of metrics.",
+      "required": false
+    },
+    {
+      "name": "regions",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "The list of regions for gathering metrics. Gathers metrics for all resources in the subscription. Can't be used if resource_graph_query_filter is set.",
+      "required": false
+    },
+    {
+      "name": "resource_graph_query_filter",
+      "type": "string",
+      "capsules": [],
+      "description": "The Kusto query filter to apply when searching for resources. Can't be used if regions is set.",
+      "required": false
+    },
+    {
+      "name": "timespan",
+      "type": "string",
+      "capsules": [],
+      "description": "ISO8601 Duration over which the metrics are being queried.",
+      "default": "PT5M\" (5 minutes)",
+      "required": false
+    },
+    {
+      "name": "interval",
+      "type": "string",
+      "capsules": [],
+      "description": "ISO8601 Duration used when to generate individual datapoints in Azure Monitor. Must be smaller than timespan.",
+      "default": "PT1M\" (1 minute)",
+      "required": false
+    },
+    {
+      "name": "validate_dimensions",
+      "type": "bool",
+      "capsules": [],
+      "description": "Enable dimension validation in the azure SDK.",
+      "default": "false",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {},
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The targets that can be used to collect exporter metrics."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.azure/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

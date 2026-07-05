@@ -1,0 +1,490 @@
+{
+  "name": "loki.source.podlogs",
+  "stage": "general-availability",
+  "summary": "loki.source.podlogs discovers PodLogs resources on Kubernetes. The PodLogs resources provide rules for which Kubernetes Pods to discover on your cluster.",
+  "usage": "loki.source.podlogs \"<LABEL>\" {\n  forward_to = <RECEIVER_LIST>\n}",
+  "attributes": [
+    {
+      "name": "forward_to",
+      "type": "list(LogsReceiver)",
+      "capsules": [
+        "LogsReceiver"
+      ],
+      "description": "List of receivers to send log entries to.",
+      "required": true
+    },
+    {
+      "name": "preserve_discovered_labels",
+      "type": "bool",
+      "capsules": [],
+      "description": "Preserve discovered pod metadata labels for use by downstream components.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "tail_from_end",
+      "type": "bool",
+      "capsules": [],
+      "description": "Start reading from the end of the log stream for newly discovered Pod containers.",
+      "default": "false",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "client"
+      ],
+      "description": "Configures Kubernetes client used to tail logs.",
+      "required": false
+    },
+    {
+      "path": [
+        "client",
+        "authorization"
+      ],
+      "description": "Configure generic authorization to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "client",
+        "basic_auth"
+      ],
+      "description": "Configure basic_auth for authenticating to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "client",
+        "oauth2"
+      ],
+      "description": "Configure OAuth 2.0 for authenticating to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "client",
+        "oauth2",
+        "tls_config"
+      ],
+      "description": "Configure TLS settings for connecting to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "client",
+        "tls_config"
+      ],
+      "description": "Configure TLS settings for connecting to the endpoint.",
+      "required": false
+    },
+    {
+      "path": [
+        "clustering"
+      ],
+      "description": "Configure the component for when Alloy is running in clustered mode.",
+      "required": false
+    },
+    {
+      "path": [
+        "namespace_selector"
+      ],
+      "description": "Label selector for which namespaces to discover PodLogs in.",
+      "required": false
+    },
+    {
+      "path": [
+        "namespace_selector",
+        "match_expression"
+      ],
+      "description": "Label selector expression for which namespaces to discover PodLogs in.",
+      "required": false
+    },
+    {
+      "path": [
+        "node_filter"
+      ],
+      "description": "Filter Pods by node to limit discovery scope.",
+      "required": false
+    },
+    {
+      "path": [
+        "selector"
+      ],
+      "description": "Label selector for which PodLogs to discover.",
+      "required": false
+    },
+    {
+      "path": [
+        "selector",
+        "match_expression"
+      ],
+      "description": "Label selector expression for which PodLogs to discover.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "PodLogsSpec": {
+      "name": "PodLogsSpec",
+      "description": "PodLogsSpec describes a set of Pods to collect logs from.",
+      "attributes": []
+    },
+    "client": {
+      "name": "client",
+      "description": "The client block configures the Kubernetes client used to tail logs from containers.",
+      "attributes": [
+        {
+          "name": "api_server",
+          "type": "string",
+          "capsules": [],
+          "description": "URL of the Kubernetes API server.",
+          "required": false
+        },
+        {
+          "name": "bearer_token_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing a bearer token to authenticate with.",
+          "required": false
+        },
+        {
+          "name": "bearer_token",
+          "type": "secret",
+          "capsules": [],
+          "description": "Bearer token to authenticate with.",
+          "required": false
+        },
+        {
+          "name": "enable_http2",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether HTTP2 is supported for requests.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "follow_redirects",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether redirects returned by the server should be followed.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "http_headers",
+          "type": "map(list(secret))",
+          "capsules": [],
+          "description": "Custom HTTP headers to be sent along with each request. The map key is the header name.",
+          "required": false
+        },
+        {
+          "name": "kubeconfig_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path of the kubeconfig file to use for connecting to Kubernetes.",
+          "required": false
+        },
+        {
+          "name": "no_proxy",
+          "type": "string",
+          "capsules": [],
+          "description": "Comma-separated list of IP addresses, CIDR notations, and domain names to exclude from proxying.",
+          "required": false
+        },
+        {
+          "name": "proxy_connect_header",
+          "type": "map(list(secret))",
+          "capsules": [],
+          "description": "Specifies headers to send to proxies during CONNECT requests.",
+          "required": false
+        },
+        {
+          "name": "proxy_from_environment",
+          "type": "bool",
+          "capsules": [],
+          "description": "Use the proxy URL indicated by environment variables.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "proxy_url",
+          "type": "string",
+          "capsules": [],
+          "description": "HTTP proxy to send requests through.",
+          "required": false
+        }
+      ]
+    },
+    "authorization": {
+      "name": "authorization",
+      "description": "credential and credentials_file are mutually exclusive, and only one can be provided inside an authorization block.",
+      "attributes": [
+        {
+          "name": "credentials_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing the secret value.",
+          "required": false
+        },
+        {
+          "name": "credentials",
+          "type": "secret",
+          "capsules": [],
+          "description": "Secret value.",
+          "required": false
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "capsules": [],
+          "description": "Authorization type, for example, \"Bearer\".",
+          "required": false
+        }
+      ]
+    },
+    "basic_auth": {
+      "name": "basic_auth",
+      "description": "password and password_file are mutually exclusive, and only one can be provided inside a basic_auth block.",
+      "attributes": [
+        {
+          "name": "password_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing the basic auth password.",
+          "required": false
+        },
+        {
+          "name": "password",
+          "type": "secret",
+          "capsules": [],
+          "description": "Basic auth password.",
+          "required": false
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "capsules": [],
+          "description": "Basic auth username.",
+          "required": false
+        }
+      ]
+    },
+    "clustering": {
+      "name": "clustering",
+      "description": "When Alloy is using clustering, and enabled is set to true, then this",
+      "attributes": [
+        {
+          "name": "enabled",
+          "type": "bool",
+          "capsules": [],
+          "description": "Distribute log collection with other cluster nodes.",
+          "required": true
+        }
+      ]
+    },
+    "node_filter": {
+      "name": "node_filter",
+      "description": "The node_filter block configures node-based filtering for Pod discovery.",
+      "attributes": [
+        {
+          "name": "enabled",
+          "type": "bool",
+          "capsules": [],
+          "description": "Enable node-based filtering for Pod discovery.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "node_name",
+          "type": "string",
+          "capsules": [],
+          "description": "Node name to filter Pods by. Falls back to the NODE_NAME environment variable if empty.",
+          "default": "",
+          "required": false
+        }
+      ]
+    },
+    "match_expression": {
+      "name": "match_expression",
+      "description": "The match_expression block describes a Kubernetes label match expression for PodLogs or Namespace discovery.",
+      "attributes": [
+        {
+          "name": "key",
+          "type": "string",
+          "capsules": [],
+          "description": "The label name to match against.",
+          "required": true
+        },
+        {
+          "name": "operator",
+          "type": "string",
+          "capsules": [],
+          "description": "The operator to use when matching.",
+          "required": true
+        },
+        {
+          "name": "values",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "The values used when matching.",
+          "required": false
+        }
+      ]
+    },
+    "oauth2": {
+      "name": "oauth2",
+      "description": "client_secret and client_secret_file are mutually exclusive, and only one can be provided inside an oauth2 block.",
+      "attributes": [
+        {
+          "name": "client_id",
+          "type": "string",
+          "capsules": [],
+          "description": "OAuth2 client ID.",
+          "required": false
+        },
+        {
+          "name": "client_secret_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing the OAuth2 client secret.",
+          "required": false
+        },
+        {
+          "name": "client_secret",
+          "type": "secret",
+          "capsules": [],
+          "description": "OAuth2 client secret.",
+          "required": false
+        },
+        {
+          "name": "endpoint_params",
+          "type": "map(string)",
+          "capsules": [],
+          "description": "Optional parameters to append to the token URL.",
+          "required": false
+        },
+        {
+          "name": "no_proxy",
+          "type": "string",
+          "capsules": [],
+          "description": "Comma-separated list of IP addresses, CIDR notations, and domain names to exclude from proxying.",
+          "required": false
+        },
+        {
+          "name": "proxy_connect_header",
+          "type": "map(list(secret))",
+          "capsules": [],
+          "description": "Specifies headers to send to proxies during CONNECT requests.",
+          "required": false
+        },
+        {
+          "name": "proxy_from_environment",
+          "type": "bool",
+          "capsules": [],
+          "description": "Use the proxy URL indicated by environment variables.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "proxy_url",
+          "type": "string",
+          "capsules": [],
+          "description": "HTTP proxy to send requests through.",
+          "required": false
+        },
+        {
+          "name": "scopes",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of scopes to authenticate with.",
+          "required": false
+        },
+        {
+          "name": "token_url",
+          "type": "string",
+          "capsules": [],
+          "description": "URL to fetch the token from.",
+          "required": false
+        }
+      ]
+    },
+    "tls_config": {
+      "name": "tls_config",
+      "description": "The following pairs of arguments are mutually exclusive and can't both be set simultaneously:",
+      "attributes": [
+        {
+          "name": "ca_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "CA PEM-encoded text to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "CA certificate to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "cert_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "cert_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "insecure_skip_verify",
+          "type": "bool",
+          "capsules": [],
+          "description": "Disables validation of the server certificate.",
+          "required": false
+        },
+        {
+          "name": "key_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Key file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "key_pem",
+          "type": "secret",
+          "capsules": [],
+          "description": "Key PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "min_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Minimum acceptable TLS version.",
+          "required": false
+        },
+        {
+          "name": "server_name",
+          "type": "string",
+          "capsules": [],
+          "description": "ServerName extension to indicate the name of the server.",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/loki/loki.source.podlogs/",
+  "wiring": {
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  }
+}

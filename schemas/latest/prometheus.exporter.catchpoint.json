@@ -1,0 +1,47 @@
+{
+  "name": "prometheus.exporter.catchpoint",
+  "stage": "experimental",
+  "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+  "usage": "prometheus.exporter.catchpoint \"<LABEL>\" {\n    port              = \"<PORT>\"\n    verbose_logging   = <VERBOSE_LOGGING>\n    webhook_path      = \"<WEBHOOK_PATH>\"\n}",
+  "attributes": [
+    {
+      "name": "port",
+      "type": "string",
+      "capsules": [],
+      "description": "Sets the port on which the exporter runs.",
+      "default": "9090",
+      "required": false
+    },
+    {
+      "name": "verbose_logging",
+      "type": "bool",
+      "capsules": [],
+      "description": "Enables verbose logging to provide more detailed output for debugging purposes.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "webhook_path",
+      "type": "string",
+      "capsules": [],
+      "description": "Defines the path where the exporter receives webhook data from Catchpoint",
+      "default": "/catchpoint-webhook",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {},
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The targets that can be used to collect exporter metrics."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.catchpoint/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

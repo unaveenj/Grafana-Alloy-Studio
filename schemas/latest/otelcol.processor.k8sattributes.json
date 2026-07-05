@@ -1,0 +1,364 @@
+{
+  "name": "otelcol.processor.k8sattributes",
+  "stage": "general-availability",
+  "summary": "otelcol.processor.k8sattributes accepts telemetry data from other otelcol components and adds Kubernetes metadata to the resource attributes of spans, logs, or metrics.",
+  "usage": "otelcol.processor.k8sattributes \"<LABEL>\" {\n  output {\n    metrics = [...]\n    logs    = [...]\n    traces  = [...]\n  }\n}",
+  "attributes": [
+    {
+      "name": "auth_type",
+      "type": "string",
+      "capsules": [],
+      "description": "Authentication method when connecting to the Kubernetes API.",
+      "default": "serviceAccount",
+      "required": false
+    },
+    {
+      "name": "passthrough",
+      "type": "bool",
+      "capsules": [],
+      "description": "Pass through signals as-is, only adding a k8s.pod.ip resource attribute.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "wait_for_metadata_timeout",
+      "type": "duration",
+      "capsules": [],
+      "description": "How long to wait for Kubernetes metadata to arrive.",
+      "default": "10s",
+      "required": false
+    },
+    {
+      "name": "wait_for_metadata",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to wait for Kubernetes metadata to arrive before processing telemetry.",
+      "default": "false",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "output"
+      ],
+      "description": "Configures where to send received telemetry data.",
+      "required": true
+    },
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    },
+    {
+      "path": [
+        "exclude"
+      ],
+      "description": "Exclude pods from being processed.",
+      "required": false
+    },
+    {
+      "path": [
+        "exclude",
+        "pod"
+      ],
+      "description": "Pod information.",
+      "required": false
+    },
+    {
+      "path": [
+        "extract"
+      ],
+      "description": "Rules for extracting data from Kubernetes.",
+      "required": false
+    },
+    {
+      "path": [
+        "extract",
+        "annotation"
+      ],
+      "description": "Creating resource attributes from Kubernetes annotations.",
+      "required": false
+    },
+    {
+      "path": [
+        "extract",
+        "label"
+      ],
+      "description": "Creating resource attributes from Kubernetes labels.",
+      "required": false
+    },
+    {
+      "path": [
+        "filter"
+      ],
+      "description": "Filters the data loaded from Kubernetes.",
+      "required": false
+    },
+    {
+      "path": [
+        "filter",
+        "field"
+      ],
+      "description": "Filter pods by generic Kubernetes fields.",
+      "required": false
+    },
+    {
+      "path": [
+        "filter",
+        "label"
+      ],
+      "description": "Filter pods by Kubernetes labels.",
+      "required": false
+    },
+    {
+      "path": [
+        "pod_association"
+      ],
+      "description": "Rules to associate Pod metadata with telemetry signals.",
+      "required": false
+    },
+    {
+      "path": [
+        "pod_association",
+        "source"
+      ],
+      "description": "Source information to identify a Pod.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "output": {
+      "name": "output",
+      "description": "The output block configures a set of components to forward resulting telemetry data to.",
+      "attributes": [
+        {
+          "name": "logs",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send logs to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "metrics",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send metrics to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "traces",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send traces to.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "exclude": {
+      "name": "exclude",
+      "description": "The exclude block configures which pods to exclude from the processor.",
+      "attributes": []
+    },
+    "pod": {
+      "name": "pod",
+      "description": "The pod block configures a Pod to be excluded from the processor.",
+      "attributes": [
+        {
+          "name": "name",
+          "type": "string",
+          "capsules": [],
+          "description": "The name of the Pod",
+          "required": true
+        }
+      ]
+    },
+    "extract": {
+      "name": "extract",
+      "description": "The extract block configures which metadata, annotations, and labels to extract from the Pod.",
+      "attributes": [
+        {
+          "name": "deployment_name_from_replicaset",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether to set the deployment name by trimming the hash from the end of the replica set.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "metadata",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Pre-configured metadata keys to add.",
+          "default": "_See below_",
+          "required": false
+        },
+        {
+          "name": "otel_annotations",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether to set the recommended resource attributes.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "annotation": {
+      "name": "annotation",
+      "description": "The annotation block configures how to extract Kubernetes annotations.",
+      "attributes": [
+        {
+          "name": "from",
+          "type": "string",
+          "capsules": [],
+          "description": "The source of the labels or annotations.",
+          "default": "pod",
+          "required": false
+        },
+        {
+          "name": "key_regex",
+          "type": "string",
+          "capsules": [],
+          "description": "A regular expression used to extract a key that matches the regular expression.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "key",
+          "type": "string",
+          "capsules": [],
+          "description": "The annotation or label name. This key must exactly match an annotation or label name.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "tag_name",
+          "type": "string",
+          "capsules": [],
+          "description": "The name of the resource attribute added to logs, metrics, or spans.",
+          "default": "",
+          "required": false
+        }
+      ]
+    },
+    "filter": {
+      "name": "filter",
+      "description": "The filter block configures which nodes to get data from and which fields and labels to fetch.",
+      "attributes": [
+        {
+          "name": "node",
+          "type": "string",
+          "capsules": [],
+          "description": "Configures a Kubernetes node name or host name.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "namespace",
+          "type": "string",
+          "capsules": [],
+          "description": "Filters all pods by the provided namespace. All other pods are ignored.",
+          "default": "",
+          "required": false
+        }
+      ]
+    },
+    "field": {
+      "name": "field",
+      "description": "The field block allows you to filter pods by generic Kubernetes fields.",
+      "attributes": [
+        {
+          "name": "key",
+          "type": "string",
+          "capsules": [],
+          "description": "The key or name of the field or labels that a filter can use.",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "capsules": [],
+          "description": "The value associated with the key that a filter can use.",
+          "required": true
+        },
+        {
+          "name": "op",
+          "type": "string",
+          "capsules": [],
+          "description": "The filter operation to apply on the given key: value pair.",
+          "default": "equals",
+          "required": false
+        }
+      ]
+    },
+    "pod_association": {
+      "name": "pod_association",
+      "description": "The pod_association block configures rules on how to associate logs/traces/metrics to pods.",
+      "attributes": []
+    },
+    "source": {
+      "name": "source",
+      "description": "The source block configures a Pod association rule.",
+      "attributes": [
+        {
+          "name": "from",
+          "type": "string",
+          "capsules": [],
+          "description": "The association method. Currently supports resource_attribute and connection",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "capsules": [],
+          "description": "Name represents extracted key name. For example, ip, pod_uid, k8s.pod.ip",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "input",
+      "type": "otelcol.Consumer",
+      "capsules": [
+        "otelcol.Consumer"
+      ],
+      "description": "A value that other components can use to send telemetry data to."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.processor.k8sattributes/",
+  "wiring": {
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  }
+}

@@ -1,0 +1,457 @@
+{
+  "name": "otelcol.processor.resourcedetection",
+  "stage": "general-availability",
+  "summary": "otelcol.processor.resourcedetection detects resource information from the host in a format that conforms to the OpenTelemetry resource semantic conventions, and appends or overrides the resource values in the telemetry data with this information.",
+  "usage": "otelcol.processor.resourcedetection \"<LABEL>\" {\n  output {\n    logs    = [...]\n    metrics = [...]\n    traces  = [...]\n  }\n}",
+  "attributes": [
+    {
+      "name": "detectors",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "An ordered list of named detectors used to detect resource information.",
+      "default": "[\"env\"]",
+      "required": false
+    },
+    {
+      "name": "override",
+      "type": "bool",
+      "capsules": [],
+      "description": "Configures whether existing resource attributes should be overridden or preserved.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "timeout",
+      "type": "duration",
+      "capsules": [],
+      "description": "Timeout by which all specified detectors must complete.",
+      "default": "5s",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "output"
+      ],
+      "description": "Configures where to send received telemetry data.",
+      "required": true
+    },
+    {
+      "path": [
+        "akamai"
+      ],
+      "description": "Queries the Akamai connected cloud instance metadata service to retrieve various resource attributes.",
+      "required": false
+    },
+    {
+      "path": [
+        "alibaba_ecs"
+      ],
+      "description": "Queries the Alibaba Cloud ECS metadata service to retrieve various resource attributes.",
+      "required": false
+    },
+    {
+      "path": [
+        "aks"
+      ],
+      "description": "Adds resource attributes related to Azure AKS.",
+      "required": false
+    },
+    {
+      "path": [
+        "azure"
+      ],
+      "description": "Queries the Azure Instance Metadata Service to retrieve various resource attributes.",
+      "required": false
+    },
+    {
+      "path": [
+        "consul"
+      ],
+      "description": "Queries a Consul agent and reads its configuration endpoint to retrieve values for resource attributes.",
+      "required": false
+    },
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    },
+    {
+      "path": [
+        "docker"
+      ],
+      "description": "Queries the Docker daemon to retrieve various resource attributes from the host machine.",
+      "required": false
+    },
+    {
+      "path": [
+        "digitalocean"
+      ],
+      "description": "Queries the DigitalOcean instance metadata API to retrieve various resource attributes.",
+      "required": false
+    },
+    {
+      "path": [
+        "ec2"
+      ],
+      "description": "Reads resource information from the EC2 instance metadata API.",
+      "required": false
+    },
+    {
+      "path": [
+        "ecs"
+      ],
+      "description": "Queries the Task Metadata Endpoint to record information about the current ECS Task.",
+      "required": false
+    },
+    {
+      "path": [
+        "eks"
+      ],
+      "description": "Adds resource attributes for Amazon EKS.",
+      "required": false
+    },
+    {
+      "path": [
+        "elasticbeanstalk"
+      ],
+      "description": "Reads the AWS X-Ray configuration file available on all Beanstalk instances with X-Ray Enabled.",
+      "required": false
+    },
+    {
+      "path": [
+        "gcp"
+      ],
+      "description": "Detects resource attributes using the Google Cloud Client Libraries for Go.",
+      "required": false
+    },
+    {
+      "path": [
+        "heroku"
+      ],
+      "description": "Adds resource attributes derived from Heroku dyno metadata.",
+      "required": false
+    },
+    {
+      "path": [
+        "hetzner"
+      ],
+      "description": "Queries the Hetzner cloud instance metadata API to retrieve various resource attributes.",
+      "required": false
+    },
+    {
+      "path": [
+        "kubeadm"
+      ],
+      "description": "Queries the Kubernetes API server to retrieve kubeadm resource attributes.",
+      "required": false
+    },
+    {
+      "path": [
+        "kubernetes_node"
+      ],
+      "description": "Queries the Kubernetes API server to retrieve various node resource attributes.",
+      "required": false
+    },
+    {
+      "path": [
+        "lambda"
+      ],
+      "description": "Uses the AWS Lambda runtime environment variables to retrieve various resource attributes.",
+      "required": false
+    },
+    {
+      "path": [
+        "nova"
+      ],
+      "description": "Queries the OpenStack Nova instance metadata API to retrieve various resource attributes.",
+      "required": false
+    },
+    {
+      "path": [
+        "oraclecloud"
+      ],
+      "description": "Queries the Oracle Cloud infrastructure instance metadata service to retrieve various resource attributes.",
+      "required": false
+    },
+    {
+      "path": [
+        "tencent_cvm"
+      ],
+      "description": "Queries the Tencent Cloud CVM metadata service to retrieve various resource attributes.",
+      "required": false
+    },
+    {
+      "path": [
+        "scaleway"
+      ],
+      "description": "Queries the Scaleway instance metadata API to retrieve various resource attributes.",
+      "required": false
+    },
+    {
+      "path": [
+        "upcloud"
+      ],
+      "description": "Queries the UpCloud instance metadata API to retrieve various resource attributes.",
+      "required": false
+    },
+    {
+      "path": [
+        "vultr"
+      ],
+      "description": "Queries the Vultr instance metadata API to retrieve various resource attributes.",
+      "required": false
+    },
+    {
+      "path": [
+        "openshift"
+      ],
+      "description": "Queries the OpenShift and Kubernetes APIs to retrieve various resource attributes.",
+      "required": false
+    },
+    {
+      "path": [
+        "system"
+      ],
+      "description": "Queries the host machine to retrieve various resource attributes.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "output": {
+      "name": "output",
+      "description": "The output block configures a set of components to forward resulting telemetry data to.",
+      "attributes": [
+        {
+          "name": "logs",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send logs to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "metrics",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send metrics to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "traces",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send traces to.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "akamai": {
+      "name": "akamai",
+      "description": "The akamai block queries the Akamai connected cloud instance metadata service to retrieve various resource attributes from the Akamai cloud environment.",
+      "attributes": []
+    },
+    "aks": {
+      "name": "aks",
+      "description": "The aks block adds resource attributes related to Azure AKS.",
+      "attributes": []
+    },
+    "azure": {
+      "name": "azure",
+      "description": "The azure block queries the Azure Instance Metadata Service to retrieve various resource attributes.",
+      "attributes": []
+    },
+    "consul": {
+      "name": "consul",
+      "description": "The consul block queries a Consul agent and reads its configuration endpoint to retrieve values for resource attributes.",
+      "attributes": []
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "digitalocean": {
+      "name": "digitalocean",
+      "description": "The digitalocean block queries the DigitalOcean instance metadata API to retrieve various resource attributes from the DigitalOcean cloud environment.",
+      "attributes": []
+    },
+    "docker": {
+      "name": "docker",
+      "description": "The docker block queries the Docker daemon to retrieve various resource attributes from the host machine.",
+      "attributes": []
+    },
+    "ec2": {
+      "name": "ec2",
+      "description": "The ec2 block reads resource information from the EC2 instance metadata API using the AWS SDK for Go.",
+      "attributes": []
+    },
+    "ecs": {
+      "name": "ecs",
+      "description": "The ecs block queries the Task Metadata Endpoint (TMDE) to record information about the current ECS Task.",
+      "attributes": []
+    },
+    "eks": {
+      "name": "eks",
+      "description": "The eks block adds resource attributes for Amazon EKS.",
+      "attributes": []
+    },
+    "elasticbeanstalk": {
+      "name": "elasticbeanstalk",
+      "description": "The elasticbeanstalk block reads the AWS X-Ray configuration file available on all Beanstalk instances with X-Ray Enabled.",
+      "attributes": []
+    },
+    "gcp": {
+      "name": "gcp",
+      "description": "The gcp block detects resource attributes using the Google Cloud Client Libraries for Go, which reads resource information from the GCP metadata server.",
+      "attributes": []
+    },
+    "heroku": {
+      "name": "heroku",
+      "description": "The heroku block adds resource attributes derived from Heroku dyno metadata.",
+      "attributes": []
+    },
+    "hetzner": {
+      "name": "hetzner",
+      "description": "The hetzner block queries the Hetzner cloud instance metadata API to retrieve various resource attributes from the Hetzner cloud environment.",
+      "attributes": []
+    },
+    "kubeadm": {
+      "name": "kubeadm",
+      "description": "The kubeadm block queries the Kubernetes API server to retrieve kubeadm resource attributes.",
+      "attributes": []
+    },
+    "kubernetes_node": {
+      "name": "kubernetes_node",
+      "description": "The kubernetes_node block queries the Kubernetes API server to retrieve various node resource attributes.",
+      "attributes": []
+    },
+    "lambda": {
+      "name": "lambda",
+      "description": "The lambda block uses the AWS Lambda runtime environment variables to retrieve various resource attributes.",
+      "attributes": []
+    },
+    "nova": {
+      "name": "nova",
+      "description": "The nova block queries the OpenStack Nova instance metadata API to retrieve various resource attributes from the OpenStack environment.",
+      "attributes": []
+    },
+    "oraclecloud": {
+      "name": "oraclecloud",
+      "description": "The oraclecloud block queries the Oracle Cloud Infrastructure (OCI) instance metadata service to retrieve various resource attributes from the Oracle Cloud environment.",
+      "attributes": []
+    },
+    "tencent_cvm": {
+      "name": "tencent_cvm",
+      "description": "The tencent_cvm block queries the Tencent Cloud CVM metadata service to retrieve resource attributes.",
+      "attributes": []
+    },
+    "alibaba_ecs": {
+      "name": "alibaba_ecs",
+      "description": "The alibaba_ecs block queries the Alibaba Cloud ECS metadata service to retrieve resource attributes.",
+      "attributes": []
+    },
+    "openshift": {
+      "name": "openshift",
+      "description": "The openshift block queries the OpenShift and Kubernetes APIs to retrieve various resource attributes.",
+      "attributes": []
+    },
+    "tpm": {
+      "name": "tpm",
+      "description": "The tpm block configures retrieving the TLS key_file from a trusted device.",
+      "attributes": [
+        {
+          "name": "auth",
+          "type": "string",
+          "capsules": [],
+          "description": "The authorization value used to authenticate the TPM device.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "enabled",
+          "type": "bool",
+          "capsules": [],
+          "description": "Load the tls.key_file from TPM.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "owner_auth",
+          "type": "string",
+          "capsules": [],
+          "description": "The owner authorization value used to authenticate the TPM device.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the TPM device or Unix domain socket.",
+          "default": "",
+          "required": false
+        }
+      ]
+    },
+    "scaleway": {
+      "name": "scaleway",
+      "description": "The scaleway block queries the Scaleway instance metadata API to retrieve various resource attributes from the Scaleway cloud environment.",
+      "attributes": []
+    },
+    "system": {
+      "name": "system",
+      "description": "The system block queries the host machine to retrieve various resource attributes.",
+      "attributes": []
+    },
+    "upcloud": {
+      "name": "upcloud",
+      "description": "The upcloud block queries the UpCloud instance metadata API to retrieve various resource attributes from the UpCloud environment.",
+      "attributes": []
+    },
+    "vultr": {
+      "name": "vultr",
+      "description": "The vultr block queries the Vultr instance metadata API to retrieve various resource attributes from the Vultr cloud environment.",
+      "attributes": []
+    }
+  },
+  "exports": [
+    {
+      "name": "input",
+      "type": "otelcol.Consumer",
+      "capsules": [
+        "otelcol.Consumer"
+      ],
+      "description": "A value that other components can use to send telemetry data to."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.processor.resourcedetection/",
+  "wiring": {
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  }
+}

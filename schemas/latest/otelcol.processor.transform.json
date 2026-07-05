@@ -1,0 +1,263 @@
+{
+  "name": "otelcol.processor.transform",
+  "stage": "general-availability",
+  "summary": "otelcol.processor.transform accepts telemetry data from other otelcol components and modifies it using the OpenTelemetry Transformation Language (OTTL). OTTL statements consist of OTTL functions, which act on paths.",
+  "usage": "otelcol.processor.transform \"<LABEL>\" {\n  output {\n    metrics = [...]\n    logs    = [...]\n    traces  = [...]\n  }\n}",
+  "attributes": [
+    {
+      "name": "error_mode",
+      "type": "string",
+      "capsules": [],
+      "description": "How to react to errors if they occur while processing a statement.",
+      "default": "ignore",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "output"
+      ],
+      "description": "Configures where to send received telemetry data.",
+      "required": true
+    },
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    },
+    {
+      "path": [
+        "log_statements"
+      ],
+      "description": "Statements which transform logs.",
+      "required": false
+    },
+    {
+      "path": [
+        "metric_statements"
+      ],
+      "description": "Statements which transform metrics.",
+      "required": false
+    },
+    {
+      "path": [
+        "statements"
+      ],
+      "description": "Statements which transform logs, metrics, and traces without specifying a context explicitly.",
+      "required": false
+    },
+    {
+      "path": [
+        "trace_statements"
+      ],
+      "description": "Statements which transform traces.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "output": {
+      "name": "output",
+      "description": "The output block configures a set of components to forward resulting telemetry data to.",
+      "attributes": [
+        {
+          "name": "logs",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send logs to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "metrics",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send metrics to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "traces",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send traces to.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "log_statements": {
+      "name": "log_statements",
+      "description": "The log_statements block specifies statements which transform log telemetry signals.",
+      "attributes": [
+        {
+          "name": "context",
+          "type": "string",
+          "capsules": [],
+          "description": "OTTL Context to use when interpreting the associated statements.",
+          "required": true
+        },
+        {
+          "name": "statements",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of OTTL statements.",
+          "required": true
+        },
+        {
+          "name": "conditions",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Conditions for the statements to be executed.",
+          "required": false
+        },
+        {
+          "name": "error_mode",
+          "type": "string",
+          "capsules": [],
+          "description": "How to react to errors if they occur while processing a statement.",
+          "required": false
+        }
+      ]
+    },
+    "metric_statements": {
+      "name": "metric_statements",
+      "description": "The metric_statements block specifies statements which transform metric telemetry signals.",
+      "attributes": [
+        {
+          "name": "context",
+          "type": "string",
+          "capsules": [],
+          "description": "OTTL Context to use when interpreting the associated statements.",
+          "required": true
+        },
+        {
+          "name": "statements",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of OTTL statements.",
+          "required": true
+        },
+        {
+          "name": "conditions",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Conditions for the statements to be executed.",
+          "required": false
+        },
+        {
+          "name": "error_mode",
+          "type": "string",
+          "capsules": [],
+          "description": "How to react to errors if they occur while processing a statement.",
+          "required": false
+        }
+      ]
+    },
+    "statements": {
+      "name": "statements",
+      "description": "The statements block specifies statements which transform logs, metrics, or traces telemetry signals.",
+      "attributes": [
+        {
+          "name": "log",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of OTTL statements which transform logs.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "metric",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of OTTL statements which transform metrics.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "trace",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of OTTL statements which transform traces.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "trace_statements": {
+      "name": "trace_statements",
+      "description": "The trace_statements block specifies statements which transform trace telemetry signals.",
+      "attributes": [
+        {
+          "name": "context",
+          "type": "string",
+          "capsules": [],
+          "description": "OTTL Context to use when interpreting the associated statements.",
+          "required": true
+        },
+        {
+          "name": "statements",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of OTTL statements.",
+          "required": true
+        },
+        {
+          "name": "conditions",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Conditions for the statements to be executed.",
+          "required": false
+        },
+        {
+          "name": "error_mode",
+          "type": "string",
+          "capsules": [],
+          "description": "How to react to errors if they occur while processing a statement.",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "input",
+      "type": "otelcol.Consumer",
+      "capsules": [
+        "otelcol.Consumer"
+      ],
+      "description": "A value that other components can use to send telemetry data to."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.processor.transform/",
+  "wiring": {
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  }
+}

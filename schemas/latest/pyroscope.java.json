@@ -1,0 +1,147 @@
+{
+  "name": "pyroscope.java",
+  "stage": "general-availability",
+  "summary": "pyroscope.java continuously profiles Java processes running on the local Linux OS using async-profiler.",
+  "usage": "pyroscope.java \"<LABEL>\" {\n  targets    = <TARGET_LIST>\n  forward_to = <RECEIVER_LIST>\n}",
+  "attributes": [
+    {
+      "name": "forward_to",
+      "type": "list(ProfilesReceiver)",
+      "capsules": [
+        "ProfilesReceiver"
+      ],
+      "description": "List of receivers to send collected profiles to.",
+      "required": true
+    },
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "List of java process targets to profile.",
+      "required": true
+    },
+    {
+      "name": "tmp_dir",
+      "type": "string",
+      "capsules": [],
+      "description": "Temporary directory to store async-profiler.",
+      "default": "/tmp",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "profiling_config`"
+      ],
+      "description": "Describes java profiling configuration.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "targets": {
+      "name": "targets",
+      "description": "The special __process_pid__ label _must always_ be present and corresponds to the process PID that's used for profiling.",
+      "attributes": []
+    },
+    "profiling_config": {
+      "name": "profiling_config",
+      "description": "The profiling_config block describes how async-profiler is invoked.",
+      "attributes": [
+        {
+          "name": "alloc",
+          "type": "string",
+          "capsules": [],
+          "description": "Allocation profiling sampling configuration. It's passed as an --alloc argument to async-profiler.",
+          "default": "512k",
+          "required": false
+        },
+        {
+          "name": "cpu",
+          "type": "bool",
+          "capsules": [],
+          "description": "A flag to enable CPU profiling, using itimer async-profiler event by default.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "custom_arguments",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Sends raw args to async-profiler, skipping all Alloy arguments except interval. Refer to custom_arguments.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "event",
+          "type": "string",
+          "capsules": [],
+          "description": "Sets the CPU profiling event. Refer to event for supported values.",
+          "default": "itimer",
+          "required": false
+        },
+        {
+          "name": "interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "How frequently to collect profiles from the targets.",
+          "default": "60s",
+          "required": false
+        },
+        {
+          "name": "lock",
+          "type": "string",
+          "capsules": [],
+          "description": "Lock profiling sampling configuration. It's passed as an --lock argument to async-profiler.",
+          "default": "10ms",
+          "required": false
+        },
+        {
+          "name": "log_level",
+          "type": "string",
+          "capsules": [],
+          "description": "Sets the log level in async profiler. One of TRACE, DEBUG, INFO, WARN, ERROR, or NONE.",
+          "default": "INFO",
+          "required": false
+        },
+        {
+          "name": "per_thread",
+          "type": "bool",
+          "capsules": [],
+          "description": "Sets per thread mode on async profiler. It's passed as an -t argument to async-profiler.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "quiet",
+          "type": "bool",
+          "capsules": [],
+          "description": "If set, suppresses the Profiling started/stopped log message.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "sample_rate",
+          "type": "int",
+          "capsules": [],
+          "description": "CPU profiling sample rate. It's converted from Hz to interval and passed as an -i argument to async-profiler.",
+          "default": "100",
+          "required": false
+        }
+      ]
+    },
+    "custom_arguments": {
+      "name": "custom_arguments",
+      "description": "custom_arguments passes async-profiler start flags directly.",
+      "attributes": []
+    }
+  },
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/pyroscope/pyroscope.java/",
+  "wiring": {
+    "accepts": [
+      "ProfilesReceiver"
+    ],
+    "provides": []
+  }
+}

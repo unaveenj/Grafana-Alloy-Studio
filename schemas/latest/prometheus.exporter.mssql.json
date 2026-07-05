@@ -1,0 +1,75 @@
+{
+  "name": "prometheus.exporter.mssql",
+  "stage": "general-availability",
+  "summary": "The prometheus.exporter.mssql component embeds the sql_exporter for collecting stats from a Microsoft SQL Server and exposing them as Prometheus metrics.",
+  "usage": "prometheus.exporter.mssql \"<LABEL>\" {\n    connection_string = \"<CONNECTION_STRING>\"\n}",
+  "attributes": [
+    {
+      "name": "connection_string",
+      "type": "secret",
+      "capsules": [],
+      "description": "The connection string used to connect to an Microsoft SQL Server.",
+      "required": true
+    },
+    {
+      "name": "connection_name",
+      "type": "string",
+      "capsules": [],
+      "description": "The name of the connection, used as a label in uptime metrics.",
+      "default": "",
+      "required": false
+    },
+    {
+      "name": "max_idle_connections",
+      "type": "int",
+      "capsules": [],
+      "description": "Maximum number of idle connections to any one target.",
+      "default": "3",
+      "required": false
+    },
+    {
+      "name": "max_open_connections",
+      "type": "int",
+      "capsules": [],
+      "description": "Maximum number of open connections to any one target.",
+      "default": "3",
+      "required": false
+    },
+    {
+      "name": "timeout",
+      "type": "duration",
+      "capsules": [],
+      "description": "The query timeout in seconds.",
+      "default": "10s",
+      "required": false
+    },
+    {
+      "name": "query_config",
+      "type": "string",
+      "capsules": [],
+      "description": "MSSQL query to Prometheus metric configuration as an inline string.",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {
+    "Authentication": {
+      "name": "Authentication",
+      "description": "By default, the _<USERNAME>_ and _<PASSWORD>_ used within the connection_string argument corresponds to a SQL Server username and password.",
+      "attributes": []
+    }
+  },
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The targets that can be used to collect exporter metrics."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.mssql/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

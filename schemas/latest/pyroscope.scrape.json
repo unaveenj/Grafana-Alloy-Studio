@@ -1,0 +1,790 @@
+{
+  "name": "pyroscope.scrape",
+  "stage": "general-availability",
+  "summary": "pyroscope.scrape collects [pprof] performance profiles for a given set of HTTP targets.",
+  "usage": "pyroscope.scrape \"<LABEL>\" {\n  targets    = <TARGET_LIST>\n  forward_to = <RECEIVER_LIST>\n}",
+  "attributes": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "List of targets to scrape.",
+      "required": true
+    },
+    {
+      "name": "forward_to",
+      "type": "list(ProfilesReceiver)",
+      "capsules": [
+        "ProfilesReceiver"
+      ],
+      "description": "List of receivers to send scraped profiles to.",
+      "required": true
+    },
+    {
+      "name": "job_name",
+      "type": "string",
+      "capsules": [],
+      "description": "The job name to override the job label with.",
+      "default": "component name",
+      "required": false
+    },
+    {
+      "name": "params",
+      "type": "map(list(string))",
+      "capsules": [],
+      "description": "A set of query parameters with which the target is scraped.",
+      "required": false
+    },
+    {
+      "name": "scrape_interval",
+      "type": "duration",
+      "capsules": [],
+      "description": "How frequently to scrape the targets of this scrape configuration.",
+      "default": "15s",
+      "required": false
+    },
+    {
+      "name": "scrape_timeout",
+      "type": "duration",
+      "capsules": [],
+      "description": "The timeout for scraping targets of this configuration. Must be larger than scrape_interval.",
+      "default": "18s",
+      "required": false
+    },
+    {
+      "name": "delta_profiling_duration",
+      "type": "duration",
+      "capsules": [],
+      "description": "The duration for a delta profiling to be scraped. Must be larger than 1 second.",
+      "default": "14s",
+      "required": false
+    },
+    {
+      "name": "scheme",
+      "type": "string",
+      "capsules": [],
+      "description": "The URL scheme with which to fetch metrics from targets.",
+      "default": "http",
+      "required": false
+    },
+    {
+      "name": "bearer_token_file",
+      "type": "string",
+      "capsules": [],
+      "description": "File containing a bearer token to authenticate with.",
+      "required": false
+    },
+    {
+      "name": "bearer_token",
+      "type": "secret",
+      "capsules": [],
+      "description": "Bearer token to authenticate with.",
+      "required": false
+    },
+    {
+      "name": "enable_http2",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether HTTP2 is supported for requests.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "follow_redirects",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether redirects returned by the server should be followed.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "http_headers",
+      "type": "map(list(secret))",
+      "capsules": [],
+      "description": "Custom HTTP headers to be sent along with each request. The map key is the header name.",
+      "required": false
+    },
+    {
+      "name": "proxy_url",
+      "type": "string",
+      "capsules": [],
+      "description": "HTTP proxy to send requests through.",
+      "required": false
+    },
+    {
+      "name": "no_proxy",
+      "type": "string",
+      "capsules": [],
+      "description": "Comma-separated list of IP addresses, CIDR notations, and domain names to exclude from proxying.",
+      "required": false
+    },
+    {
+      "name": "proxy_from_environment",
+      "type": "bool",
+      "capsules": [],
+      "description": "Use the proxy URL indicated by environment variables.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "proxy_connect_header",
+      "type": "map(list(secret))",
+      "capsules": [],
+      "description": "Specifies headers to send to proxies during CONNECT requests.",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "authorization"
+      ],
+      "description": "Configure generic authorization to targets.",
+      "required": false
+    },
+    {
+      "path": [
+        "basic_auth"
+      ],
+      "description": "Configure basic_auth for authenticating to targets.",
+      "required": false
+    },
+    {
+      "path": [
+        "clustering"
+      ],
+      "description": "Configure the component for when Alloy is running in clustered mode.",
+      "required": false
+    },
+    {
+      "path": [
+        "oauth2"
+      ],
+      "description": "Configure OAuth 2.0 for authenticating to targets.",
+      "required": false
+    },
+    {
+      "path": [
+        "oauth2",
+        "tls_config"
+      ],
+      "description": "Configure TLS settings for connecting to targets via OAuth2.",
+      "required": false
+    },
+    {
+      "path": [
+        "profiling_config"
+      ],
+      "description": "Configure profiling settings for the scrape job.",
+      "required": false
+    },
+    {
+      "path": [
+        "profiling_config",
+        "profile.block"
+      ],
+      "description": "Collect profiles on blocks.",
+      "required": false
+    },
+    {
+      "path": [
+        "profiling_config",
+        "profile.custom"
+      ],
+      "description": "Collect custom profiles.",
+      "required": false
+    },
+    {
+      "path": [
+        "profiling_config",
+        "profile.fgprof"
+      ],
+      "description": "Collect fgprof profiles.",
+      "required": false
+    },
+    {
+      "path": [
+        "profiling_config",
+        "profile.godeltaprof_block"
+      ],
+      "description": "Collect godeltaprof block profiles.",
+      "required": false
+    },
+    {
+      "path": [
+        "profiling_config",
+        "profile.godeltaprof_memory"
+      ],
+      "description": "Collect godeltaprof memory profiles.",
+      "required": false
+    },
+    {
+      "path": [
+        "profiling_config",
+        "profile.godeltaprof_mutex"
+      ],
+      "description": "Collect godeltaprof mutex profiles.",
+      "required": false
+    },
+    {
+      "path": [
+        "profiling_config",
+        "profile.goroutine"
+      ],
+      "description": "Collect goroutine profiles.",
+      "required": false
+    },
+    {
+      "path": [
+        "profiling_config",
+        "profile.memory"
+      ],
+      "description": "Collect memory profiles.",
+      "required": false
+    },
+    {
+      "path": [
+        "profiling_config",
+        "profile.mutex"
+      ],
+      "description": "Collect mutex profiles.",
+      "required": false
+    },
+    {
+      "path": [
+        "profiling_config",
+        "profile.process_cpu"
+      ],
+      "description": "Collect CPU profiles.",
+      "required": false
+    },
+    {
+      "path": [
+        "tls_config"
+      ],
+      "description": "Configure TLS settings for connecting to targets.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "job_name": {
+      "name": "job_name",
+      "description": "The job_name argument defaults to the component's unique identifier.",
+      "attributes": []
+    },
+    "targets": {
+      "name": "targets",
+      "description": "The list of targets can be provided statically, dynamically, or a combination of both.",
+      "attributes": []
+    },
+    "authorization": {
+      "name": "authorization",
+      "description": "credential and credentials_file are mutually exclusive, and only one can be provided inside an authorization block.",
+      "attributes": [
+        {
+          "name": "credentials_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing the secret value.",
+          "required": false
+        },
+        {
+          "name": "credentials",
+          "type": "secret",
+          "capsules": [],
+          "description": "Secret value.",
+          "required": false
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "capsules": [],
+          "description": "Authorization type, for example, \"Bearer\".",
+          "required": false
+        }
+      ]
+    },
+    "basic_auth": {
+      "name": "basic_auth",
+      "description": "password and password_file are mutually exclusive, and only one can be provided inside a basic_auth block.",
+      "attributes": [
+        {
+          "name": "password_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing the basic auth password.",
+          "required": false
+        },
+        {
+          "name": "password",
+          "type": "secret",
+          "capsules": [],
+          "description": "Basic auth password.",
+          "required": false
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "capsules": [],
+          "description": "Basic auth username.",
+          "required": false
+        }
+      ]
+    },
+    "clustering": {
+      "name": "clustering",
+      "description": "When Alloy is using clustering, and enabled is set to true, then this pyroscope.scrape component instance opts-in to participating in the cluster to distribute scrape load between all cluster nodes.",
+      "attributes": [
+        {
+          "name": "enabled",
+          "type": "bool",
+          "capsules": [],
+          "description": "Enables sharing targets with other cluster nodes.",
+          "default": "false",
+          "required": true
+        }
+      ]
+    },
+    "oauth2": {
+      "name": "oauth2",
+      "description": "client_secret and client_secret_file are mutually exclusive, and only one can be provided inside an oauth2 block.",
+      "attributes": [
+        {
+          "name": "client_id",
+          "type": "string",
+          "capsules": [],
+          "description": "OAuth2 client ID.",
+          "required": false
+        },
+        {
+          "name": "client_secret_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing the OAuth2 client secret.",
+          "required": false
+        },
+        {
+          "name": "client_secret",
+          "type": "secret",
+          "capsules": [],
+          "description": "OAuth2 client secret.",
+          "required": false
+        },
+        {
+          "name": "endpoint_params",
+          "type": "map(string)",
+          "capsules": [],
+          "description": "Optional parameters to append to the token URL.",
+          "required": false
+        },
+        {
+          "name": "no_proxy",
+          "type": "string",
+          "capsules": [],
+          "description": "Comma-separated list of IP addresses, CIDR notations, and domain names to exclude from proxying.",
+          "required": false
+        },
+        {
+          "name": "proxy_connect_header",
+          "type": "map(list(secret))",
+          "capsules": [],
+          "description": "Specifies headers to send to proxies during CONNECT requests.",
+          "required": false
+        },
+        {
+          "name": "proxy_from_environment",
+          "type": "bool",
+          "capsules": [],
+          "description": "Use the proxy URL indicated by environment variables.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "proxy_url",
+          "type": "string",
+          "capsules": [],
+          "description": "HTTP proxy to send requests through.",
+          "required": false
+        },
+        {
+          "name": "scopes",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of scopes to authenticate with.",
+          "required": false
+        },
+        {
+          "name": "token_url",
+          "type": "string",
+          "capsules": [],
+          "description": "URL to fetch the token from.",
+          "required": false
+        }
+      ]
+    },
+    "profiling_config": {
+      "name": "profiling_config",
+      "description": "The profiling_config block configures the profiling settings when scraping targets.",
+      "attributes": [
+        {
+          "name": "path_prefix",
+          "type": "string",
+          "capsules": [],
+          "description": "The path prefix to use when scraping targets.",
+          "required": false
+        }
+      ]
+    },
+    "profile.block": {
+      "name": "profile.block",
+      "description": "The profile.block block collects profiles on process blocking.",
+      "attributes": [
+        {
+          "name": "delta",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to scrape the profile as a delta.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Enable this profile type to be scraped.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "capsules": [],
+          "description": "The path to the profile type on the target.",
+          "default": "/debug/pprof/block",
+          "required": false
+        }
+      ]
+    },
+    "profile.custom": {
+      "name": "profile.custom",
+      "description": "The profile.custom block allows for collecting profiles from custom endpoints.",
+      "attributes": [
+        {
+          "name": "delta",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to scrape the profile as a delta.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Enable this profile type to be scraped.",
+          "required": true
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "capsules": [],
+          "description": "The path to the profile type on the target.",
+          "required": true
+        }
+      ]
+    },
+    "profile.fgprof": {
+      "name": "profile.fgprof",
+      "description": "The profile.fgprof block collects profiles from an fgprof endpoint.",
+      "attributes": [
+        {
+          "name": "delta",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to scrape the profile as a delta.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Enable this profile type to be scraped.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "capsules": [],
+          "description": "The path to the profile type on the target.",
+          "default": "/debug/fgprof",
+          "required": false
+        }
+      ]
+    },
+    "profile.godeltaprof_block": {
+      "name": "profile.godeltaprof_block",
+      "description": "The profile.godeltaprof_block block collects profiles from godeltaprof block endpoint. The delta is computed on the target.",
+      "attributes": [
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Enable this profile type to be scraped.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "capsules": [],
+          "description": "The path to the profile type on the target.",
+          "default": "/debug/pprof/delta_block",
+          "required": false
+        }
+      ]
+    },
+    "profile.godeltaprof_memory": {
+      "name": "profile.godeltaprof_memory",
+      "description": "The profile.godeltaprof_memory block collects profiles from godeltaprof memory endpoint. The delta is computed on the target.",
+      "attributes": [
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Enable this profile type to be scraped.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "capsules": [],
+          "description": "The path to the profile type on the target.",
+          "default": "/debug/pprof/delta_heap",
+          "required": false
+        }
+      ]
+    },
+    "profile.godeltaprof_mutex": {
+      "name": "profile.godeltaprof_mutex",
+      "description": "The profile.godeltaprof_mutex block collects profiles from godeltaprof mutex endpoint.",
+      "attributes": [
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Enable this profile type to be scraped.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "capsules": [],
+          "description": "The path to the profile type on the target.",
+          "default": "/debug/pprof/delta_mutex",
+          "required": false
+        }
+      ]
+    },
+    "profile.goroutine": {
+      "name": "profile.goroutine",
+      "description": "The profile.goroutine block collects profiles on the number of goroutines.",
+      "attributes": [
+        {
+          "name": "delta",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to scrape the profile as a delta.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Enable this profile type to be scraped.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "capsules": [],
+          "description": "The path to the profile type on the target.",
+          "default": "/debug/pprof/goroutine",
+          "required": false
+        }
+      ]
+    },
+    "profile.memory": {
+      "name": "profile.memory",
+      "description": "The profile.memory block collects profiles on memory consumption.",
+      "attributes": [
+        {
+          "name": "delta",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to scrape the profile as a delta.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Enable this profile type to be scraped.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "capsules": [],
+          "description": "The path to the profile type on the target.",
+          "default": "/debug/pprof/allocs",
+          "required": false
+        }
+      ]
+    },
+    "profile.mutex": {
+      "name": "profile.mutex",
+      "description": "The profile.mutex block collects profiles on mutexes.",
+      "attributes": [
+        {
+          "name": "delta",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to scrape the profile as a delta.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Enable this profile type to be scraped.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "capsules": [],
+          "description": "The path to the profile type on the target.",
+          "default": "/debug/pprof/mutex",
+          "required": false
+        }
+      ]
+    },
+    "profile.process_cpu": {
+      "name": "profile.process_cpu",
+      "description": "The profile.process_cpu block collects profiles on CPU consumption for the process.",
+      "attributes": [
+        {
+          "name": "delta",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to scrape the profile as a delta.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Enable this profile type to be scraped.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "capsules": [],
+          "description": "The path to the profile type on the target.",
+          "default": "/debug/pprof/profile",
+          "required": false
+        }
+      ]
+    },
+    "tls_config": {
+      "name": "tls_config",
+      "description": "The following pairs of arguments are mutually exclusive and can't both be set simultaneously:",
+      "attributes": [
+        {
+          "name": "ca_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "CA PEM-encoded text to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "CA certificate to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "cert_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "cert_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "insecure_skip_verify",
+          "type": "bool",
+          "capsules": [],
+          "description": "Disables validation of the server certificate.",
+          "required": false
+        },
+        {
+          "name": "key_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Key file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "key_pem",
+          "type": "secret",
+          "capsules": [],
+          "description": "Key PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "min_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Minimum acceptable TLS version.",
+          "required": false
+        },
+        {
+          "name": "server_name",
+          "type": "string",
+          "capsules": [],
+          "description": "ServerName extension to indicate the name of the server.",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/pyroscope/pyroscope.scrape/",
+  "wiring": {
+    "accepts": [
+      "ProfilesReceiver"
+    ],
+    "provides": []
+  }
+}

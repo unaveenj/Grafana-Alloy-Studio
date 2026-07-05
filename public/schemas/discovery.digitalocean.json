@@ -1,0 +1,105 @@
+{
+  "name": "discovery.digitalocean",
+  "stage": "general-availability",
+  "summary": "discovery.digitalocean discovers DigitalOcean Droplets and exposes them as targets.",
+  "usage": "discovery.digitalocean \"<LABEL>\" {\n    // Use one of:\n    // bearer_token      = \"<BEARER_TOKEN>\"\n    // bearer_token_file = \"<PATH_TO_BEARER_TOKEN_FILE>\"\n}",
+  "attributes": [
+    {
+      "name": "bearer_token_file",
+      "type": "string",
+      "capsules": [],
+      "description": "File containing a bearer token to authenticate with.",
+      "required": false
+    },
+    {
+      "name": "bearer_token",
+      "type": "secret",
+      "capsules": [],
+      "description": "Bearer token to authenticate with.",
+      "required": false
+    },
+    {
+      "name": "enable_http2",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether HTTP2 is supported for requests.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "follow_redirects",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether redirects returned by the server should be followed.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "http_headers",
+      "type": "map(list(secret))",
+      "capsules": [],
+      "description": "Custom HTTP headers to be sent along with each request. The map key is the header name.",
+      "required": false
+    },
+    {
+      "name": "no_proxy",
+      "type": "string",
+      "capsules": [],
+      "description": "Comma-separated list of IP addresses, CIDR notations, and domain names to exclude from proxying.",
+      "required": false
+    },
+    {
+      "name": "port",
+      "type": "number",
+      "capsules": [],
+      "description": "Port to be appended to the __address__ label for each Droplet.",
+      "default": "80",
+      "required": false
+    },
+    {
+      "name": "proxy_connect_header",
+      "type": "map(list(secret))",
+      "capsules": [],
+      "description": "Specifies headers to send to proxies during CONNECT requests.",
+      "required": false
+    },
+    {
+      "name": "proxy_from_environment",
+      "type": "bool",
+      "capsules": [],
+      "description": "Use the proxy URL indicated by environment variables.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "proxy_url",
+      "type": "string",
+      "capsules": [],
+      "description": "HTTP proxy to send requests through.",
+      "required": false
+    },
+    {
+      "name": "refresh_interval",
+      "type": "duration",
+      "capsules": [],
+      "description": "Frequency to refresh list of Droplets.",
+      "default": "1m",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {},
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The set of targets discovered from the DigitalOcean API."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/discovery/discovery.digitalocean/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

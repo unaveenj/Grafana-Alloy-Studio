@@ -1,0 +1,106 @@
+{
+  "name": "loki.source.windowsevent",
+  "stage": "general-availability",
+  "summary": "loki.source.windowsevent reads events from Windows Event Logs and forwards them to other loki.* components.",
+  "usage": "loki.source.windowsevent \"<LABEL>\" {\n  eventlog_name = \"<EVENTLOG_NAME>\"\n  forward_to    = <RECEIVER_LIST>\n}",
+  "attributes": [
+    {
+      "name": "forward_to",
+      "type": "list(LogsReceiver)",
+      "capsules": [
+        "LogsReceiver"
+      ],
+      "description": "List of receivers to send log entries to.",
+      "required": true
+    },
+    {
+      "name": "eventlog_name",
+      "type": "string",
+      "capsules": [],
+      "description": "Event log to read from.",
+      "required": false
+    },
+    {
+      "name": "xpath_query",
+      "type": "string",
+      "capsules": [],
+      "description": "XPath query to select events.",
+      "default": "*",
+      "required": false
+    },
+    {
+      "name": "bookmark_path",
+      "type": "string",
+      "capsules": [],
+      "description": "Keeps position in event log.",
+      "default": "DATA_PATH/bookmark.xml",
+      "required": false
+    },
+    {
+      "name": "exclude_event_data",
+      "type": "bool",
+      "capsules": [],
+      "description": "Exclude event data.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "exclude_event_message",
+      "type": "bool",
+      "capsules": [],
+      "description": "Exclude the human-friendly event message.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "exclude_user_data",
+      "type": "bool",
+      "capsules": [],
+      "description": "Exclude user data.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "labels",
+      "type": "map(string)",
+      "capsules": [],
+      "description": "The labels to associate with incoming logs.",
+      "default": "{}",
+      "required": false
+    },
+    {
+      "name": "locale",
+      "type": "number",
+      "capsules": [],
+      "description": "Locale ID for event rendering. 0 default is Windows Locale.",
+      "default": "0",
+      "required": false
+    },
+    {
+      "name": "poll_interval",
+      "type": "duration",
+      "capsules": [],
+      "description": "How often to poll the event log.",
+      "default": "3s",
+      "required": false
+    },
+    {
+      "name": "use_incoming_timestamp",
+      "type": "bool",
+      "capsules": [],
+      "description": "When false, assigns the current timestamp to the log.",
+      "default": "false",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {},
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/loki/loki.source.windowsevent/",
+  "wiring": {
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  }
+}

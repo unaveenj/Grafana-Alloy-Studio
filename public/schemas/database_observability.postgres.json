@@ -1,0 +1,351 @@
+{
+  "name": "database_observability.postgres",
+  "stage": "general-availability",
+  "summary": "database_observability.postgres connects to a PostgreSQL database and collects observability data from system catalogs and the pg_stat_statements extension. The component collects query details, schema information, explain plans, query samples, and processes PostgreSQL logs.",
+  "usage": "database_observability.postgres \"<LABEL>\" {\n  data_source_name = <DATA_SOURCE_NAME>\n  forward_to       = [<LOKI_RECEIVERS>]\n}",
+  "attributes": [
+    {
+      "name": "data_source_name",
+      "type": "secret",
+      "capsules": [],
+      "description": "Data Source Name for the Postgres server to connect to.",
+      "required": true
+    },
+    {
+      "name": "forward_to",
+      "type": "list(LogsReceiver)",
+      "capsules": [
+        "LogsReceiver"
+      ],
+      "description": "Where to forward log entries after processing.",
+      "required": true
+    },
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "List of external targets to scrape for Prometheus metrics.",
+      "required": false
+    },
+    {
+      "name": "disable_collectors",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "A list of collectors to disable from the default set.",
+      "required": false
+    },
+    {
+      "name": "enable_collectors",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "A list of collectors to enable on top of the default set.",
+      "required": false
+    },
+    {
+      "name": "exclude_databases",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "A list of databases to exclude from monitoring.",
+      "default": "[\"alloydbadmin\", \"alloydbmetadata\", \"azure_maintenance\", \"azure_sys\", \"cloudsqladmin\", \"rdsadmin\"]",
+      "required": false
+    },
+    {
+      "name": "exclude_users",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "A list of users to exclude from monitoring.",
+      "default": "[\"azuresu\", \"cloudsqladmin\", \"db-o11y\", \"rdsadmin\"]",
+      "required": false
+    },
+    {
+      "name": "exclude_current_user",
+      "type": "bool",
+      "capsules": [],
+      "description": "Exclude from activity monitoring the user that Alloy uses to connect to the database. The resolved username is automatically added to exclude_users, if not already present.",
+      "default": "true",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "cloud_provider"
+      ],
+      "description": "Provide Cloud Provider information.",
+      "required": false
+    },
+    {
+      "path": [
+        "cloud_provider",
+        "aws"
+      ],
+      "description": "Provide AWS database host information.",
+      "required": false
+    },
+    {
+      "path": [
+        "cloud_provider",
+        "azure"
+      ],
+      "description": "Provide Azure database host information.",
+      "required": false
+    },
+    {
+      "path": [
+        "cloud_provider",
+        "gcp"
+      ],
+      "description": "Provide GCP database host information.",
+      "required": false
+    },
+    {
+      "path": [
+        "query_details"
+      ],
+      "description": "Configure the queries collector.",
+      "required": false
+    },
+    {
+      "path": [
+        "query_samples"
+      ],
+      "description": "Configure the query samples collector.",
+      "required": false
+    },
+    {
+      "path": [
+        "schema_details"
+      ],
+      "description": "Configure the schema and table details collector.",
+      "required": false
+    },
+    {
+      "path": [
+        "explain_plans"
+      ],
+      "description": "Configure the explain plans collector.",
+      "required": false
+    },
+    {
+      "path": [
+        "health_check"
+      ],
+      "description": "Configure the health check collector.",
+      "required": false
+    },
+    {
+      "path": [
+        "prometheus_exporter"
+      ],
+      "description": "Configure the embedded postgres_exporter.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "cloud_provider": {
+      "name": "cloud_provider",
+      "description": "The cloud_provider block has no attributes.",
+      "attributes": []
+    },
+    "aws": {
+      "name": "aws",
+      "description": "The aws block supplies the ARN identifier for the database being monitored.",
+      "attributes": [
+        {
+          "name": "arn",
+          "type": "string",
+          "capsules": [],
+          "description": "The ARN associated with the database under observation.",
+          "required": true
+        }
+      ]
+    },
+    "azure": {
+      "name": "azure",
+      "description": "The azure block supplies the identifying information for the database being monitored.",
+      "attributes": [
+        {
+          "name": "subscription_id",
+          "type": "string",
+          "capsules": [],
+          "description": "The Subscription ID for your Azure account.",
+          "required": true
+        },
+        {
+          "name": "resource_group",
+          "type": "string",
+          "capsules": [],
+          "description": "The Resource Group that holds the database resource.",
+          "required": true
+        },
+        {
+          "name": "server_name",
+          "type": "string",
+          "capsules": [],
+          "description": "The database server name.",
+          "required": false
+        }
+      ]
+    },
+    "gcp": {
+      "name": "gcp",
+      "description": "The gcp block supplies the identifying information for the GCP Cloud SQL database being monitored.",
+      "attributes": [
+        {
+          "name": "connection_name",
+          "type": "string",
+          "capsules": [],
+          "description": "The Cloud SQL instance connection name in the format project:region:instance, for example my-project:us-central1:my-db.",
+          "required": true
+        }
+      ]
+    },
+    "query_details": {
+      "name": "query_details",
+      "description": "",
+      "attributes": [
+        {
+          "name": "collect_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "How frequently to collect information from database.",
+          "default": "1m",
+          "required": false
+        },
+        {
+          "name": "statements_limit",
+          "type": "integer",
+          "capsules": [],
+          "description": "Max number of recent queries to collect details for.",
+          "default": "100",
+          "required": false
+        }
+      ]
+    },
+    "query_samples": {
+      "name": "query_samples",
+      "description": "",
+      "attributes": [
+        {
+          "name": "collect_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "How frequently to collect information from database.",
+          "default": "10s",
+          "required": false
+        },
+        {
+          "name": "disable_query_redaction",
+          "type": "bool",
+          "capsules": [],
+          "description": "Collect unredacted SQL query text (might include parameters).",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "exclude_current_user",
+          "type": "bool",
+          "capsules": [],
+          "description": "Deprecated. Use the top-level exclude_current_user argument instead. This setting takes precedence over the top-level setting.",
+          "default": "(unset)",
+          "required": false
+        },
+        {
+          "name": "enable_pre_classified_wait_events",
+          "type": "boolean",
+          "capsules": [],
+          "description": "When true, emits telemetry data with pre-classified wait event information.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "schema_details": {
+      "name": "schema_details",
+      "description": "The cache_enabled, cache_size, and cache_ttl settings are deprecated: they are accepted for backward compatibility, but ignored.",
+      "attributes": [
+        {
+          "name": "collect_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "How frequently to collect information from database.",
+          "default": "1m",
+          "required": false
+        },
+        {
+          "name": "cache_enabled",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Deprecated. Whether to enable caching of table definitions.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "cache_size",
+          "type": "integer",
+          "capsules": [],
+          "description": "Deprecated. Cache size.",
+          "default": "256",
+          "required": false
+        },
+        {
+          "name": "cache_ttl",
+          "type": "duration",
+          "capsules": [],
+          "description": "Deprecated. Cache TTL.",
+          "default": "10m",
+          "required": false
+        }
+      ]
+    },
+    "explain_plans": {
+      "name": "explain_plans",
+      "description": "",
+      "attributes": [
+        {
+          "name": "collect_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "How frequently to collect information from database.",
+          "default": "1m",
+          "required": false
+        },
+        {
+          "name": "per_collect_ratio",
+          "type": "float64",
+          "capsules": [],
+          "description": "The ratio of queries to collect explain plans for.",
+          "default": "1.0",
+          "required": false
+        }
+      ]
+    },
+    "health_check": {
+      "name": "health_check",
+      "description": "",
+      "attributes": [
+        {
+          "name": "collect_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "How frequently to collect information from database.",
+          "default": "1h",
+          "required": false
+        }
+      ]
+    },
+    "prometheus_exporter": {
+      "name": "prometheus_exporter",
+      "description": "The prometheus_exporter block configures the embedded postgres_exporter scrapers.",
+      "attributes": []
+    }
+  },
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/database_observability/database_observability.postgres/",
+  "wiring": {
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  }
+}

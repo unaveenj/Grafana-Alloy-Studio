@@ -1,0 +1,122 @@
+{
+  "name": "loki.source.azure_event_hubs",
+  "stage": "general-availability",
+  "summary": "loki.source.azure_event_hubs receives Azure Event Hubs messages by making use of an Apache Kafka endpoint on Event Hubs. Refer to the Azure Event Hubs documentation for more information.",
+  "usage": "loki.source.azure_event_hubs \"<LABEL>\" {\n    fully_qualified_namespace = \"<HOST:PORT>\"\n    event_hubs                = \"<EVENT_HUB_LIST>\"\n    forward_to                = <RECEIVER_LIST>\n\n    authentication {\n        mechanism = \"AUTHENTICATION_MECHANISM\"\n    }\n}",
+  "attributes": [
+    {
+      "name": "event_hubs",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "Event Hubs to consume.",
+      "required": true
+    },
+    {
+      "name": "forward_to",
+      "type": "list(LogsReceiver)",
+      "capsules": [
+        "LogsReceiver"
+      ],
+      "description": "List of receivers to send log entries to.",
+      "required": true
+    },
+    {
+      "name": "fully_qualified_namespace",
+      "type": "string",
+      "capsules": [],
+      "description": "Event hub namespace.",
+      "required": true
+    },
+    {
+      "name": "assignor",
+      "type": "string",
+      "capsules": [],
+      "description": "The consumer group rebalancing strategy to use.",
+      "default": "range",
+      "required": false
+    },
+    {
+      "name": "disallow_custom_messages",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to ignore messages that don't match the schema for Azure resource logs.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "group_id",
+      "type": "string",
+      "capsules": [],
+      "description": "The Kafka consumer group ID.",
+      "default": "loki.source.azure_event_hubs",
+      "required": false
+    },
+    {
+      "name": "labels",
+      "type": "map(string)",
+      "capsules": [],
+      "description": "The labels to associate with each received event.",
+      "default": "{}",
+      "required": false
+    },
+    {
+      "name": "relabel_rules",
+      "type": "RelabelRules",
+      "capsules": [],
+      "description": "Relabeling rules to apply on log entries.",
+      "default": "{}",
+      "required": false
+    },
+    {
+      "name": "use_incoming_timestamp",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to use the timestamp received from Azure Event Hub.",
+      "default": "false",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {
+    "Labels": {
+      "name": "Labels",
+      "description": "The labels map is applied to every message that the component reads.",
+      "attributes": []
+    },
+    "authentication": {
+      "name": "authentication",
+      "description": "The authentication block defines the authentication method when communicating with Azure Event Hub.",
+      "attributes": [
+        {
+          "name": "mechanism",
+          "type": "string",
+          "capsules": [],
+          "description": "Authentication mechanism.",
+          "required": true
+        },
+        {
+          "name": "connection_string",
+          "type": "secret",
+          "capsules": [],
+          "description": "Event Hubs ConnectionString for authentication on Azure Cloud.",
+          "required": false
+        },
+        {
+          "name": "scopes",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Access token scopes. Default is fully_qualified_namespace without port.",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/loki/loki.source.azure_event_hubs/",
+  "wiring": {
+    "accepts": [
+      "LogsReceiver"
+    ],
+    "provides": []
+  }
+}

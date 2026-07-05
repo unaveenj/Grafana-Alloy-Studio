@@ -1,0 +1,352 @@
+{
+  "name": "otelcol.auth.oauth2",
+  "stage": "general-availability",
+  "summary": "otelcol.auth.oauth2 exposes a handler that other otelcol components can use to authenticate requests using OAuth 2.0.",
+  "usage": "otelcol.auth.oauth2 \"<LABEL>\" {\n    client_id     = \"<CLIENT_ID>\"\n    client_secret = \"<CLIENT_SECRET>\"\n    token_url     = \"<TOKEN_URL>\"\n}",
+  "attributes": [
+    {
+      "name": "token_url",
+      "type": "string",
+      "capsules": [],
+      "description": "The server endpoint URL from which to get tokens.",
+      "default": "",
+      "required": true
+    },
+    {
+      "name": "audience",
+      "type": "string",
+      "capsules": [],
+      "description": "JWT audience claim for JWT bearer grant. Defaults to token_url when empty.",
+      "default": "",
+      "required": false
+    },
+    {
+      "name": "claims",
+      "type": "map(any)",
+      "capsules": [],
+      "description": "Additional JWT claims for JWT bearer grant.",
+      "default": "{}",
+      "required": false
+    },
+    {
+      "name": "client_certificate_key",
+      "type": "secret",
+      "capsules": [],
+      "description": "JWT bearer private key.",
+      "default": "",
+      "required": false
+    },
+    {
+      "name": "client_certificate_key_file",
+      "type": "string",
+      "capsules": [],
+      "description": "Path to a file containing the JWT bearer private key.",
+      "default": "",
+      "required": false
+    },
+    {
+      "name": "client_certificate_key_id",
+      "type": "string",
+      "capsules": [],
+      "description": "Key ID included in JWT bearer grant requests.",
+      "default": "",
+      "required": false
+    },
+    {
+      "name": "client_id",
+      "type": "string",
+      "capsules": [],
+      "description": "The client identifier issued to the client.",
+      "default": "",
+      "required": false
+    },
+    {
+      "name": "client_id_file",
+      "type": "string",
+      "capsules": [],
+      "description": "Path to a file containing the client identifier.",
+      "default": "",
+      "required": false
+    },
+    {
+      "name": "client_secret",
+      "type": "secret",
+      "capsules": [],
+      "description": "The secret string associated with the client identifier.",
+      "default": "",
+      "required": false
+    },
+    {
+      "name": "client_secret_file",
+      "type": "string",
+      "capsules": [],
+      "description": "Path to a file containing the client secret.",
+      "default": "",
+      "required": false
+    },
+    {
+      "name": "endpoint_params",
+      "type": "map(list(string))",
+      "capsules": [],
+      "description": "Additional parameters that are sent to the token endpoint.",
+      "default": "{}",
+      "required": false
+    },
+    {
+      "name": "expiry_buffer",
+      "type": "duration",
+      "capsules": [],
+      "description": "Time before token expiry when refresh should happen.",
+      "default": "0s",
+      "required": false
+    },
+    {
+      "name": "grant_type",
+      "type": "string",
+      "capsules": [],
+      "description": "OAuth2 grant type. Valid values: \"client_credentials\" or \"urn:ietf:params:oauth:grant-type:jwt-bearer\".",
+      "default": "client_credentials",
+      "required": false
+    },
+    {
+      "name": "iss",
+      "type": "string",
+      "capsules": [],
+      "description": "JWT issuer claim for JWT bearer grant. Defaults to client_id when empty.",
+      "default": "",
+      "required": false
+    },
+    {
+      "name": "scopes",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "Requested permissions associated for the client.",
+      "default": "[]",
+      "required": false
+    },
+    {
+      "name": "signature_algorithm",
+      "type": "string",
+      "capsules": [],
+      "description": "JWT signing algorithm for JWT bearer grant. Valid values: RS256, RS384, RS512.",
+      "default": "RS256",
+      "required": false
+    },
+    {
+      "name": "timeout",
+      "type": "duration",
+      "capsules": [],
+      "description": "The timeout on the client connecting to token_url.",
+      "default": "0s",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    },
+    {
+      "path": [
+        "tls"
+      ],
+      "description": "TLS settings for the token client.",
+      "required": false
+    },
+    {
+      "path": [
+        "tls",
+        "tpm"
+      ],
+      "description": "TPM settings for the TLS key_file.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "tls": {
+      "name": "tls",
+      "description": "The tls block configures TLS settings used for connecting to the token client.",
+      "attributes": [
+        {
+          "name": "ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the CA file.",
+          "required": false
+        },
+        {
+          "name": "ca_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "CA PEM-encoded text to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "cert_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the TLS certificate.",
+          "required": false
+        },
+        {
+          "name": "cert_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "cipher_suites",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of TLS cipher suites that the TLS transport can use.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "curve_preferences",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Set of elliptic curves to use in a handshake.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "include_system_ca_certs_pool",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to load the system certificate authorities pool alongside the certificate authority.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "insecure_skip_verify",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Ignores insecure server TLS certificates.",
+          "required": false
+        },
+        {
+          "name": "insecure",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Disables TLS when connecting to the configured server.",
+          "required": false
+        },
+        {
+          "name": "key_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the TLS certificate key.",
+          "required": false
+        },
+        {
+          "name": "key_pem",
+          "type": "secret",
+          "capsules": [],
+          "description": "Key PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "max_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Maximum acceptable TLS version for connections.",
+          "default": "TLS 1.3",
+          "required": false
+        },
+        {
+          "name": "min_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Minimum acceptable TLS version for connections.",
+          "default": "TLS 1.2",
+          "required": false
+        },
+        {
+          "name": "reload_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "The duration after which the certificate is reloaded.",
+          "default": "0s",
+          "required": false
+        },
+        {
+          "name": "server_name",
+          "type": "string",
+          "capsules": [],
+          "description": "Verifies the hostname of server certificates when set.",
+          "required": false
+        }
+      ]
+    },
+    "tpm": {
+      "name": "tpm",
+      "description": "The tpm block configures retrieving the TLS key_file from a trusted device.",
+      "attributes": [
+        {
+          "name": "auth",
+          "type": "string",
+          "capsules": [],
+          "description": "The authorization value used to authenticate the TPM device.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "enabled",
+          "type": "bool",
+          "capsules": [],
+          "description": "Load the tls.key_file from TPM.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "owner_auth",
+          "type": "string",
+          "capsules": [],
+          "description": "The owner authorization value used to authenticate the TPM device.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the TPM device or Unix domain socket.",
+          "default": "",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "handler",
+      "type": "capsule(otelcol.Handler)",
+      "capsules": [],
+      "description": "A value that other components can use to authenticate requests."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.auth.oauth2/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

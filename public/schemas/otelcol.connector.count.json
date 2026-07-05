@@ -1,0 +1,239 @@
+{
+  "name": "otelcol.connector.count",
+  "stage": "experimental",
+  "summary": "> EXPERIMENTAL: This is an experimental component. > Experimental components are subject to frequent breaking changes, and may be removed with no equivalent replacement. > To enable and use an experimental component, you must set the stability.level flag to experimental.",
+  "usage": "otelcol.connector.count \"<LABEL>\" {\n  output {\n    metrics = [...]\n  }\n}",
+  "attributes": [],
+  "blockHierarchy": [
+    {
+      "path": [
+        "output"
+      ],
+      "description": "Configures where to send received telemetry data.",
+      "required": true
+    },
+    {
+      "path": [
+        "datapoints"
+      ],
+      "description": "Configures custom metrics for counting data points.",
+      "required": false
+    },
+    {
+      "path": [
+        "datapoints",
+        "attributes"
+      ],
+      "description": "Groups data point counts by attribute values.",
+      "required": false
+    },
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    },
+    {
+      "path": [
+        "logs"
+      ],
+      "description": "Configures custom metrics for counting log records.",
+      "required": false
+    },
+    {
+      "path": [
+        "logs",
+        "attributes"
+      ],
+      "description": "Groups log counts by attribute values.",
+      "required": false
+    },
+    {
+      "path": [
+        "metrics"
+      ],
+      "description": "Configures custom metrics for counting metrics.",
+      "required": false
+    },
+    {
+      "path": [
+        "metrics",
+        "attributes"
+      ],
+      "description": "Groups metric counts by attribute values.",
+      "required": false
+    },
+    {
+      "path": [
+        "spanevents"
+      ],
+      "description": "Configures custom metrics for counting span events.",
+      "required": false
+    },
+    {
+      "path": [
+        "spanevents",
+        "attributes"
+      ],
+      "description": "Groups span event counts by attribute values.",
+      "required": false
+    },
+    {
+      "path": [
+        "spans"
+      ],
+      "description": "Configures custom metrics for counting spans.",
+      "required": false
+    },
+    {
+      "path": [
+        "spans",
+        "attributes"
+      ],
+      "description": "Groups span counts by attribute values.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "spans": {
+      "name": "spans",
+      "description": "The spans block configures a custom metric for counting spans.",
+      "attributes": [
+        {
+          "name": "conditions",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "OTTL expressions for filtering spans.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "capsules": [],
+          "description": "Metric description.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "capsules": [],
+          "description": "Metric name.",
+          "default": "Uses default name based on telemetry type.",
+          "required": false
+        }
+      ]
+    },
+    "spanevents": {
+      "name": "spanevents",
+      "description": "The spanevents block configures a custom metric for counting span events.",
+      "attributes": []
+    },
+    "metrics": {
+      "name": "metrics",
+      "description": "The metrics block configures a custom metric for counting metrics.",
+      "attributes": []
+    },
+    "datapoints": {
+      "name": "datapoints",
+      "description": "The datapoints block configures a custom metric for counting data points.",
+      "attributes": []
+    },
+    "logs": {
+      "name": "logs",
+      "description": "The logs block configures a custom metric for counting log records.",
+      "attributes": []
+    },
+    "attributes": {
+      "name": "attributes",
+      "description": "The attributes block specifies an attribute to use for grouping counted telemetry data.",
+      "attributes": [
+        {
+          "name": "key",
+          "type": "string",
+          "capsules": [],
+          "description": "Attribute key name.",
+          "required": true
+        },
+        {
+          "name": "default_value",
+          "type": "any",
+          "capsules": [],
+          "description": "Default value if the attribute doesn't exist.",
+          "required": false
+        }
+      ]
+    },
+    "output": {
+      "name": "output",
+      "description": "The output block configures a set of components to forward resulting telemetry data to.",
+      "attributes": [
+        {
+          "name": "logs",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send logs to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "metrics",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send metrics to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "traces",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send traces to.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "input",
+      "type": "otelcol.Consumer",
+      "capsules": [
+        "otelcol.Consumer"
+      ],
+      "description": "A value that other components can use to send telemetry data to."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.connector.count/",
+  "wiring": {
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  }
+}

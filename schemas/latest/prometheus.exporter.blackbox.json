@@ -1,0 +1,88 @@
+{
+  "name": "prometheus.exporter.blackbox",
+  "stage": "general-availability",
+  "summary": "The prometheus.exporter.blackbox component embeds the blackbox_exporter. The blackbox_exporter lets you collect blackbox metrics (probes) and expose them as Prometheus metrics.",
+  "usage": "prometheus.exporter.blackbox \"<LABEL>\" {\n  target {\n    name    = \"<NAME>\"\n    address = \"<EXAMPLE_ADDRESS>\"\n  }\n}",
+  "attributes": [
+    {
+      "name": "config_file",
+      "type": "string",
+      "capsules": [],
+      "description": "blackbox_exporter configuration file path.",
+      "required": false
+    },
+    {
+      "name": "config",
+      "type": "string or secret",
+      "capsules": [],
+      "description": "blackbox_exporter configuration as inline string.",
+      "required": false
+    },
+    {
+      "name": "probe_timeout_offset",
+      "type": "duration",
+      "capsules": [],
+      "description": "Offset in seconds to subtract from timeout when probing targets.",
+      "default": "0.5s",
+      "required": false
+    },
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "Blackbox targets.",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {
+    "target": {
+      "name": "target",
+      "description": "The target block defines an individual blackbox target.",
+      "attributes": [
+        {
+          "name": "address",
+          "type": "string",
+          "capsules": [],
+          "description": "The address of the target to probe.",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "capsules": [],
+          "description": "The name of the target to probe.",
+          "required": true
+        },
+        {
+          "name": "labels",
+          "type": "map(string)",
+          "capsules": [],
+          "description": "Labels to add to the target.",
+          "required": false
+        },
+        {
+          "name": "module",
+          "type": "string",
+          "capsules": [],
+          "description": "Blackbox module to use to probe.",
+          "default": "",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The targets that can be used to collect exporter metrics."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.blackbox/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

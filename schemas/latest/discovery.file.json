@@ -1,0 +1,38 @@
+{
+  "name": "discovery.file",
+  "stage": "general-availability",
+  "summary": "discovery.file discovers targets from a set of files, similar to the Prometheus file_sd_config.",
+  "usage": "discovery.file \"<LABEL>\" {\n  files = [\"<FILE_PATH_1>\", \"<FILE_PATH_2>\", ...]\n}",
+  "attributes": [
+    {
+      "name": "files",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "Files to read and discover targets from.",
+      "required": true
+    },
+    {
+      "name": "refresh_interval",
+      "type": "duration",
+      "capsules": [],
+      "description": "How often to sync targets.",
+      "default": "5m",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {},
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The set of targets discovered from the filesystem."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/discovery/discovery.file/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

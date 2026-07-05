@@ -1,0 +1,120 @@
+{
+  "name": "prometheus.exporter.consul",
+  "stage": "general-availability",
+  "summary": "The prometheus.exporter.consul component embeds the consul_exporter for collecting metrics from a Consul installation.",
+  "usage": "prometheus.exporter.consul \"<LABEL>\" {\n}",
+  "attributes": [
+    {
+      "name": "allow_stale",
+      "type": "bool",
+      "capsules": [],
+      "description": "Allows any Consul server (non-leader) to service a read.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "ca_file",
+      "type": "string",
+      "capsules": [],
+      "description": "File path to a PEM-encoded certificate authority used to validate the authenticity of a server certificate.",
+      "required": false
+    },
+    {
+      "name": "cert_file",
+      "type": "string",
+      "capsules": [],
+      "description": "File path to a PEM-encoded certificate used with the private key to verify the exporter's authenticity.",
+      "required": false
+    },
+    {
+      "name": "concurrent_request_limit",
+      "type": "string",
+      "capsules": [],
+      "description": "Limit the maximum number of concurrent requests to consul, 0 means no limit.",
+      "required": false
+    },
+    {
+      "name": "generate_health_summary",
+      "type": "bool",
+      "capsules": [],
+      "description": "Collects information about each registered service and exports consul_catalog_service_node_healthy.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "insecure_skip_verify",
+      "type": "bool",
+      "capsules": [],
+      "description": "Disable TLS host verification.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "key_file",
+      "type": "string",
+      "capsules": [],
+      "description": "File path to a PEM-encoded private key used with the certificate to verify the exporter's authenticity.",
+      "required": false
+    },
+    {
+      "name": "kv_filter",
+      "type": "string",
+      "capsules": [],
+      "description": "Only store keys that match this regular expression pattern.",
+      "default": ".*",
+      "required": false
+    },
+    {
+      "name": "kv_prefix",
+      "type": "string",
+      "capsules": [],
+      "description": "Prefix under which to look for KV pairs.",
+      "required": false
+    },
+    {
+      "name": "require_consistent",
+      "type": "bool",
+      "capsules": [],
+      "description": "Forces the read to be fully consistent.",
+      "required": false
+    },
+    {
+      "name": "server_name",
+      "type": "string",
+      "capsules": [],
+      "description": "When provided, this overrides the hostname for the TLS certificate. It can be used to ensure that the certificate name matches the hostname you declare.",
+      "required": false
+    },
+    {
+      "name": "server",
+      "type": "string",
+      "capsules": [],
+      "description": "Address (host and port) of the Consul instance to connect to. This could be a local Alloy (localhost:8500), or the address of a Consul server.",
+      "default": "http://localhost:8500",
+      "required": false
+    },
+    {
+      "name": "timeout",
+      "type": "duration",
+      "capsules": [],
+      "description": "Timeout on HTTP requests to consul.",
+      "default": "500ms",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {},
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The targets that can be used to collect exporter metrics."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.consul/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

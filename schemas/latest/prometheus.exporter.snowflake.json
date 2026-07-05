@@ -1,0 +1,89 @@
+{
+  "name": "prometheus.exporter.snowflake",
+  "stage": "general-availability",
+  "summary": "The prometheus.exporter.snowflake component embeds the snowflake_exporter for collecting warehouse, database, table, and replication statistics from a Snowflake account via HTTP for Prometheus consumption.",
+  "usage": "prometheus.exporter.snowflake \"LABEL\" {\n    account_name = \"<SNOWFLAKE_ACCOUNT_NAME>\"\n    username =     \"<USERNAME>\"\n    password =     \"<PASSWORD>\"\n    warehouse =    \"<VIRTUAL_WAREHOUSE>\"\n}",
+  "attributes": [
+    {
+      "name": "account_name",
+      "type": "string",
+      "capsules": [],
+      "description": "The account to collect metrics from.",
+      "required": true
+    },
+    {
+      "name": "username",
+      "type": "string",
+      "capsules": [],
+      "description": "The username for the user used when querying metrics.",
+      "required": true
+    },
+    {
+      "name": "warehouse",
+      "type": "string",
+      "capsules": [],
+      "description": "The warehouse to use when querying metrics.",
+      "required": true
+    },
+    {
+      "name": "enable_tracing",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to have the snowflake database driver provide trace logging.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "exclude_deleted_tables",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to exclude deleted tables when querying table storage metrics.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "password",
+      "type": "secret",
+      "capsules": [],
+      "description": "The password for the user used when querying metrics (required for password authentication).",
+      "required": false
+    },
+    {
+      "name": "private_key_password",
+      "type": "secret",
+      "capsules": [],
+      "description": "The password for the user's RSA private key (required for encrypted RSA key-pair authentication).",
+      "required": false
+    },
+    {
+      "name": "private_key_path",
+      "type": "secret",
+      "capsules": [],
+      "description": "The path to the user's RSA private key file (required for RSA key-pair authentication).",
+      "required": false
+    },
+    {
+      "name": "role",
+      "type": "string",
+      "capsules": [],
+      "description": "The role to use when querying metrics.",
+      "default": "ACCOUNTADMIN",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {},
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The targets that can be used to collect exporter metrics."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.snowflake/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

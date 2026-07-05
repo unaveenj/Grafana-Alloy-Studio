@@ -1,0 +1,369 @@
+{
+  "name": "otelcol.receiver.file_stats",
+  "stage": "general-availability",
+  "summary": "otelcol.receiver.file_stats collects metrics from files and folders specified with a glob pattern.",
+  "usage": "otelcol.receiver.file_stats \"<LABEL>\" {\n  include = \"GLOB_PATTERN\"\n\n  output {\n    metrics = [...]\n  }\n}",
+  "attributes": [
+    {
+      "name": "include",
+      "type": "string",
+      "capsules": [],
+      "description": "Glob path for paths to collect stats from.",
+      "required": true
+    },
+    {
+      "name": "collection_interval",
+      "type": "duration",
+      "capsules": [],
+      "description": "How often to collect statistics.",
+      "default": "1m",
+      "required": false
+    },
+    {
+      "name": "initial_delay",
+      "type": "duration",
+      "capsules": [],
+      "description": "Initial time to wait before collecting statistics.",
+      "default": "1s",
+      "required": false
+    },
+    {
+      "name": "timeout",
+      "type": "duration",
+      "capsules": [],
+      "description": "Timeout for a collection; 0s means no timeout.",
+      "default": "0s",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "output"
+      ],
+      "description": "Configures where to send received telemetry data.",
+      "required": true
+    },
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    },
+    {
+      "path": [
+        "metrics"
+      ],
+      "description": "Configures which metrics will be sent to downstream components.",
+      "required": false
+    },
+    {
+      "path": [
+        "metrics",
+        "file.atime"
+      ],
+      "description": "Configures the file.atime metric.",
+      "required": false
+    },
+    {
+      "path": [
+        "metrics",
+        "file.count"
+      ],
+      "description": "Configures the file.count metric.",
+      "required": false
+    },
+    {
+      "path": [
+        "metrics",
+        "file.ctime"
+      ],
+      "description": "Configures the file.ctime metric.",
+      "required": false
+    },
+    {
+      "path": [
+        "metrics",
+        "file.mtime"
+      ],
+      "description": "Configures the file.mtime metric.",
+      "required": false
+    },
+    {
+      "path": [
+        "metrics",
+        "file.size"
+      ],
+      "description": "Configures the file.size metric.",
+      "required": false
+    },
+    {
+      "path": [
+        "resource_attributes"
+      ],
+      "description": "Configures resource attributes for metrics sent to downstream components.",
+      "required": false
+    },
+    {
+      "path": [
+        "resource_attributes",
+        "file.name"
+      ],
+      "description": "Configures the file.name resource attribute.",
+      "required": false
+    },
+    {
+      "path": [
+        "resource_attributes",
+        "file.name",
+        "metrics_exclude"
+      ],
+      "description": "Metrics to exclude the file.name resource attribute from.",
+      "required": false
+    },
+    {
+      "path": [
+        "resource_attributes",
+        "file.name",
+        "metrics_include"
+      ],
+      "description": "Metrics to include the file.name resource attribute in.",
+      "required": false
+    },
+    {
+      "path": [
+        "resource_attributes",
+        "file.path"
+      ],
+      "description": "Configures the file.path resource attribute.",
+      "required": false
+    },
+    {
+      "path": [
+        "resource_attributes",
+        "file.path",
+        "metrics_exclude"
+      ],
+      "description": "Metrics to exclude the file.path resource attribute from.",
+      "required": false
+    },
+    {
+      "path": [
+        "resource_attributes",
+        "file.path",
+        "metrics_include"
+      ],
+      "description": "Metrics to include the file.path resource attribute in.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "output": {
+      "name": "output",
+      "description": "The output block configures a set of components to forward resulting telemetry data to.",
+      "attributes": [
+        {
+          "name": "logs",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send logs to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "metrics",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send metrics to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "traces",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send traces to.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "metrics": {
+      "name": "metrics",
+      "description": "The metrics block configures the set of metrics that will be sent to downstream components.",
+      "attributes": []
+    },
+    "file.atime": {
+      "name": "file.atime",
+      "description": "The file.atime block configures the file.atime metric.",
+      "attributes": [
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to collect the file.atime metric.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "file.count": {
+      "name": "file.count",
+      "description": "The file.count block configures the file.count metric.",
+      "attributes": [
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to collect the file.count metric.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "file.ctime": {
+      "name": "file.ctime",
+      "description": "The file.ctime block configures the file.ctime metric.",
+      "attributes": [
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to collect the file.ctime metric.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "file.mtime": {
+      "name": "file.mtime",
+      "description": "The file.mtime block configures the file.mtime metric.",
+      "attributes": [
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to collect the file.mtime metric.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "file.size": {
+      "name": "file.size",
+      "description": "The file.size block configures the file.size metric.",
+      "attributes": [
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to collect the file.size metric.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "resource_attributes": {
+      "name": "resource_attributes",
+      "description": "The resource_attributes block configures resource attributes for metrics sent to downstream components.",
+      "attributes": []
+    },
+    "file.name": {
+      "name": "file.name",
+      "description": "The file.name block configures the file.name resource attribute.",
+      "attributes": [
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to include the file.name resource attribute.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "metrics_exclude": {
+      "name": "metrics_exclude",
+      "description": "The metrics_exclude block configures a filter for excluding metrics.",
+      "attributes": [
+        {
+          "name": "strict",
+          "type": "string",
+          "capsules": [],
+          "description": "The exact name of the metric to exclude.",
+          "required": true
+        },
+        {
+          "name": "regexp",
+          "type": "string",
+          "capsules": [],
+          "description": "A regular expression for the metrics to exclude.",
+          "required": true
+        }
+      ]
+    },
+    "metrics_include": {
+      "name": "metrics_include",
+      "description": "The metrics_include block configures a filter for matching metrics.",
+      "attributes": [
+        {
+          "name": "strict",
+          "type": "string",
+          "capsules": [],
+          "description": "The exact name of the metric to include.",
+          "required": true
+        },
+        {
+          "name": "regexp",
+          "type": "string",
+          "capsules": [],
+          "description": "A regular expression for the metrics to include.",
+          "required": true
+        }
+      ]
+    },
+    "file.path": {
+      "name": "file.path",
+      "description": "The file.path block configures the file.path resource attribute.",
+      "attributes": [
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to include the file.path resource attribute.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.receiver.file_stats/",
+  "wiring": {
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  }
+}

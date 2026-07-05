@@ -1,0 +1,77 @@
+{
+  "name": "otelcol.processor.discovery",
+  "stage": "general-availability",
+  "summary": "otelcol.processor.discovery accepts traces telemetry data from other otelcol components. It can be paired with discovery.* components, which supply a list of labels for each discovered target. otelcol.processor.discovery adds resource attributes to spans which have a hostname matching the one in the __address__ label provided by the discovery.* component.",
+  "usage": "otelcol.processor.discovery \"<LABEL>\" {\n  targets = [...]\n  output {\n    traces  = [...]\n  }\n}",
+  "attributes": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "List of target labels to apply to the spans.",
+      "required": true
+    },
+    {
+      "name": "operation_type",
+      "type": "string",
+      "capsules": [],
+      "description": "Configures whether to update a span's attribute if it already exists.",
+      "default": "upsert",
+      "required": false
+    },
+    {
+      "name": "pod_associations",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "Configures how to decide the hostname of the span.",
+      "default": "[\"ip\", \"net.host.ip\", \"k8s.pod.ip\", \"hostname\", \"connection\"]",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "output"
+      ],
+      "description": "Configures where to send received telemetry data.",
+      "required": true
+    }
+  ],
+  "blocks": {
+    "output": {
+      "name": "output",
+      "description": "The output block configures a set of components to forward resulting telemetry data to.",
+      "attributes": [
+        {
+          "name": "traces",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send traces to.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "input",
+      "type": "otelcol.Consumer",
+      "capsules": [
+        "otelcol.Consumer"
+      ],
+      "description": "A value that other components can use to send telemetry data to."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.processor.discovery/",
+  "wiring": {
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  }
+}

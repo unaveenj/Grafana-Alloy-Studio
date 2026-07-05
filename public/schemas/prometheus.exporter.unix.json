@@ -1,0 +1,612 @@
+{
+  "name": "prometheus.exporter.unix",
+  "stage": "general-availability",
+  "summary": "The prometheus.exporter.unix component uses the node_exporter to expose a wide variety of hardware and OS metrics for Unix-based systems.",
+  "usage": "prometheus.exporter.unix \"<LABEL>\" {\n}",
+  "attributes": [
+    {
+      "name": "disable_collectors",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "Collectors to disable.",
+      "default": "[]",
+      "required": false
+    },
+    {
+      "name": "enable_collectors",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "Collectors to enable.",
+      "default": "[]",
+      "required": false
+    },
+    {
+      "name": "include_exporter_metrics",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether metrics about the exporter itself should be reported.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "procfs_path",
+      "type": "string",
+      "capsules": [],
+      "description": "The procfs mount point.",
+      "default": "/proc",
+      "required": false
+    },
+    {
+      "name": "rootfs_path",
+      "type": "string",
+      "capsules": [],
+      "description": "Specify a prefix for accessing the host filesystem.",
+      "default": "/",
+      "required": false
+    },
+    {
+      "name": "set_collectors",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "Overrides the default set of enabled collectors with the collectors listed.",
+      "required": false
+    },
+    {
+      "name": "sysfs_path",
+      "type": "string",
+      "capsules": [],
+      "description": "The sysfs mount point.",
+      "default": "/sys",
+      "required": false
+    },
+    {
+      "name": "udev_data_path",
+      "type": "string",
+      "capsules": [],
+      "description": "The udev data path.",
+      "default": "/run/udev/data",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {
+    "arp": {
+      "name": "arp",
+      "description": "It is recommended to set netlink to true on systems with InfiniBand or other non-Ethernet devices.",
+      "attributes": [
+        {
+          "name": "device_exclude",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of devices to exclude for arp collector. Mutually exclusive with device_include.",
+          "required": false
+        },
+        {
+          "name": "device_include",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of devices to include for arp collector. Mutually exclusive with device_exclude.",
+          "required": false
+        },
+        {
+          "name": "netlink",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Use netlink to gather ARP stats instead of /proc/net/arp.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "bcache": {
+      "name": "bcache",
+      "description": "",
+      "attributes": [
+        {
+          "name": "priority_stats",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Enable exposing of expensive bcache priority stats.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "cpu": {
+      "name": "cpu",
+      "description": "",
+      "attributes": [
+        {
+          "name": "bugs_include",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of bugs field in cpu info to filter.",
+          "required": false
+        },
+        {
+          "name": "flags_include",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of flags field in cpu info to filter.",
+          "required": false
+        },
+        {
+          "name": "guest",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Enable the node_cpu_guest_seconds_total metric.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "info",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Enable the cpu_info metric for the cpu collector.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "disk": {
+      "name": "disk",
+      "description": "",
+      "attributes": [
+        {
+          "name": "device_exclude",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of devices to exclude for diskstats.",
+          "default": "`\"^(ram\\",
+          "required": false
+        },
+        {
+          "name": "device_include",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of devices to include for diskstats. If set, device_exclude is ignored.",
+          "required": false
+        }
+      ]
+    },
+    "ethtool": {
+      "name": "ethtool",
+      "description": "",
+      "attributes": [
+        {
+          "name": "device_exclude",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of ethtool devices to exclude. Mutually exclusive with device_include.",
+          "required": false
+        },
+        {
+          "name": "device_include",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of ethtool devices to include. Mutually exclusive with device_exclude.",
+          "required": false
+        },
+        {
+          "name": "metrics_include",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of ethtool stats to include.",
+          "default": ".*",
+          "required": false
+        }
+      ]
+    },
+    "filesystem": {
+      "name": "filesystem",
+      "description": "The default values vary by the operating system Alloy runs on.",
+      "attributes": [
+        {
+          "name": "fs_types_exclude",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of filesystem types to ignore for filesystem collector.",
+          "default": "_see below_",
+          "required": false
+        },
+        {
+          "name": "mount_points_exclude",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of mount points to ignore for filesystem collector.",
+          "default": "_see below_",
+          "required": false
+        },
+        {
+          "name": "mount_timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "How long to wait for a mount to respond before marking it as stale.",
+          "default": "5s",
+          "required": false
+        }
+      ]
+    },
+    "hwmon": {
+      "name": "hwmon",
+      "description": "",
+      "attributes": [
+        {
+          "name": "chip_include",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of hwmon chip to include. Mutually exclusive to chip-exclude.",
+          "required": false
+        },
+        {
+          "name": "chip_exclude",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of hwmon chip to exclude. Mutually exclusive to chip-include.",
+          "required": false
+        }
+      ]
+    },
+    "ipvs": {
+      "name": "ipvs",
+      "description": "",
+      "attributes": [
+        {
+          "name": "backend_labels",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Array of IPVS backend stats labels.",
+          "default": "[local_address, local_port, remote_address, remote_port, proto, local_mark]",
+          "required": false
+        }
+      ]
+    },
+    "netclass": {
+      "name": "netclass",
+      "description": "",
+      "attributes": [
+        {
+          "name": "ignore_invalid_speed_device",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Ignore net devices with invalid speed values.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "ignored_devices",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of net devices to ignore for netclass collector.",
+          "default": "^$",
+          "required": false
+        }
+      ]
+    },
+    "netdev": {
+      "name": "netdev",
+      "description": "",
+      "attributes": [
+        {
+          "name": "address_info",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Enable collecting address-info for every device.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "device_exclude",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of net devices to exclude. Mutually exclusive with device_include.",
+          "required": false
+        },
+        {
+          "name": "device_include",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of net devices to include. Mutually exclusive with device_exclude.",
+          "required": false
+        }
+      ]
+    },
+    "netstat": {
+      "name": "netstat",
+      "description": "fields defaults to the following regular expression string:",
+      "attributes": [
+        {
+          "name": "fields",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of fields to return for netstat collector.",
+          "default": "_see below_",
+          "required": false
+        }
+      ]
+    },
+    "ntp": {
+      "name": "ntp",
+      "description": "",
+      "attributes": [
+        {
+          "name": "ip_ttl",
+          "type": "int",
+          "capsules": [],
+          "description": "TTL to use while sending NTP query.",
+          "default": "1",
+          "required": false
+        },
+        {
+          "name": "local_offset_tolerance",
+          "type": "duration",
+          "capsules": [],
+          "description": "Offset between local clock and local NTPD time to tolerate.",
+          "default": "1ms",
+          "required": false
+        },
+        {
+          "name": "max_distance",
+          "type": "duration",
+          "capsules": [],
+          "description": "Max accumulated distance to the root.",
+          "default": "3466080us",
+          "required": false
+        },
+        {
+          "name": "protocol_version",
+          "type": "int",
+          "capsules": [],
+          "description": "NTP protocol version.",
+          "default": "4",
+          "required": false
+        },
+        {
+          "name": "server_is_local",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Certifies that the server address isn't a public NTP server.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "capsules": [],
+          "description": "NTP server to use for the collector.",
+          "default": "127.0.0.1",
+          "required": false
+        }
+      ]
+    },
+    "perf": {
+      "name": "perf",
+      "description": "",
+      "attributes": [
+        {
+          "name": "cache_profilers",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Perf cache profilers that should be collected.",
+          "required": false
+        },
+        {
+          "name": "cpus",
+          "type": "string",
+          "capsules": [],
+          "description": "List of CPUs from which perf metrics should be collected.",
+          "required": false
+        },
+        {
+          "name": "disable_cache_profilers",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Disable perf cache profilers.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "disable_hardware_profilers",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Disable perf hardware profilers.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "disable_software_profilers",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Disable perf software profilers.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "hardware_profilers",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Perf hardware profilers that should be collected.",
+          "required": false
+        },
+        {
+          "name": "software_profilers",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Perf software profilers that should be collected.",
+          "required": false
+        },
+        {
+          "name": "tracepoint",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Array of perf tracepoints that should be collected.",
+          "required": false
+        }
+      ]
+    },
+    "powersupply": {
+      "name": "powersupply",
+      "description": "",
+      "attributes": [
+        {
+          "name": "ignored_supplies",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of power supplies to ignore for the powersupplyclass collector.",
+          "default": "^$",
+          "required": false
+        }
+      ]
+    },
+    "runit": {
+      "name": "runit",
+      "description": "",
+      "attributes": [
+        {
+          "name": "service_dir",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to runit service directory.",
+          "default": "/etc/service",
+          "required": false
+        }
+      ]
+    },
+    "supervisord": {
+      "name": "supervisord",
+      "description": "Setting SUPERVISORD_URL in the environment overrides the default value.",
+      "attributes": [
+        {
+          "name": "url",
+          "type": "string",
+          "capsules": [],
+          "description": "XML RPC endpoint for the supervisord collector.",
+          "default": "http://localhost:9001/RPC2",
+          "required": false
+        }
+      ]
+    },
+    "sysctl": {
+      "name": "sysctl",
+      "description": "",
+      "attributes": [
+        {
+          "name": "include",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Numeric sysctl values to expose.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "include_info",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "String sysctl values to expose.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "systemd": {
+      "name": "systemd",
+      "description": "",
+      "attributes": [
+        {
+          "name": "enable_restarts",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Enables service unit metric service_restart_total",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "start_time",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Enables service unit metric unit_start_time_seconds",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "task_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Enables service unit task metrics unit_tasks_current and unit_tasks_max.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "unit_exclude",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of systemd units to exclude. Units must both match include and not match exclude to be collected.",
+          "default": "`\".+\\\\.(automount\\",
+          "required": false
+        },
+        {
+          "name": "unit_include",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of systemd units to include. Units must both match include and not match exclude to be collected.",
+          "default": ".+",
+          "required": false
+        }
+      ]
+    },
+    "tapestats": {
+      "name": "tapestats",
+      "description": "",
+      "attributes": [
+        {
+          "name": "ignored_devices",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of tapestats devices to ignore.",
+          "default": "^$",
+          "required": false
+        }
+      ]
+    },
+    "textfile": {
+      "name": "textfile",
+      "description": "",
+      "attributes": [
+        {
+          "name": "directory",
+          "type": "string",
+          "capsules": [],
+          "description": "Directory to read *.prom files from for the textfile collector.",
+          "required": false
+        }
+      ]
+    },
+    "vmstat": {
+      "name": "vmstat",
+      "description": "",
+      "attributes": [
+        {
+          "name": "fields",
+          "type": "string",
+          "capsules": [],
+          "description": "Regular expression of fields to return for the vmstat collector.",
+          "default": "`\"^(oom_kill\\",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The targets that can be used to collect exporter metrics."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.unix/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

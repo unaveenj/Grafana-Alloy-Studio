@@ -1,0 +1,198 @@
+{
+  "name": "discovery.uyuni",
+  "stage": "general-availability",
+  "summary": "discovery.uyuni discovers Uyuni Monitoring Endpoints and exposes them as targets.",
+  "usage": "discovery.uyuni \"<LABEL>\" {\n    server   = \"<SERVER>\"\n    username = \"<USERNAME>\"\n    password = \"<PASSWORD>\"\n}",
+  "attributes": [
+    {
+      "name": "password",
+      "type": "secret",
+      "capsules": [],
+      "description": "The password to use for authentication to the Uyuni API.",
+      "required": true
+    },
+    {
+      "name": "server",
+      "type": "string",
+      "capsules": [],
+      "description": "The primary Uyuni Server.",
+      "required": true
+    },
+    {
+      "name": "username",
+      "type": "string",
+      "capsules": [],
+      "description": "The username to use for authentication to the Uyuni API.",
+      "required": true
+    },
+    {
+      "name": "enable_http2",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether HTTP2 is supported for requests.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "entitlement",
+      "type": "string",
+      "capsules": [],
+      "description": "The entitlement to filter on when listing targets.",
+      "default": "monitoring_entitled",
+      "required": false
+    },
+    {
+      "name": "follow_redirects",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether redirects returned by the server should be followed.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "http_headers",
+      "type": "map(list(secret))",
+      "capsules": [],
+      "description": "Custom HTTP headers to be sent along with each request. The map key is the header name.",
+      "required": false
+    },
+    {
+      "name": "no_proxy",
+      "type": "string",
+      "capsules": [],
+      "description": "Comma-separated list of IP addresses, CIDR notations, and domain names to exclude from proxying.",
+      "required": false
+    },
+    {
+      "name": "proxy_connect_header",
+      "type": "map(list(secret))",
+      "capsules": [],
+      "description": "Specifies headers to send to proxies during CONNECT requests.",
+      "required": false
+    },
+    {
+      "name": "proxy_from_environment",
+      "type": "bool",
+      "capsules": [],
+      "description": "Use the proxy URL indicated by environment variables.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "proxy_url",
+      "type": "string",
+      "capsules": [],
+      "description": "HTTP proxy to send requests through.",
+      "required": false
+    },
+    {
+      "name": "refresh_interval",
+      "type": "duration",
+      "capsules": [],
+      "description": "Interval at which to refresh the list of targets.",
+      "default": "1m",
+      "required": false
+    },
+    {
+      "name": "separator",
+      "type": "string",
+      "capsules": [],
+      "description": "The separator to use when building the __meta_uyuni_groups label.",
+      "default": ",",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "tls_config"
+      ],
+      "description": "TLS configuration for requests to the Uyuni API.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "tls_config": {
+      "name": "tls_config",
+      "description": "The tls_config block configures TLS settings for requests to the Uyuni API.",
+      "attributes": [
+        {
+          "name": "ca_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "CA PEM-encoded text to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "CA certificate to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "cert_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "cert_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "insecure_skip_verify",
+          "type": "bool",
+          "capsules": [],
+          "description": "Disables validation of the server certificate.",
+          "required": false
+        },
+        {
+          "name": "key_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Key file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "key_pem",
+          "type": "secret",
+          "capsules": [],
+          "description": "Key PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "min_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Minimum acceptable TLS version.",
+          "required": false
+        },
+        {
+          "name": "server_name",
+          "type": "string",
+          "capsules": [],
+          "description": "ServerName extension to indicate the name of the server.",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The set of targets discovered from the Uyuni API."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/discovery/discovery.uyuni/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

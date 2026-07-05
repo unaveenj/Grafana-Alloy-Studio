@@ -1,0 +1,46 @@
+{
+  "name": "prometheus.exporter.apache",
+  "stage": "general-availability",
+  "summary": "The prometheus.exporter.apache component embeds apache_exporter for collecting mod_status statistics from an Apache server.",
+  "usage": "prometheus.exporter.apache \"<LABEL>\" {\n}",
+  "attributes": [
+    {
+      "name": "host_override",
+      "type": "string",
+      "capsules": [],
+      "description": "Override for HTTP Host header.",
+      "required": false
+    },
+    {
+      "name": "insecure",
+      "type": "bool",
+      "capsules": [],
+      "description": "Ignore server certificate if using HTTPS.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "scrape_uri",
+      "type": "string",
+      "capsules": [],
+      "description": "URI to Apache stub status page.",
+      "default": "http://localhost/server-status?auto",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {},
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The targets that can be used to collect exporter metrics."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.apache/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

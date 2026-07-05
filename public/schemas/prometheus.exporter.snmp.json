@@ -1,0 +1,150 @@
+{
+  "name": "prometheus.exporter.snmp",
+  "stage": "general-availability",
+  "summary": "The prometheus.exporter.snmp component embeds the snmp_exporter. The snmp_exporter lets you collect SNMP data and expose them as Prometheus metrics.",
+  "usage": "prometheus.exporter.snmp \"<LABEL>\" {\n  config_file = \"<SNMP_CONFIG_FILE_PATH>\"\n\n  target \"<TARGET_NAME>\" {\n    address = \"<TARGET_ADDRESS>\"\n  }\n}",
+  "attributes": [
+    {
+      "name": "concurrency",
+      "type": "int",
+      "capsules": [],
+      "description": "SNMP exporter concurrency.",
+      "default": "1",
+      "required": false
+    },
+    {
+      "name": "config_file",
+      "type": "string",
+      "capsules": [],
+      "description": "SNMP configuration file defining custom modules.",
+      "required": false
+    },
+    {
+      "name": "config_merge_strategy",
+      "type": "string",
+      "capsules": [],
+      "description": "A strategy defining how config or config_file contents merge with the embedded SNMP config. Can be replace or merge.",
+      "default": "replace",
+      "required": false
+    },
+    {
+      "name": "config",
+      "type": "string or secret",
+      "capsules": [],
+      "description": "SNMP configuration as inline string.",
+      "required": false
+    },
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "SNMP targets.",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {
+    "target": {
+      "name": "target",
+      "description": "The target block defines an individual SNMP target.",
+      "attributes": [
+        {
+          "name": "address",
+          "type": "string",
+          "capsules": [],
+          "description": "The address of SNMP device.",
+          "required": true
+        },
+        {
+          "name": "auth",
+          "type": "string",
+          "capsules": [],
+          "description": "SNMP authentication profile to use.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "labels",
+          "type": "map(string)",
+          "capsules": [],
+          "description": "Map of labels to apply to all metrics captured from the target.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "module",
+          "type": "string",
+          "capsules": [],
+          "description": "SNMP modules to use for polling, separated by comma.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "snmp_context",
+          "type": "string",
+          "capsules": [],
+          "description": "Override the context_name parameter in the SNMP configuration file.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "walk_params",
+          "type": "string",
+          "capsules": [],
+          "description": "Config to use for this target.",
+          "default": "",
+          "required": false
+        }
+      ]
+    },
+    "walk_param": {
+      "name": "walk_param",
+      "description": "The walk_param block defines an individual SNMP connection profile that can be used to override default SNMP settings.",
+      "attributes": [
+        {
+          "name": "max_repetitions",
+          "type": "int",
+          "capsules": [],
+          "description": "How many objects to request with GET/GETBULK.",
+          "default": "25",
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "capsules": [],
+          "description": "Name of the module to override.",
+          "required": false
+        },
+        {
+          "name": "retries",
+          "type": "int",
+          "capsules": [],
+          "description": "How many times to retry a failed request.",
+          "default": "3",
+          "required": false
+        },
+        {
+          "name": "timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "Timeout for each individual SNMP request.",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The targets that can be used to collect exporter metrics."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.snmp/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

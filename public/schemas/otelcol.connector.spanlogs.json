@@ -1,0 +1,179 @@
+{
+  "name": "otelcol.connector.spanlogs",
+  "stage": "general-availability",
+  "summary": "otelcol.connector.spanlogs accepts traces telemetry data from other otelcol components and outputs logs telemetry data for each span, root, or process. This allows you to automatically build a mechanism for trace discovery.",
+  "usage": "otelcol.connector.spanlogs \"<LABEL>\" {\n  output {\n    logs    = [...]\n  }\n}",
+  "attributes": [
+    {
+      "name": "event_attributes",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "Additional event attributes to log.",
+      "default": "[]",
+      "required": false
+    },
+    {
+      "name": "events",
+      "type": "bool",
+      "capsules": [],
+      "description": "Log one line for every span event.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "labels",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "A list of keys that will be logged as labels.",
+      "default": "[]",
+      "required": false
+    },
+    {
+      "name": "process_attributes",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "Additional process attributes to log.",
+      "default": "[]",
+      "required": false
+    },
+    {
+      "name": "processes",
+      "type": "bool",
+      "capsules": [],
+      "description": "Log one line for every process.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "roots",
+      "type": "bool",
+      "capsules": [],
+      "description": "Log one line for every root span of a trace.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "span_attributes",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "Additional span attributes to log.",
+      "default": "[]",
+      "required": false
+    },
+    {
+      "name": "spans",
+      "type": "bool",
+      "capsules": [],
+      "description": "Log one line per span.",
+      "default": "false",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "output"
+      ],
+      "description": "Configures where to send received telemetry data.",
+      "required": true
+    },
+    {
+      "path": [
+        "overrides"
+      ],
+      "description": "Overrides for keys in the log body.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "output": {
+      "name": "output",
+      "description": "The output block configures a set of components to forward resulting telemetry data to.",
+      "attributes": [
+        {
+          "name": "logs",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send logs to.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "overrides": {
+      "name": "overrides",
+      "description": "The overrides block configures overrides for keys that will be logged in the body of the log line.",
+      "attributes": [
+        {
+          "name": "duration_key",
+          "type": "string",
+          "capsules": [],
+          "description": "Log key for the duration of the span.",
+          "default": "dur",
+          "required": false
+        },
+        {
+          "name": "logs_instance_tag",
+          "type": "string",
+          "capsules": [],
+          "description": "Indicates if the log line is for a span, root, or process.",
+          "default": "traces",
+          "required": false
+        },
+        {
+          "name": "service_key",
+          "type": "string",
+          "capsules": [],
+          "description": "Log key for the service name of the resource.",
+          "default": "svc",
+          "required": false
+        },
+        {
+          "name": "span_name_key",
+          "type": "string",
+          "capsules": [],
+          "description": "Log key for the name of the span.",
+          "default": "span",
+          "required": false
+        },
+        {
+          "name": "status_key",
+          "type": "string",
+          "capsules": [],
+          "description": "Log key for the status of the span.",
+          "default": "status",
+          "required": false
+        },
+        {
+          "name": "trace_id_key",
+          "type": "string",
+          "capsules": [],
+          "description": "Log key for the trace ID of the span.",
+          "default": "tid",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "input",
+      "type": "otelcol.Consumer",
+      "capsules": [
+        "otelcol.Consumer"
+      ],
+      "description": "A value that other components can use to send telemetry data to."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.connector.spanlogs/",
+  "wiring": {
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": [
+      "otelcol.Consumer"
+    ]
+  }
+}

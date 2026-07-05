@@ -1,0 +1,109 @@
+{
+  "name": "discovery.process",
+  "stage": "general-availability",
+  "summary": "discovery.process discovers processes running on the local Linux OS.",
+  "usage": "discovery.process \"<LABEL>\" {\n\n}",
+  "attributes": [
+    {
+      "name": "join",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "Join external targets to discovered processes targets based on __container_id__ label.",
+      "required": false
+    },
+    {
+      "name": "refresh_interval",
+      "type": "duration",
+      "capsules": [],
+      "description": "How often to sync targets.",
+      "default": "60s",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "discover_config"
+      ],
+      "description": "Configures which process metadata to discover.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "discover_config": {
+      "name": "discover_config",
+      "description": "The discover_config block describes which process metadata to discover.",
+      "attributes": [
+        {
+          "name": "exe",
+          "type": "bool",
+          "capsules": [],
+          "description": "A flag to enable discovering __meta_process_exe label.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "cwd",
+          "type": "bool",
+          "capsules": [],
+          "description": "A flag to enable discovering __meta_process_cwd label.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "commandline",
+          "type": "bool",
+          "capsules": [],
+          "description": "A flag to enable discovering __meta_process_commandline label.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "uid",
+          "type": "bool",
+          "capsules": [],
+          "description": "A flag to enable discovering __meta_process_uid label.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "username",
+          "type": "bool",
+          "capsules": [],
+          "description": "A flag to enable discovering __meta_process_username label.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "cgroup_path",
+          "type": "bool",
+          "capsules": [],
+          "description": "A flag to enable discovering __meta_cgroup_path__ label.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "container_id",
+          "type": "bool",
+          "capsules": [],
+          "description": "A flag to enable discovering __container_id__ label.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The set of processes discovered on the local Linux OS."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/discovery/discovery.process/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

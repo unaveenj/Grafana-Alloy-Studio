@@ -1,0 +1,653 @@
+{
+  "name": "otelcol.receiver.jaeger",
+  "stage": "general-availability",
+  "summary": "otelcol.receiver.jaeger accepts Jaeger-formatted data over the network and forwards it to other otelcol.* components.",
+  "usage": "otelcol.receiver.jaeger \"<LABEL>\" {\n  protocols {\n    grpc {}\n    thrift_http {}\n    thrift_binary {}\n    thrift_compact {}\n  }\n\n  output {\n    metrics = [...]\n    logs    = [...]\n    traces  = [...]\n  }\n}",
+  "attributes": [],
+  "blockHierarchy": [
+    {
+      "path": [
+        "output"
+      ],
+      "description": "Configures where to send received telemetry data.",
+      "required": true
+    },
+    {
+      "path": [
+        "protocols"
+      ],
+      "description": "Configures the protocols the component can accept traffic over.",
+      "required": true
+    },
+    {
+      "path": [
+        "protocols",
+        "grpc"
+      ],
+      "description": "Configures a Jaeger gRPC server to receive traces.",
+      "required": false
+    },
+    {
+      "path": [
+        "protocols",
+        "grpc",
+        "tls"
+      ],
+      "description": "Configures TLS for the gRPC server.",
+      "required": false
+    },
+    {
+      "path": [
+        "protocols",
+        "grpc",
+        "tls",
+        "tpm"
+      ],
+      "description": "Configures TPM settings for the TLS key_file.",
+      "required": false
+    },
+    {
+      "path": [
+        "protocols",
+        "grpc",
+        "keepalive"
+      ],
+      "description": "Configures keepalive settings for the configured server.",
+      "required": false
+    },
+    {
+      "path": [
+        "protocols",
+        "grpc",
+        "keepalive",
+        "server_parameters"
+      ],
+      "description": "Server parameters used to configure keepalive settings.",
+      "required": false
+    },
+    {
+      "path": [
+        "protocols",
+        "grpc",
+        "keepalive",
+        "enforcement_policy"
+      ],
+      "description": "Enforcement policy for keepalive settings.",
+      "required": false
+    },
+    {
+      "path": [
+        "protocols",
+        "thrift_http"
+      ],
+      "description": "Configures a Thrift HTTP server to receive traces.",
+      "required": false
+    },
+    {
+      "path": [
+        "protocols",
+        "thrift_http",
+        "cors"
+      ],
+      "description": "Configures CORS for the Thrift HTTP server.",
+      "required": false
+    },
+    {
+      "path": [
+        "protocols",
+        "thrift_http",
+        "tls"
+      ],
+      "description": "Configures TLS for the Thrift HTTP server.",
+      "required": false
+    },
+    {
+      "path": [
+        "protocols",
+        "thrift_http",
+        "tls",
+        "tpm"
+      ],
+      "description": "Configures TPM settings for the TLS key_file.",
+      "required": false
+    },
+    {
+      "path": [
+        "protocols",
+        "thrift_binary"
+      ],
+      "description": "Configures a Thrift binary UDP server to receive traces.",
+      "required": false
+    },
+    {
+      "path": [
+        "protocols",
+        "thrift_compact"
+      ],
+      "description": "Configures a Thrift compact UDP server to receive traces.",
+      "required": false
+    },
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "output": {
+      "name": "output",
+      "description": "The output block configures a set of components to forward resulting telemetry data to.",
+      "attributes": [
+        {
+          "name": "logs",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send logs to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "metrics",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send metrics to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "traces",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send traces to.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "protocols": {
+      "name": "protocols",
+      "description": "The protocols block defines a set of protocols used to accept traces over the network.",
+      "attributes": []
+    },
+    "grpc": {
+      "name": "grpc",
+      "description": "The grpc block configures a gRPC server which can accept Jaeger traces.",
+      "attributes": [
+        {
+          "name": "auth",
+          "type": "capsule(otelcol.Handler)",
+          "capsules": [],
+          "description": "Handler from an otelcol.auth component to use for authenticating requests.",
+          "required": false
+        },
+        {
+          "name": "endpoint",
+          "type": "string",
+          "capsules": [],
+          "description": "host:port to listen for traffic on.",
+          "default": "0.0.0.0:14250",
+          "required": false
+        },
+        {
+          "name": "include_metadata",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Propagate incoming connection metadata to downstream consumers.",
+          "required": false
+        },
+        {
+          "name": "max_concurrent_streams",
+          "type": "number",
+          "capsules": [],
+          "description": "Limit the number of concurrent streaming RPC calls.",
+          "required": false
+        },
+        {
+          "name": "max_recv_msg_size",
+          "type": "string",
+          "capsules": [],
+          "description": "Maximum size of messages the server will accept.",
+          "default": "4MiB",
+          "required": false
+        },
+        {
+          "name": "read_buffer_size",
+          "type": "string",
+          "capsules": [],
+          "description": "Size of the read buffer the gRPC server will use for reading from clients.",
+          "default": "512KiB",
+          "required": false
+        },
+        {
+          "name": "transport",
+          "type": "string",
+          "capsules": [],
+          "description": "Transport to use for the gRPC server.",
+          "default": "tcp",
+          "required": false
+        },
+        {
+          "name": "write_buffer_size",
+          "type": "string",
+          "capsules": [],
+          "description": "Size of the write buffer the gRPC server will use for writing to clients.",
+          "required": false
+        }
+      ]
+    },
+    "tls": {
+      "name": "tls",
+      "description": "The tls block configures TLS settings used for a server.",
+      "attributes": [
+        {
+          "name": "ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the CA file.",
+          "required": false
+        },
+        {
+          "name": "ca_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "CA PEM-encoded text to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "cert_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the TLS certificate.",
+          "required": false
+        },
+        {
+          "name": "cert_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "cipher_suites",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of TLS cipher suites that the TLS transport can use.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "client_ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the TLS cert to use by the server to verify a client certificate.",
+          "required": false
+        },
+        {
+          "name": "curve_preferences",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Set of elliptic curves to use in a handshake.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "include_system_ca_certs_pool",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to load the system certificate authorities pool alongside the certificate authority.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "key_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the TLS certificate key.",
+          "required": false
+        },
+        {
+          "name": "key_pem",
+          "type": "secret",
+          "capsules": [],
+          "description": "Key PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "max_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Maximum acceptable TLS version for connections.",
+          "default": "TLS 1.3",
+          "required": false
+        },
+        {
+          "name": "min_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Minimum acceptable TLS version for connections.",
+          "default": "TLS 1.2",
+          "required": false
+        },
+        {
+          "name": "reload_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "The duration after which the certificate is reloaded.",
+          "default": "0s",
+          "required": false
+        }
+      ]
+    },
+    "tpm": {
+      "name": "tpm",
+      "description": "The tpm block configures retrieving the TLS key_file from a trusted device.",
+      "attributes": [
+        {
+          "name": "auth",
+          "type": "string",
+          "capsules": [],
+          "description": "The authorization value used to authenticate the TPM device.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "enabled",
+          "type": "bool",
+          "capsules": [],
+          "description": "Load the tls.key_file from TPM.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "owner_auth",
+          "type": "string",
+          "capsules": [],
+          "description": "The owner authorization value used to authenticate the TPM device.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the TPM device or Unix domain socket.",
+          "default": "",
+          "required": false
+        }
+      ]
+    },
+    "keepalive": {
+      "name": "keepalive",
+      "description": "The keepalive block configures keepalive settings for connections to a gRPC server.",
+      "attributes": []
+    },
+    "server_parameters": {
+      "name": "server_parameters",
+      "description": "The server_parameters block controls keepalive and maximum age settings for gRPC servers.",
+      "attributes": [
+        {
+          "name": "max_connection_age_grace",
+          "type": "duration",
+          "capsules": [],
+          "description": "Time to wait before forcibly closing connections.",
+          "default": "infinity",
+          "required": false
+        },
+        {
+          "name": "max_connection_age",
+          "type": "duration",
+          "capsules": [],
+          "description": "Maximum age for non-idle connections.",
+          "default": "infinity",
+          "required": false
+        },
+        {
+          "name": "max_connection_idle",
+          "type": "duration",
+          "capsules": [],
+          "description": "Maximum age for idle connections.",
+          "default": "infinity",
+          "required": false
+        },
+        {
+          "name": "time",
+          "type": "duration",
+          "capsules": [],
+          "description": "How often to ping inactive clients to check for liveness.",
+          "default": "2h",
+          "required": false
+        },
+        {
+          "name": "timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "Time to wait before closing inactive clients that don't respond to liveness checks.",
+          "default": "20s",
+          "required": false
+        }
+      ]
+    },
+    "enforcement_policy": {
+      "name": "enforcement_policy",
+      "description": "The enforcement_policy block configures the keepalive enforcement policy for gRPC servers.",
+      "attributes": [
+        {
+          "name": "min_time",
+          "type": "duration",
+          "capsules": [],
+          "description": "Minimum time clients should wait before sending a keepalive ping.",
+          "default": "5m",
+          "required": false
+        },
+        {
+          "name": "permit_without_stream",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Allow clients to send keepalive pings when there are no active streams.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "thrift_http": {
+      "name": "thrift_http",
+      "description": "The thrift_http block configures an HTTP server which can accept Thrift-formatted traces.",
+      "attributes": [
+        {
+          "name": "auth",
+          "type": "capsule(otelcol.Handler)",
+          "capsules": [],
+          "description": "Handler from an otelcol.auth component to use for authenticating requests.",
+          "required": false
+        },
+        {
+          "name": "compression_algorithms",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of compression algorithms the server can accept.",
+          "default": "[\"\", \"gzip\", \"zstd\", \"zlib\", \"snappy\", \"deflate\", \"lz4\"]",
+          "required": false
+        },
+        {
+          "name": "endpoint",
+          "type": "string",
+          "capsules": [],
+          "description": "host:port to listen for traffic on.",
+          "default": "0.0.0.0:14268",
+          "required": false
+        },
+        {
+          "name": "include_metadata",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Propagate incoming connection metadata to downstream consumers.",
+          "required": false
+        },
+        {
+          "name": "keep_alives_enabled",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether or not HTTP keep-alives are enabled",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "max_request_body_size",
+          "type": "string",
+          "capsules": [],
+          "description": "Maximum request body size the server will allow.",
+          "default": "20MiB",
+          "required": false
+        }
+      ]
+    },
+    "cors": {
+      "name": "cors",
+      "description": "The cors block configures CORS settings for an HTTP server.",
+      "attributes": [
+        {
+          "name": "allowed_headers",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Accepted headers from CORS requests.",
+          "default": "[\"X-Requested-With\"]",
+          "required": false
+        },
+        {
+          "name": "allowed_origins",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Allowed values for the Origin header.",
+          "required": false
+        },
+        {
+          "name": "max_age",
+          "type": "number",
+          "capsules": [],
+          "description": "Configures the Access-Control-Max-Age response header.",
+          "required": false
+        }
+      ]
+    },
+    "thrift_binary": {
+      "name": "thrift_binary",
+      "description": "The thrift_binary block configures a UDP server which can accept traces formatted to the Thrift binary protocol.",
+      "attributes": [
+        {
+          "name": "endpoint",
+          "type": "string",
+          "capsules": [],
+          "description": "host:port to listen for traffic on.",
+          "default": "0.0.0.0:6832",
+          "required": false
+        },
+        {
+          "name": "max_packet_size",
+          "type": "string",
+          "capsules": [],
+          "description": "Maximum UDP message size.",
+          "default": "65KiB",
+          "required": false
+        },
+        {
+          "name": "queue_size",
+          "type": "number",
+          "capsules": [],
+          "description": "Maximum number of UDP messages that can be queued at once.",
+          "default": "1000",
+          "required": false
+        },
+        {
+          "name": "socket_buffer_size",
+          "type": "string",
+          "capsules": [],
+          "description": "Buffer to allocate for the UDP socket.",
+          "required": false
+        },
+        {
+          "name": "workers",
+          "type": "number",
+          "capsules": [],
+          "description": "Number of workers to concurrently read from the message queue.",
+          "default": "10",
+          "required": false
+        }
+      ]
+    },
+    "thrift_compact": {
+      "name": "thrift_compact",
+      "description": "The thrift_compact block configures a UDP server which can accept traces formatted to the Thrift compact protocol.",
+      "attributes": [
+        {
+          "name": "endpoint",
+          "type": "string",
+          "capsules": [],
+          "description": "host:port to listen for traffic on.",
+          "default": "0.0.0.0:6831",
+          "required": false
+        },
+        {
+          "name": "max_packet_size",
+          "type": "string",
+          "capsules": [],
+          "description": "Maximum UDP message size.",
+          "default": "65KiB",
+          "required": false
+        },
+        {
+          "name": "queue_size",
+          "type": "number",
+          "capsules": [],
+          "description": "Maximum number of UDP messages that can be queued at once.",
+          "default": "1000",
+          "required": false
+        },
+        {
+          "name": "socket_buffer_size",
+          "type": "string",
+          "capsules": [],
+          "description": "Buffer to allocate for the UDP socket.",
+          "required": false
+        },
+        {
+          "name": "workers",
+          "type": "number",
+          "capsules": [],
+          "description": "Number of workers to concurrently read from the message queue.",
+          "default": "10",
+          "required": false
+        }
+      ]
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.receiver.jaeger/",
+  "wiring": {
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  }
+}

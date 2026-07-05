@@ -1,0 +1,552 @@
+{
+  "name": "otelcol.receiver.syslog",
+  "stage": "public-preview",
+  "summary": "> Public preview: This is a public preview component. > Public preview components are subject to breaking changes, and may be replaced with equivalent functionality that cover the same use case. > To enable and use a public preview component, you must set the stability.level flag to public-preview or below.",
+  "usage": "otelcol.receiver.syslog \"<LABEL>\" {\n  tcp { ... }\n  udp { ... }\n\n  output {\n    logs    = [...]\n  }\n}",
+  "attributes": [
+    {
+      "name": "allow_skip_pri_header",
+      "type": "bool",
+      "capsules": [],
+      "description": "Allow parsing records without a priority header.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "enable_octet_counting",
+      "type": "bool",
+      "capsules": [],
+      "description": "Whether to enable RFC6587 octet counting.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "location",
+      "type": "string",
+      "capsules": [],
+      "description": "The geographic time zone to use when parsing an RFC3164 timestamp.",
+      "default": "UTC",
+      "required": false
+    },
+    {
+      "name": "max_octets",
+      "type": "int",
+      "capsules": [],
+      "description": "The maximum octets for messages when octet counting is enabled.",
+      "default": "8192",
+      "required": false
+    },
+    {
+      "name": "non_transparent_framing_trailer",
+      "type": "string",
+      "capsules": [],
+      "description": "The framing trailer when using RFC6587 Non-Transparent-Framing.",
+      "required": false
+    },
+    {
+      "name": "on_error",
+      "type": "string",
+      "capsules": [],
+      "description": "The action to take when an error occurs.",
+      "default": "send",
+      "required": false
+    },
+    {
+      "name": "protocol",
+      "type": "string",
+      "capsules": [],
+      "description": "The syslog protocol that the syslog server supports.",
+      "default": "rfc5424",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "output"
+      ],
+      "description": "Configures where to send received telemetry data.",
+      "required": true
+    },
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    },
+    {
+      "path": [
+        "retry_on_failure"
+      ],
+      "description": "Configures the retry behavior when the receiver encounters an error downstream in the pipeline.",
+      "required": false
+    },
+    {
+      "path": [
+        "tcp"
+      ],
+      "description": "Configures a TCP syslog server to receive syslog messages.",
+      "required": false
+    },
+    {
+      "path": [
+        "tcp",
+        "multiline"
+      ],
+      "description": "Configures rules for multiline parsing of incoming messages",
+      "required": false
+    },
+    {
+      "path": [
+        "tcp",
+        "tls"
+      ],
+      "description": "Configures TLS for the TCP syslog server.",
+      "required": false
+    },
+    {
+      "path": [
+        "tcp",
+        "tls",
+        "tpm"
+      ],
+      "description": "Configures TPM settings for the TLS key_file.",
+      "required": false
+    },
+    {
+      "path": [
+        "udp"
+      ],
+      "description": "Configures a UDP syslog server to receive syslog messages.",
+      "required": false
+    },
+    {
+      "path": [
+        "udp",
+        "async"
+      ],
+      "description": "Configures rules for asynchronous parsing of incoming messages.",
+      "required": false
+    },
+    {
+      "path": [
+        "udp",
+        "multiline"
+      ],
+      "description": "Configures rules for multiline parsing of incoming messages.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "output": {
+      "name": "output",
+      "description": "The output block configures a set of components to forward resulting telemetry data to.",
+      "attributes": [
+        {
+          "name": "logs",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send logs to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "metrics",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send metrics to.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "traces",
+          "type": "list(otelcol.Consumer)",
+          "capsules": [
+            "otelcol.Consumer"
+          ],
+          "description": "List of consumers to send traces to.",
+          "default": "[]",
+          "required": false
+        }
+      ]
+    },
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    },
+    "retry_on_failure": {
+      "name": "retry_on_failure",
+      "description": "The retry_on_failure block configures the retry behavior when the receiver encounters an error downstream in the pipeline.",
+      "attributes": [
+        {
+          "name": "enabled",
+          "type": "bool",
+          "capsules": [],
+          "description": "If true, the receiver will pause reading a file and attempt to resend the current batch of logs on error.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "initial_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "The time to wait after first failure to retry.",
+          "default": "1s",
+          "required": false
+        },
+        {
+          "name": "max_elapsed_time",
+          "type": "duration",
+          "capsules": [],
+          "description": "The maximum age of a message before the data is discarded.",
+          "default": "5m",
+          "required": false
+        },
+        {
+          "name": "max_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "The maximum time to wait after applying backoff logic.",
+          "default": "30s",
+          "required": false
+        }
+      ]
+    },
+    "tcp": {
+      "name": "tcp",
+      "description": "The tcp block configures a TCP syslog server.",
+      "attributes": [
+        {
+          "name": "listen_address",
+          "type": "string",
+          "capsules": [],
+          "description": "The <host:port> address to listen to for syslog messages.",
+          "required": true
+        },
+        {
+          "name": "add_attributes",
+          "type": "bool",
+          "capsules": [],
+          "description": "Add net.* attributes to log messages according to OpenTelemetry semantic conventions.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "encoding",
+          "type": "string",
+          "capsules": [],
+          "description": "The encoding of the syslog messages.",
+          "default": "utf-8",
+          "required": false
+        },
+        {
+          "name": "max_log_size",
+          "type": "string",
+          "capsules": [],
+          "description": "The maximum size of a log entry to read before failing.",
+          "default": "1MiB",
+          "required": false
+        },
+        {
+          "name": "one_log_per_packet",
+          "type": "bool",
+          "capsules": [],
+          "description": "Skip log tokenization, improving performance when messages always contain one log and multiline isn't used.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "preserve_leading_whitespaces",
+          "type": "bool",
+          "capsules": [],
+          "description": "Preserves leading whitespace in messages when set to true.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "preserve_trailing_whitespaces",
+          "type": "bool",
+          "capsules": [],
+          "description": "Preserves trailing whitespace in messages when set to true.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "multiline": {
+      "name": "multiline",
+      "description": "The multiline block configures logic for splitting incoming log entries.",
+      "attributes": [
+        {
+          "name": "line_end_pattern",
+          "type": "string",
+          "capsules": [],
+          "description": "A regular expression that matches the end of a log entry.",
+          "required": false
+        },
+        {
+          "name": "line_start_pattern",
+          "type": "string",
+          "capsules": [],
+          "description": "A regular expression that matches the beginning of a log entry.",
+          "required": false
+        },
+        {
+          "name": "omit_pattern",
+          "type": "bool",
+          "capsules": [],
+          "description": "Omit the start/end pattern from the split log entries.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "tls": {
+      "name": "tls",
+      "description": "The tls block configures TLS settings used for a server. If the tls block",
+      "attributes": [
+        {
+          "name": "ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the CA file.",
+          "required": false
+        },
+        {
+          "name": "ca_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "CA PEM-encoded text to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "cert_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the TLS certificate.",
+          "required": false
+        },
+        {
+          "name": "cert_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "cipher_suites",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "A list of TLS cipher suites that the TLS transport can use.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "client_ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the TLS cert to use by the server to verify a client certificate.",
+          "required": false
+        },
+        {
+          "name": "curve_preferences",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "Set of elliptic curves to use in a handshake.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "include_system_ca_certs_pool",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to load the system certificate authorities pool alongside the certificate authority.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "key_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the TLS certificate key.",
+          "required": false
+        },
+        {
+          "name": "key_pem",
+          "type": "secret",
+          "capsules": [],
+          "description": "Key PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "max_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Maximum acceptable TLS version for connections.",
+          "default": "TLS 1.3",
+          "required": false
+        },
+        {
+          "name": "min_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Minimum acceptable TLS version for connections.",
+          "default": "TLS 1.2",
+          "required": false
+        },
+        {
+          "name": "reload_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "The duration after which the certificate is reloaded.",
+          "default": "0s",
+          "required": false
+        }
+      ]
+    },
+    "tpm": {
+      "name": "tpm",
+      "description": "The tpm block configures retrieving the TLS key_file from a trusted device.",
+      "attributes": [
+        {
+          "name": "auth",
+          "type": "string",
+          "capsules": [],
+          "description": "The authorization value used to authenticate the TPM device.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "enabled",
+          "type": "bool",
+          "capsules": [],
+          "description": "Load the tls.key_file from TPM.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "owner_auth",
+          "type": "string",
+          "capsules": [],
+          "description": "The owner authorization value used to authenticate the TPM device.",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "capsules": [],
+          "description": "Path to the TPM device or Unix domain socket.",
+          "default": "",
+          "required": false
+        }
+      ]
+    },
+    "udp": {
+      "name": "udp",
+      "description": "The udp block configures a UDP syslog server.",
+      "attributes": [
+        {
+          "name": "listen_address",
+          "type": "string",
+          "capsules": [],
+          "description": "The <host:port> address to listen to for syslog messages.",
+          "required": true
+        },
+        {
+          "name": "add_attributes",
+          "type": "bool",
+          "capsules": [],
+          "description": "Add net.* attributes to log messages according to OpenTelemetry semantic conventions.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "encoding",
+          "type": "string",
+          "capsules": [],
+          "description": "The encoding of the syslog messages.",
+          "default": "utf-8",
+          "required": false
+        },
+        {
+          "name": "one_log_per_packet",
+          "type": "bool",
+          "capsules": [],
+          "description": "Skip log tokenization, improving performance when messages always contain one log and multiline isn't used.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "preserve_leading_whitespaces",
+          "type": "bool",
+          "capsules": [],
+          "description": "Preserves leading whitespace in messages when set to true.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "preserve_trailing_whitespaces",
+          "type": "bool",
+          "capsules": [],
+          "description": "Preserves trailing whitespace in messages when set to true.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "async": {
+      "name": "async",
+      "description": "The async block configures concurrent asynchronous readers for a UDP syslog server.",
+      "attributes": [
+        {
+          "name": "max_queue_length",
+          "type": "int",
+          "capsules": [],
+          "description": "The maximum number of messages to wait for an available processor.",
+          "default": "100",
+          "required": false
+        },
+        {
+          "name": "processors",
+          "type": "int",
+          "capsules": [],
+          "description": "The number of goroutines to concurrently process logs before sending downstream.",
+          "default": "1",
+          "required": false
+        },
+        {
+          "name": "readers",
+          "type": "int",
+          "capsules": [],
+          "description": "The number of goroutines to concurrently read from the UDP syslog server.",
+          "default": "1",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.receiver.syslog/",
+  "wiring": {
+    "accepts": [
+      "otelcol.Consumer"
+    ],
+    "provides": []
+  }
+}

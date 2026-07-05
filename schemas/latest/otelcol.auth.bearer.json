@@ -1,0 +1,69 @@
+{
+  "name": "otelcol.auth.bearer",
+  "stage": "general-availability",
+  "summary": "otelcol.auth.bearer exposes a handler that other otelcol components can use to authenticate requests using bearer token authentication.",
+  "usage": "otelcol.auth.bearer \"<LABEL>\" {\n  token = \"<TOKEN>\"\n}",
+  "attributes": [
+    {
+      "name": "token",
+      "type": "secret",
+      "capsules": [],
+      "description": "Bearer token to use for authenticating requests.",
+      "required": true
+    },
+    {
+      "name": "header",
+      "type": "string",
+      "capsules": [],
+      "description": "Specifies the auth header name.",
+      "default": "Authorization",
+      "required": false
+    },
+    {
+      "name": "scheme",
+      "type": "string",
+      "capsules": [],
+      "description": "Authentication scheme name.",
+      "default": "Bearer",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [
+    {
+      "path": [
+        "debug_metrics"
+      ],
+      "description": "Configures the metrics that this component generates to monitor its state.",
+      "required": false
+    }
+  ],
+  "blocks": {
+    "debug_metrics": {
+      "name": "debug_metrics",
+      "description": "The debug_metrics block configures the metrics that this component generates to monitor its state.",
+      "attributes": [
+        {
+          "name": "disable_high_cardinality_metrics",
+          "type": "boolean",
+          "capsules": [],
+          "description": "Whether to disable certain high cardinality metrics.",
+          "default": "true",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [
+    {
+      "name": "handler",
+      "type": "capsule(otelcol.Handler)",
+      "capsules": [],
+      "description": "A value that other components can use to authenticate requests."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/otelcol/otelcol.auth.bearer/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

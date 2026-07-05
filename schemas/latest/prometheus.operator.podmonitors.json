@@ -1,0 +1,496 @@
+{
+  "name": "prometheus.operator.podmonitors",
+  "stage": "general-availability",
+  "summary": "prometheus.operator.podmonitors discovers PodMonitor resources in your Kubernetes cluster and scrapes the targets they reference. This component performs three main functions:",
+  "usage": "prometheus.operator.podmonitors \"<LABEL>\" {\n    forward_to = <RECEIVER_LIST>\n}",
+  "attributes": [
+    {
+      "name": "forward_to",
+      "type": "list(MetricsReceiver)",
+      "capsules": [
+        "MetricsReceiver"
+      ],
+      "description": "List of receivers to send scraped metrics to.",
+      "required": true
+    },
+    {
+      "name": "namespaces",
+      "type": "list(string)",
+      "capsules": [],
+      "description": "List of namespaces to search for PodMonitor resources. If not specified, all namespaces are searched.",
+      "required": false
+    },
+    {
+      "name": "informer_sync_timeout",
+      "type": "duration",
+      "capsules": [],
+      "description": "Timeout for initial sync of PodMonitor resources.",
+      "default": "1m",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {
+    "client": {
+      "name": "client",
+      "description": "The client block configures the Kubernetes client used to discover PodMonitors.",
+      "attributes": [
+        {
+          "name": "api_server",
+          "type": "string",
+          "capsules": [],
+          "description": "URL of the Kubernetes API server.",
+          "required": false
+        },
+        {
+          "name": "kubeconfig_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Path of the kubeconfig file to use for connecting to Kubernetes.",
+          "required": false
+        },
+        {
+          "name": "bearer_token_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing a bearer token to authenticate with.",
+          "required": false
+        },
+        {
+          "name": "bearer_token",
+          "type": "secret",
+          "capsules": [],
+          "description": "Bearer token to authenticate with.",
+          "required": false
+        },
+        {
+          "name": "enable_http2",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether HTTP2 is supported for requests.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "follow_redirects",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether redirects returned by the server should be followed.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "http_headers",
+          "type": "map(list(secret))",
+          "capsules": [],
+          "description": "Custom HTTP headers to be sent along with each request. The map key is the header name.",
+          "required": false
+        },
+        {
+          "name": "proxy_url",
+          "type": "string",
+          "capsules": [],
+          "description": "HTTP proxy to send requests through.",
+          "required": false
+        },
+        {
+          "name": "no_proxy",
+          "type": "string",
+          "capsules": [],
+          "description": "Comma-separated list of IP addresses, CIDR notations, and domain names to exclude from proxying.",
+          "required": false
+        },
+        {
+          "name": "proxy_from_environment",
+          "type": "bool",
+          "capsules": [],
+          "description": "Use the proxy URL indicated by environment variables.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "proxy_connect_header",
+          "type": "map(list(secret))",
+          "capsules": [],
+          "description": "Specifies headers to send to proxies during CONNECT requests.",
+          "required": false
+        }
+      ]
+    },
+    "authorization": {
+      "name": "authorization",
+      "description": "credential and credentials_file are mutually exclusive, and only one can be provided inside an authorization block.",
+      "attributes": [
+        {
+          "name": "credentials_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing the secret value.",
+          "required": false
+        },
+        {
+          "name": "credentials",
+          "type": "secret",
+          "capsules": [],
+          "description": "Secret value.",
+          "required": false
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "capsules": [],
+          "description": "Authorization type, for example, \"Bearer\".",
+          "required": false
+        }
+      ]
+    },
+    "basic_auth": {
+      "name": "basic_auth",
+      "description": "password and password_file are mutually exclusive, and only one can be provided inside a basic_auth block.",
+      "attributes": [
+        {
+          "name": "password_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing the basic auth password.",
+          "required": false
+        },
+        {
+          "name": "password",
+          "type": "secret",
+          "capsules": [],
+          "description": "Basic auth password.",
+          "required": false
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "capsules": [],
+          "description": "Basic auth username.",
+          "required": false
+        }
+      ]
+    },
+    "oauth2": {
+      "name": "oauth2",
+      "description": "client_secret and client_secret_file are mutually exclusive, and only one can be provided inside an oauth2 block.",
+      "attributes": [
+        {
+          "name": "client_id",
+          "type": "string",
+          "capsules": [],
+          "description": "OAuth2 client ID.",
+          "required": false
+        },
+        {
+          "name": "client_secret_file",
+          "type": "string",
+          "capsules": [],
+          "description": "File containing the OAuth2 client secret.",
+          "required": false
+        },
+        {
+          "name": "client_secret",
+          "type": "secret",
+          "capsules": [],
+          "description": "OAuth2 client secret.",
+          "required": false
+        },
+        {
+          "name": "endpoint_params",
+          "type": "map(string)",
+          "capsules": [],
+          "description": "Optional parameters to append to the token URL.",
+          "required": false
+        },
+        {
+          "name": "no_proxy",
+          "type": "string",
+          "capsules": [],
+          "description": "Comma-separated list of IP addresses, CIDR notations, and domain names to exclude from proxying.",
+          "required": false
+        },
+        {
+          "name": "proxy_connect_header",
+          "type": "map(list(secret))",
+          "capsules": [],
+          "description": "Specifies headers to send to proxies during CONNECT requests.",
+          "required": false
+        },
+        {
+          "name": "proxy_from_environment",
+          "type": "bool",
+          "capsules": [],
+          "description": "Use the proxy URL indicated by environment variables.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "proxy_url",
+          "type": "string",
+          "capsules": [],
+          "description": "HTTP proxy to send requests through.",
+          "required": false
+        },
+        {
+          "name": "scopes",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "List of scopes to authenticate with.",
+          "required": false
+        },
+        {
+          "name": "token_url",
+          "type": "string",
+          "capsules": [],
+          "description": "URL to fetch the token from.",
+          "required": false
+        }
+      ]
+    },
+    "tls_config": {
+      "name": "tls_config",
+      "description": "The following pairs of arguments are mutually exclusive and can't both be set simultaneously:",
+      "attributes": [
+        {
+          "name": "ca_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "CA PEM-encoded text to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "ca_file",
+          "type": "string",
+          "capsules": [],
+          "description": "CA certificate to validate the server with.",
+          "required": false
+        },
+        {
+          "name": "cert_pem",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "cert_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Certificate file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "insecure_skip_verify",
+          "type": "bool",
+          "capsules": [],
+          "description": "Disables validation of the server certificate.",
+          "required": false
+        },
+        {
+          "name": "key_file",
+          "type": "string",
+          "capsules": [],
+          "description": "Key file for client authentication.",
+          "required": false
+        },
+        {
+          "name": "key_pem",
+          "type": "secret",
+          "capsules": [],
+          "description": "Key PEM-encoded text for client authentication.",
+          "required": false
+        },
+        {
+          "name": "min_version",
+          "type": "string",
+          "capsules": [],
+          "description": "Minimum acceptable TLS version.",
+          "required": false
+        },
+        {
+          "name": "server_name",
+          "type": "string",
+          "capsules": [],
+          "description": "ServerName extension to indicate the name of the server.",
+          "required": false
+        }
+      ]
+    },
+    "clustering": {
+      "name": "clustering",
+      "description": "When Alloy is using clustering, and enabled is set to true, then this component instance opts-in to participating in the cluster to distribute scrape load between all cluster nodes.",
+      "attributes": [
+        {
+          "name": "enabled",
+          "type": "bool",
+          "capsules": [],
+          "description": "Enables sharing targets with other cluster nodes.",
+          "default": "false",
+          "required": true
+        }
+      ]
+    },
+    "rule": {
+      "name": "rule",
+      "description": "The rule block configures relabeling rules to apply to discovered scrape targets.",
+      "attributes": [
+        {
+          "name": "action",
+          "type": "string",
+          "capsules": [],
+          "description": "The relabeling action to perform.",
+          "default": "replace",
+          "required": false
+        },
+        {
+          "name": "modulus",
+          "type": "uint",
+          "capsules": [],
+          "description": "A positive integer used to calculate the modulus of the hashed source label values.",
+          "required": false
+        },
+        {
+          "name": "regex",
+          "type": "string",
+          "capsules": [],
+          "description": "A valid RE2 expression with support for parenthesized capture groups. Used to match the extracted value from the combination of the source_label and separator fields or filter labels during the labelkeep/labeldrop/labelmap actions.",
+          "default": "(.*)",
+          "required": false
+        },
+        {
+          "name": "replacement",
+          "type": "string",
+          "capsules": [],
+          "description": "The value against which a regular expression replace is performed, if the regular expression matches the extracted value. Supports previously captured groups.",
+          "default": "$1",
+          "required": false
+        },
+        {
+          "name": "separator",
+          "type": "string",
+          "capsules": [],
+          "description": "The separator used to concatenate the values present in source_labels.",
+          "default": ";",
+          "required": false
+        },
+        {
+          "name": "source_labels",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "The list of labels whose values are to be selected. Their content is concatenated using the separator and matched against regex.",
+          "required": false
+        },
+        {
+          "name": "target_label",
+          "type": "string",
+          "capsules": [],
+          "description": "Label to which the resulting value will be written to.",
+          "required": false
+        }
+      ]
+    },
+    "scrape": {
+      "name": "scrape",
+      "description": "> EXPERIMENTAL: The honor_metadata and enable_type_and_unit_labels arguments are experimental features.",
+      "attributes": [
+        {
+          "name": "default_sample_limit",
+          "type": "int",
+          "capsules": [],
+          "description": "The default maximum samples per scrape. Used as the default if the target resource doesn't provide a sample limit.",
+          "required": false
+        },
+        {
+          "name": "default_scrape_interval",
+          "type": "duration",
+          "capsules": [],
+          "description": "The default interval between scraping targets. Used as the default if the target resource doesn't provide a scrape interval.",
+          "default": "1m",
+          "required": false
+        },
+        {
+          "name": "default_scrape_timeout",
+          "type": "duration",
+          "capsules": [],
+          "description": "The default timeout for scrape requests. Used as the default if the target resource doesn't provide a scrape timeout.",
+          "default": "10s",
+          "required": false
+        },
+        {
+          "name": "enable_type_and_unit_labels",
+          "type": "bool",
+          "capsules": [],
+          "description": "(Experimental) Whether the metric type and unit should be added as labels to scraped metrics.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "honor_metadata",
+          "type": "bool",
+          "capsules": [],
+          "description": "(Experimental) Indicates whether to send metric metadata to downstream components.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "scrape_native_histograms",
+          "type": "bool",
+          "capsules": [],
+          "description": "Whether to scrape native histograms from targets.",
+          "default": "false",
+          "required": false
+        }
+      ]
+    },
+    "selector": {
+      "name": "selector",
+      "description": "The selector block describes a Kubernetes label selector for PodMonitors.",
+      "attributes": [
+        {
+          "name": "match_labels",
+          "type": "map(string)",
+          "capsules": [],
+          "description": "Label keys and values used to discover resources.",
+          "default": "{}",
+          "required": false
+        }
+      ]
+    },
+    "match_expression": {
+      "name": "match_expression",
+      "description": "The match_expression block describes a Kubernetes label matcher expression for PodMonitors discovery.",
+      "attributes": [
+        {
+          "name": "key",
+          "type": "string",
+          "capsules": [],
+          "description": "The label name to match against.",
+          "required": true
+        },
+        {
+          "name": "operator",
+          "type": "string",
+          "capsules": [],
+          "description": "The operator to use when matching.",
+          "required": true
+        },
+        {
+          "name": "values",
+          "type": "list(string)",
+          "capsules": [],
+          "description": "The values used when matching.",
+          "required": false
+        }
+      ]
+    }
+  },
+  "exports": [],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.operator.podmonitors/",
+  "wiring": {
+    "accepts": [
+      "MetricsReceiver"
+    ],
+    "provides": []
+  }
+}

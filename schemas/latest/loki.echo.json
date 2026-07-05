@@ -1,0 +1,26 @@
+{
+  "name": "loki.echo",
+  "stage": "general-availability",
+  "summary": "loki.echo receives log entries from other loki components and prints them to the process' standard output, stdout.",
+  "usage": "loki.echo \"<LABEL>\" {}",
+  "attributes": [],
+  "blockHierarchy": [],
+  "blocks": {},
+  "exports": [
+    {
+      "name": "receiver",
+      "type": "LogsReceiver",
+      "capsules": [
+        "LogsReceiver"
+      ],
+      "description": "A value that other components can use to send log entries to."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/loki/loki.echo/",
+  "wiring": {
+    "accepts": [],
+    "provides": [
+      "LogsReceiver"
+    ]
+  }
+}

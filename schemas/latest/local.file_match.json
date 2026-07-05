@@ -1,0 +1,46 @@
+{
+  "name": "local.file_match",
+  "stage": "general-availability",
+  "summary": "local.file_match discovers files on the local filesystem using glob patterns and the doublestar library.",
+  "usage": "local.file_match \"LABEL\" {\n  path_targets = [{\"__path__\" = DOUBLESTAR_PATH}]\n}",
+  "attributes": [
+    {
+      "name": "path_targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "Targets to expand; looks for glob patterns on the  __path__ and __path_exclude__ keys.",
+      "required": true
+    },
+    {
+      "name": "ignore_older_than",
+      "type": "duration",
+      "capsules": [],
+      "description": "Ignores files with modification times before this duration.",
+      "default": "0s",
+      "required": false
+    },
+    {
+      "name": "sync_period",
+      "type": "duration",
+      "capsules": [],
+      "description": "How often to sync filesystem and targets.",
+      "default": "10s",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {},
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The set of targets discovered from the filesystem."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/local/local.file_match/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}

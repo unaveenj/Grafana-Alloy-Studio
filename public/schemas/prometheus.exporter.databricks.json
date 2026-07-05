@@ -1,0 +1,107 @@
+{
+  "name": "prometheus.exporter.databricks",
+  "stage": "general-availability",
+  "summary": "The prometheus.exporter.databricks component embeds the databricks_exporter for collecting billing, jobs, pipelines, and SQL warehouse metrics from Databricks System Tables via HTTP for Prometheus consumption.",
+  "usage": "prometheus.exporter.databricks \"LABEL\" {\n    server_hostname     = \"<DATABRICKS_SERVER_HOSTNAME>\"\n    warehouse_http_path = \"<DATABRICKS_WAREHOUSE_HTTP_PATH>\"\n    client_id           = \"<DATABRICKS_CLIENT_ID>\"\n    client_secret       = \"<DATABRICKS_CLIENT_SECRET>\"\n}",
+  "attributes": [
+    {
+      "name": "client_id",
+      "type": "string",
+      "capsules": [],
+      "description": "The OAuth2 Application ID or Client ID of your Service Principal.",
+      "required": true
+    },
+    {
+      "name": "client_secret",
+      "type": "secret",
+      "capsules": [],
+      "description": "The OAuth2 Client Secret of your Service Principal.",
+      "required": true
+    },
+    {
+      "name": "server_hostname",
+      "type": "string",
+      "capsules": [],
+      "description": "The Databricks workspace hostname, for example, dbc-xxx.cloud.databricks.com.",
+      "required": true
+    },
+    {
+      "name": "warehouse_http_path",
+      "type": "string",
+      "capsules": [],
+      "description": "The HTTP path of the SQL Warehouse for example, /sql/1.0/warehouses/abc123.",
+      "required": true
+    },
+    {
+      "name": "billing_lookback",
+      "type": "duration",
+      "capsules": [],
+      "description": "How far back to look for billing data.",
+      "default": "24h",
+      "required": false
+    },
+    {
+      "name": "collect_task_retries",
+      "type": "bool",
+      "capsules": [],
+      "description": "Collect task retry metrics. Can cause high cardinality due to the task_key label.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "jobs_lookback",
+      "type": "duration",
+      "capsules": [],
+      "description": "How far back to look for job runs.",
+      "default": "3h",
+      "required": false
+    },
+    {
+      "name": "pipelines_lookback",
+      "type": "duration",
+      "capsules": [],
+      "description": "How far back to look for pipeline runs.",
+      "default": "3h",
+      "required": false
+    },
+    {
+      "name": "queries_lookback",
+      "type": "duration",
+      "capsules": [],
+      "description": "How far back to look for SQL warehouse queries.",
+      "default": "2h",
+      "required": false
+    },
+    {
+      "name": "query_timeout",
+      "type": "duration",
+      "capsules": [],
+      "description": "Timeout for individual SQL queries.",
+      "default": "5m",
+      "required": false
+    },
+    {
+      "name": "sla_threshold_seconds",
+      "type": "int",
+      "capsules": [],
+      "description": "Duration threshold in seconds for job SLA miss detection.",
+      "default": "3600",
+      "required": false
+    }
+  ],
+  "blockHierarchy": [],
+  "blocks": {},
+  "exports": [
+    {
+      "name": "targets",
+      "type": "list(map(string))",
+      "capsules": [],
+      "description": "The targets that can be used to collect exporter metrics."
+    }
+  ],
+  "docsUrl": "https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.databricks/",
+  "wiring": {
+    "accepts": [],
+    "provides": []
+  }
+}
